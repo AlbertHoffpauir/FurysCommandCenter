@@ -1,0 +1,67 @@
+[QUOTE][B]AI disclosure:[/B] This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game in my own guilds before it goes up, and I maintain it. Please report any problem in the comments.
+
+[COLOR="#A08CFF"][B]Credits[/B][/COLOR]
+[LIST]
+[*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
+[*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
+[/LIST][/QUOTE]
+
+[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Command Center[/B][/COLOR][/FONT][/SIZE]
+[SIZE="3"][COLOR="#5CC2FF"][I]All of Fury's addons in one place, and what needs you at a glance.[/I][/COLOR][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Command Center[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
+
+[B]Pending applications, bank alerts, writs still open, endeavors left: how do you see all of it without opening five windows?[/B] Fury's Command Center puts it on one small strip and one window. It takes over from Fury's Addons Menu.
+[QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/SIZE]
+A small bar you can drag anywhere, as a row or a column. One button per Fury addon you have, then tiles with a number on them for the things that need you. Icons only: hover one to see what it is. [B]Left-click[/B] opens it, [B]right-click[/B] gives a menu (that addon's settings, take it off the strip, the strip's options). It hides in combat.[/QUOTE]
+[LIST]
+[*][COLOR="#A08CFF"][B]On from the start.[/B][/COLOR]  Installing the Command Center is the choice to have it, so the strip and its most useful tiles are on right away. Every other tile starts turned off.
+[*][COLOR="#A08CFF"][B]Status first.[/B][/COLOR]  [FONT="Courier New"][B]/fury[/B][/FONT] opens a window with a card per Fury addon: "All clear" or "2 need you" at the top, one line per thing it watches with its number in color, and small Open and Settings links. Click a line to go straight there.
+[*][COLOR="#A08CFF"][B]Every tile is a choice.[/B][/COLOR]  The Settings tab has a box for every button and tile, plus row or column, bigger icons, lock in place, hide in combat and more.
+[/LIST]
+[B]Requires:[/B] nothing. The tiles come from Fury's addons themselves, so install the ones you use. Fury's addons work without the Command Center too.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What the tiles show[/B][/COLOR][/FONT][/SIZE]
+[QUOTE][LIST]
+[*][COLOR="#A08CFF"][B]Fury's Guild Toolset:[/B][/COLOR]  pending guild applications (click to open the game's Applications page; right-click to pick the guild), new bank alerts, and members waiting for a warn or demote.
+[*][COLOR="#A08CFF"][B]Fury's Character Tracker:[/B][/COLOR]  daily writs still open today on your characters, and the account's daily endeavors left.
+[*][COLOR="#A08CFF"][B]Fury's other addons[/B][/COLOR]  get a card and a button now, and their own tiles in later updates.
+[/LIST][/QUOTE]
+The tiles need the latest version of each addon.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands and keys[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][FONT="Courier New"][B]/fury[/B][/FONT] open or close the Command Center
+[*][FONT="Courier New"][B]/fury strip[/B][/FONT] show or hide the strip
+[*][FONT="Courier New"][B]/fury settings[/B][/FONT] the Settings tab
+[*][FONT="Courier New"][B]/fury demo[/B][/FONT] four test tiles to try the strip with (gone after a reload)
+[*][FONT="Courier New"][B]/furycc[/B][/FONT] does the same as /fury
+[/LIST]
+[B]Keys:[/B] Controls > Keybindings > Fury's Addons has one for the window and one for the strip. They start unbound.
+Settings are saved once for the whole PC.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Questions[/B][/COLOR][/FONT][/SIZE]
+[B]I use Fury's Addons Menu. Do I need both?[/B]
+No. The Command Center does everything the Addons Menu did and more, and [FONT="Courier New"][B]/fury[/B][/FONT] now opens the Command Center. You can keep the Addons Menu installed for now; it is being retired.
+
+[B]How do I move the strip?[/B]
+Drag its violet line. Right-click its first button to lock it in place, make it a column or hide it.
+
+[B]A tile shows 0 and is dim.[/B]
+Nothing needs you there. Turn on "Hide tiles with nothing to show" in the Settings tab if you would rather not see it.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
+[LIST]
+[*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
+[*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
+[*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
+[*][URL="https://www.esoui.com/downloads/info5106.html"][B]Fury's Account Sync[/B][/URL]: make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
+[*][URL="https://www.esoui.com/downloads/info5115.html"][B]Fury's Quality of Life[/B][/URL]: small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
+[*][URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"][B]Fury's Tank Tools[/B][/URL]: for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
+[/LIST]
+All free here on ESOUI and in Minion.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Bugs, ideas and source[/B][/COLOR][/FONT][/SIZE]
+Bug reports and ideas are welcome in the comments.
+Source code: [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter"]GitHub[/URL]
+
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Command Center[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
