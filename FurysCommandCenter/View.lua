@@ -221,14 +221,8 @@ local function LayoutAddons()
     local child = bodyAddons:GetNamedChild("ScrollChild")
     for _, card in pairs(cards) do card:SetHidden(true) end
     local list = {}
+    -- A to Z by name, the same order as the strip
     for _, entry in ipairs(CC.AddonList()) do list[#list + 1] = AddonCard(entry) end
-    -- the addons that report something first, in their own order
-    local withTiles, without = {}, {}
-    for _, card in ipairs(list) do
-        if card.furyHasTiles then withTiles[#withTiles + 1] = card else without[#without + 1] = card end
-    end
-    list = withTiles
-    for _, card in ipairs(without) do list[#list + 1] = card end
 
     -- the Fury addons not installed yet (only the public ones; More from Fury)
     local more = {}

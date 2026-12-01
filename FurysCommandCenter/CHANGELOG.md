@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.7
+- The cards in the Command Center window (`/fury`) are sorted A to Z too, the same order as the strip.
+
 ## 1.0.6
 - Hover text on the strip starts with the addon's name and what each click does, so a long list (like writs on many characters) can't bury them.
 

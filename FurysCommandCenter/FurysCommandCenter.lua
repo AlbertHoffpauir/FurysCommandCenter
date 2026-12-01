@@ -22,7 +22,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "1.0.6"
+CC.version = "1.0.7"
 
 ------------------------------------------------------------------------------
 -- What is registered
