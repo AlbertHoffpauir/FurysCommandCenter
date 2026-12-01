@@ -12,7 +12,7 @@
 
 [B]Pending applications, bank alerts, writs still open, endeavors left: how do you see all of it without opening five windows?[/B] Fury's Command Center puts it on one small strip and one window. It takes over from Fury's Addons Menu.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/SIZE]
-A small bar you can drag anywhere, as a row or a column. One button per Fury addon you have, then tiles with a number on them for the things that need you. Icons only: hover one to see what it is. [B]Left-click[/B] opens it, [B]right-click[/B] gives a menu (that addon's settings, take it off the strip, the strip's options). It hides in combat.[/QUOTE]
+A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z, each one as its tiles, with a number on them for the things that need you. An addon with no tile on the strip gets a plain button instead. Icons only: hover one to see what it is. [B]Left-click[/B] opens the addon right where the tile points, [B]right-click[/B] opens that addon's settings, [B]Shift+click[/B] gives a menu (take it off the strip, the strip's options). It hides in combat.[/QUOTE]
 [LIST]
 [*][COLOR="#A08CFF"][B]On from the start.[/B][/COLOR]  Installing the Command Center is the choice to have it, so the strip and its most useful tiles are on right away. Every other tile starts turned off.
 [*][COLOR="#A08CFF"][B]Status first.[/B][/COLOR]  [FONT="Courier New"][B]/fury[/B][/FONT] opens a window with a card per Fury addon: "All clear" or "2 need you" at the top, one line per thing it watches with its number in color, and small Open and Settings links. Click a line to go straight there.
@@ -22,7 +22,7 @@ A small bar you can drag anywhere, as a row or a column. One button per Fury add
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What the tiles show[/B][/COLOR][/FONT][/SIZE]
 [QUOTE][LIST]
-[*][COLOR="#A08CFF"][B]Fury's Guild Toolset:[/B][/COLOR]  pending guild applications (click to open the game's Applications page; right-click to pick the guild), new bank alerts, and members waiting for a warn or demote.
+[*][COLOR="#A08CFF"][B]Fury's Guild Toolset:[/B][/COLOR]  pending guild applications (click to open the game's Applications page; Shift+click to pick the guild), new bank alerts, and members waiting for a warn or demote.
 [*][COLOR="#A08CFF"][B]Fury's Character Tracker:[/B][/COLOR]  daily writs still open today on your characters, and the account's daily endeavors left.
 [*][COLOR="#A08CFF"][B]Fury's other addons[/B][/COLOR]  get a card and a button now, and their own tiles in later updates.
 [/LIST][/QUOTE]
@@ -44,7 +44,7 @@ Settings are saved once for the whole PC.
 No. The Command Center does everything the Addons Menu did and more, and [FONT="Courier New"][B]/fury[/B][/FONT] now opens the Command Center. You can keep the Addons Menu installed for now; it is being retired.
 
 [B]How do I move the strip?[/B]
-Drag its violet line. Right-click its first button to lock it in place, make it a column or hide it.
+Drag its violet line. Right-click its first button (the Command Center's own) to lock it in place, make it a column or hide it.
 
 [B]A tile shows 0 and is dim.[/B]
 Nothing needs you there. Turn on "Hide tiles with nothing to show" in the Settings tab if you would rather not see it.
