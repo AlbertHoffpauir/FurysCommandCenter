@@ -56,6 +56,8 @@ local function Options()
             { type = "header", name = "What it shows", tooltip = "The strip itself and what sits on it." },
             Option("shown", "Show the strip", "The small bar with your Fury addons and their tiles. /fury strip and its key do the same as this box."),
             Option("launchers", "A button for addons with no tile showing", "A Fury addon with a tile on the strip is opened from its tiles (left-click opens it at what the tile counts, right-click opens its settings). With this on, an addon with no tile on the strip gets a plain button instead, which works the same. Turn single ones off in each addon's box below."),
+            Option("grouped", "One icon per addon", "With this on, the strip shows one icon for each Fury addon, with the number of its lines that need you, in place of one icon per tile. An addon with something urgent gets a ring and a \"!\". Hover an icon for its lines, each with its button. It counts the same lines as the Bridge tab, whether or not their tile is turned on below. Starts turned off."),
+            Option("stripWords", "Name the top item in words", "With \"One icon per addon\" on and the strip as a row, the most urgent line is written out at the end of the strip. Starts turned off."),
             Option("quiet", "Hide tiles with nothing to show", "With this on, a tile whose number is 0 leaves the strip until it has something. Off: it stays, dimmed."),
             { type = "header", name = "When it shows", tooltip = "When the strip is on screen." },
             Option("always", "Show the strip without the cursor too", "With this on, the strip stays on screen while you play. Off: it shows only while your cursor is out, which is when you can click it."),

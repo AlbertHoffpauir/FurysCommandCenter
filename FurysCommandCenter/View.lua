@@ -1,5 +1,6 @@
--- The view (/fury): the Command Center's window, in two tabs. Its settings are on its page in
+-- The view (/fury): the Command Center's window, in three tabs. Its settings are on its page in
 -- Settings > Addons (Settings.lua; 1.0.10: the old Settings tab is gone).
+--   Bridge    (1.0.17, Bridge.lua) what needs you, most urgent first, and what is coming up.
 --   Addons    a card per installed Fury addon: what it does, its tiles with their numbers,
 --             Open and Settings. Then a card for each Fury addon you don't have yet, with a
 --             button to its ESOUI page (this is where "More from Fury" lives now).
@@ -8,7 +9,7 @@
 local CC = FurysCommandCenter
 local T = CC.Theme
 
-local WIDTH, HEIGHT = 820, 660
+local WIDTH, HEIGHT = 900, 660   -- 1.0.17: the smallest size; the window can be dragged bigger
 local MARGIN, GAP = 20, 14
 local CARD_W = (WIDTH - 2 * MARGIN - GAP - 16) / 2   -- 16: the scroll bar
 local TILE_ROW = 26
@@ -16,9 +17,9 @@ local TOP = 98   -- where the tab bodies start
 local FALLBACK_GLYPH = "EsoUI/Art/MainMenu/menuBar_collections_up.dds"
 local LEVEL_COLOR = { bad = T.BAD, warn = T.WARN, good = T.GOOD }
 
-local win, tabAddons, bodyAddons, tabInbox, bodyInbox
+local win, tabBridge, bodyBridge, tabAddons, bodyAddons, tabInbox, bodyInbox, resize
 local inboxRows = {}   -- message rows on the Inbox tab, made once and reused
-local current = "addons"
+local current = "bridge"
 local cards = {}       -- key -> card control
 
 local function Label(name, parent, font, color, text, width)
@@ -68,7 +69,7 @@ end
 -- A small text link at the bottom of a card ("Open", "Settings"): violet, white on hover.
 local function Link(name, parent, text, width, tip, onClick)
     local link = WINDOW_MANAGER:CreateControl(name, parent, CT_BUTTON)
-    link:SetFont("$(BOLD_FONT)|14|soft-shadow-thin")
+    link:SetFont("$(ANTIQUE_FONT)|14|soft-shadow-thin")
     link:SetNormalFontColor(T.VIOLET:UnpackRGBA())
     link:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
     link:SetPressedFontColor(T.TEXT:UnpackRGBA())
@@ -86,7 +87,7 @@ local function Needs(list)
     local busy, worst = 0, nil
     for i = 1, #list do
         local n, level = CC.CountOf(list[i])
-        level = level or "warn"
+        level = RANK[level] and level or "warn"   -- 1.0.17: a level it doesn't know counts as "warn"
         if n > 0 and level ~= "good" then
             busy = busy + 1
             if not worst or RANK[level] > RANK[worst] then worst = level end
@@ -118,7 +119,7 @@ local function TileRow(card, i)
     icon:SetDimensions(22, 22)
     icon:SetAnchor(LEFT, row, LEFT, 0, 0)
     local count = WINDOW_MANAGER:CreateControl("$(parent)Count", row, CT_LABEL)
-    count:SetFont("$(BOLD_FONT)|18|soft-shadow-thin")
+    count:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
     count:SetAnchor(RIGHT, row, RIGHT, -4, 0)
     local text = WINDOW_MANAGER:CreateControl("$(parent)Text", row, CT_LABEL)
     text:SetFont(T.FONT_BODY)
@@ -263,8 +264,8 @@ local function LayoutAddons()
         card.furyRows = nil   -- not on the tab (set again below for the cards that are)
     end
     local list = {}
-    -- A to Z by name, the same order as the strip
-    for _, entry in ipairs(CC.AddonList()) do
+    -- A to Z by name, the same order as the strip (1.0.22: then the addons that asked to be last)
+    for _, entry in ipairs(CC.AddonTabList()) do
         -- the Command Center's own card shows only once you turned a built-in tile on
         local tileList = CC.CardTiles(entry)
         if not entry.builtin or #tileList > 0 then list[#list + 1] = AddonCard(entry, tileList) end
@@ -418,7 +419,10 @@ end
 -- The window
 ------------------------------------------------------------------------------
 local function ShowTab(which)
+    if which ~= "addons" and which ~= "inbox" then which = "bridge" end
     current = which
+    T.TabActive(tabBridge, which == "bridge")
+    bodyBridge:SetHidden(which ~= "bridge")
     T.TabActive(tabAddons, which == "addons")
     T.TabActive(tabInbox, which == "inbox")
     bodyAddons:SetHidden(which ~= "addons")
@@ -427,8 +431,10 @@ local function ShowTab(which)
         LayoutInbox()   -- unread lines show in color this time, then count as read
         for _, item in ipairs(CC.InboxList()) do item.unread = nil end
         if CC.RepaintHome then CC.RepaintHome() end
-    else
+    elseif which == "addons" then
         LayoutAddons()
+    else
+        CC.LayoutBridge(win:GetWidth() - 2 * MARGIN, win:GetHeight() - TOP - 16)
     end
     tabInbox:SetText(InboxTabText())
 end
@@ -464,9 +470,15 @@ local function Build()
     T.CloseTip(close)
     T.Gear(win, close, CC.OpenSettings, "Opens Settings > Addons > Fury's Command Center: the strip, the inbox, and which buttons and tiles are on the strip.")
 
+    tabBridge = T.Tab("$(parent)TabBridge", win)
+    tabBridge:SetDimensions(110, 32)
+    tabBridge:SetAnchor(TOPLEFT, win, TOPLEFT, MARGIN, 54)
+    tabBridge:SetText("Bridge")
+    tabBridge:SetHandler("OnClicked", function() ShowTab("bridge") end)
+    T.Tip(tabBridge, "What needs you across all your Fury addons, most urgent first, and what is coming up in the next 7 days.")
     tabAddons = T.Tab("$(parent)TabAddons", win)
     tabAddons:SetDimensions(110, 32)
-    tabAddons:SetAnchor(TOPLEFT, win, TOPLEFT, MARGIN, 54)
+    tabAddons:SetAnchor(LEFT, tabBridge, RIGHT, 6, 0)
     tabAddons:SetText("Addons")
     tabAddons:SetHandler("OnClicked", function() ShowTab("addons") end)
     T.Tip(tabAddons, "Your Fury addons: what each one has for you, Open and Settings. Then the Fury addons you don't have yet.")
@@ -483,11 +495,31 @@ local function Build()
 
     bodyAddons = Body("$(parent)Addons")
     bodyInbox = Body("$(parent)Inbox")
+    bodyBridge = CC.BuildBridge(win, function() SCENE_MANAGER:HideTopLevel(win) end)
+    bodyBridge:SetAnchor(TOPLEFT, win, TOPLEFT, MARGIN, TOP)
+    bodyBridge:SetAnchor(BOTTOMRIGHT, win, BOTTOMRIGHT, -MARGIN, -16)
+
+    -- 1.0.17: drag any edge to make the window bigger; the size is remembered.
+    resize = T.Resizable(win, {
+        minW = WIDTH, minH = HEIGHT,
+        get = function() return CC.saved.viewSize end,
+        save = function(w, h) CC.saved.viewSize = { w = w, h = h } end,
+        onSize = function()
+            if current == "bridge" and not win:IsHidden() then
+                CC.LayoutBridge(win:GetWidth() - 2 * MARGIN, win:GetHeight() - TOP - 16)
+            end
+        end,
+    })
+    ZO_PostHookHandler(win, "OnEffectivelyHidden", function()
+        CC.BridgeClosed()
+        CC.SyncCounting()   -- 1.0.23: the count timer stops when neither this window nor the strip shows
+    end)
+    ZO_PostHookHandler(win, "OnEffectivelyShown", function() CC.SyncCounting() end)
 
     SCENE_MANAGER:RegisterTopLevel(win, false)
 end
 
--- Opens the view on a tab ("addons" or "inbox"; default: the one last shown). "settings" opens
+-- Opens the view on a tab ("bridge", "addons" or "inbox"; default: the one last shown). "settings" opens
 -- the settings page in Settings > Addons.
 function CC.OpenView(which)
     if which == "settings" then
@@ -495,6 +527,10 @@ function CC.OpenView(which)
         return
     end
     if not win then Build() end
+    if win:IsHidden() then
+        CC.BridgeOpened()
+        resize:Fit()
+    end
     ShowTab(which or current)
     if win:IsHidden() then SCENE_MANAGER:ShowTopLevel(win) end
 end
@@ -526,7 +562,12 @@ end
 -- out again only when a card would gain or lose a line. Before, every card was hidden, rebuilt
 -- and placed again every 3 seconds while the window was open.
 function CC.RefreshCards()
-    if not (win and not win:IsHidden() and current == "addons") then return end
+    if not (win and not win:IsHidden()) then return end
+    if current == "bridge" then
+        CC.PaintBridge()
+        return
+    end
+    if current ~= "addons" then return end
     local addonList = CC.AddonList()
     for i = 1, #addonList do
         local entry = addonList[i]

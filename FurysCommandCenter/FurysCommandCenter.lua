@@ -15,6 +15,8 @@
 --   FurysCommandCenter:RegisterTile({ id, addon, name, glyph, essential, count, open, tip, order })
 --   FurysCommandCenter:Changed(id)      -- count one tile again now (nil: every tile)
 --   FurysCommandCenter:Post({ addon, text, level, open })   -- a message for the inbox (Inbox.lua)
+--   FurysCommandCenter:AddonLast(name)   -- sit below the other addons on the Addons tab
+--   FurysCommandCenter:RegisterTimeline({ id, addon, list })  -- things on a clock, for the Bridge (Bridge.lua)
 --
 -- See README.md, "For addon authors", for every field.
 
@@ -23,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "1.0.12"
+CC.version = "1.0.24"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -117,6 +119,25 @@ function CC:RegisterAddon(entry)
     if old and old.fromMenu then entry.fromMenu = nil end
     ListsChanged()
     if CC.Rebuild then CC.Rebuild() end
+end
+
+-- 1.0.22: an addon can ask to sit below the others on the Addons tab (a helper or companion
+-- tool, say). Those keep their A to Z order among themselves. Call it any time, with the
+-- `name` the addon registered with.
+local lastNames = {}
+function CC:AddonLast(name)
+    lastNames[name] = true
+    if CC.RefreshView then CC.RefreshView() end
+end
+
+-- The addons in the Addons tab's order: A to Z, then the ones that asked to be last, A to Z.
+function CC.AddonTabList()
+    local first, last = {}, {}
+    for _, entry in ipairs(CC.AddonList()) do
+        if lastNames[entry.name] then last[#last + 1] = entry else first[#first + 1] = entry end
+    end
+    for i = 1, #last do first[#first + 1] = last[i] end
+    return first
 end
 
 -- The same call, in the same shape, as Fury's Addons Menu's Register, so the shared Theme.lua
@@ -237,6 +258,8 @@ local DEFAULTS = {
     launchers = true,   -- a button per Fury addon on the strip
     quiet = false,      -- hide tiles that have nothing to show (false: they go dim)
     inboxOn = false,    -- 1.0.8: keep messages from Fury's addons in the Inbox tab (off until turned on)
+    grouped = false,    -- 1.0.21: one icon per addon with a hover list (off: one icon per tile)
+    stripWords = false, -- 1.0.21: the most urgent line in words at the end of a grouped row
     clock24 = false,    -- 1.0.12: times in every Fury addon on a 24-hour clock (off: 12-hour, 3:05 PM)
 }
 CC.DEFAULTS = DEFAULTS
@@ -357,7 +380,7 @@ end
 local function Chat(text) CC.Theme.Chat(text) end
 CC.Chat = Chat
 
-local HELP = "/fury opens the Command Center, /fury strip shows or hides the strip, /fury inbox opens the inbox, /fury settings opens its page in Settings > Addons. The first two have a key in Controls > Keybindings > Fury's Addons."
+local HELP = "/fury opens the Command Center on the tab you last used (/fury bridge, /fury addons), /fury strip shows or hides the strip, /fury inbox opens the inbox, /fury settings opens its page in Settings > Addons. The first two have a key in Controls > Keybindings > Fury's Addons."
 
 local function Slash(text)
     local word = zo_strlower(zo_strtrim(text or ""))
@@ -367,6 +390,8 @@ local function Slash(text)
         CC.OpenSettings()
     elseif word == "inbox" then
         CC.OpenView("inbox")
+    elseif word == "bridge" or word == "addons" then
+        CC.OpenView(word)
     elseif word == "demo" then
         CC.Demo()
     elseif word == "help" then

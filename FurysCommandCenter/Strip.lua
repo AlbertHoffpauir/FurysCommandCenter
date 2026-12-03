@@ -11,8 +11,8 @@
 local CC = FurysCommandCenter
 local T = CC.Theme
 
-local SMALL = { icon = 30, pad = 3, grip = 10, font = "$(BOLD_FONT)|14|thick-outline" }
-local BIG = { icon = 42, pad = 5, grip = 12, font = "$(BOLD_FONT)|18|thick-outline" }
+local SMALL = { icon = 30, pad = 3, grip = 10, font = "$(ANTIQUE_FONT)|14|thick-outline" }
+local BIG = { icon = 42, pad = 5, grip = 12, font = "$(ANTIQUE_FONT)|18|thick-outline" }
 local DIVIDER = 7
 local COUNT_EVERY = 3000   -- ms between counts while the strip shows
 local FALLBACK_GLYPH = "EsoUI/Art/MainMenu/menuBar_collections_up.dds"
@@ -52,6 +52,10 @@ local function StripItems()
     AddMenuItem(CC.saved.locked and "Unlock the strip" or "Lock the strip in place", function()
         CC.saved.locked = not CC.saved.locked
         CC.ApplyStrip()
+    end)
+    AddMenuItem(CC.saved.grouped and "One icon per tile" or "One icon per addon", function()
+        CC.saved.grouped = not CC.saved.grouped
+        CC.Rebuild()
     end)
     AddMenuItem(CC.saved.across and "Make it a column" or "Make it a row", function()
         CC.saved.across = not CC.saved.across
@@ -106,7 +110,7 @@ local function Button(key, glyph)
     count:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, 3, 3)
     count:SetDrawLayer(DL_OVERLAY)
     count:SetDrawLevel(2)
-    count:SetFont("$(BOLD_FONT)|13|soft-shadow-thin")
+    count:SetFont("$(ANTIQUE_FONT)|13|soft-shadow-thin")
     count:SetHidden(true)
     -- 1.0.12: the number sits on a small dark badge, so it reads on any icon and any background.
     local badge = T.Rect("$(parent)Badge", count, T.VOID, DL_OVERLAY, 1)
@@ -243,6 +247,274 @@ local function TileButton(tile)
 end
 
 ------------------------------------------------------------------------------
+-- 1.0.21: the grouped strip (Settings > Addons > Fury's Command Center > The strip > "One icon
+-- per addon"; off until turned on). One icon per Fury addon with the number of its lines that
+-- need you (the same lines as the Bridge's "Needs you", whether or not their tile is on the
+-- strip). An addon with something urgent gets a ring and a "!", so it never depends on color.
+-- Hovering an icon lists that addon's lines, each with its button.
+------------------------------------------------------------------------------
+local BUILTIN_GLYPH = "EsoUI/Art/MainMenu/menuBar_character_up.dds"   -- the Command Center's own tiles: you
+
+-- How many of an addon's lines need you, and the most urgent level among them.
+local function GroupCount(entry)
+    local count, worst = 0, nil
+    local list = CC.CardTiles(entry)
+    for i = 1, #list do
+        local n, level = CC.CountOf(list[i])
+        if n > 0 then
+            level = CC.LEVEL[level] and level or "warn"
+            if level ~= "good" then
+                count = count + 1
+                if not worst or CC.LEVEL[level].rank > CC.LEVEL[worst].rank then worst = level end
+            end
+        end
+    end
+    return count, worst
+end
+
+-- An addon's lines for the hover list: what needs you, most urgent first, then what is good to know.
+local function GroupLines(entry)
+    local lines = {}
+    for i, tile in ipairs(CC.CardTiles(entry)) do
+        local n, level = CC.CountOf(tile)
+        if n > 0 then
+            lines[#lines + 1] = { tile = tile, level = CC.LEVEL[level] and level or "warn", position = i }
+        end
+    end
+    table.sort(lines, function(a, b)
+        local ra, rb = CC.LEVEL[a.level].rank, CC.LEVEL[b.level].rank
+        if ra ~= rb then return ra > rb end
+        return a.position < b.position
+    end)
+    return lines
+end
+
+-- The ring and the "!" on an icon with something urgent (made the first time one is needed).
+local function Ring(button, on)
+    local ring = button.furyRing
+    if not ring then
+        if not on then return end
+        ring = WINDOW_MANAGER:CreateControl("$(parent)Ring", button, CT_BACKDROP)
+        ring:SetAnchor(TOPLEFT, button, TOPLEFT, -2, -2)
+        ring:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, 2, 2)
+        ring:SetEdgeTexture("", 1, 1, 2, 0)
+        ring:SetCenterColor(0, 0, 0, 0)
+        ring:SetEdgeColor(T.BAD:UnpackRGBA())
+        local bang = WINDOW_MANAGER:CreateControl("$(parent)Bang", button, CT_LABEL)
+        bang:SetFont("$(ANTIQUE_FONT)|15|soft-shadow-thick")
+        bang:SetText("!")
+        bang:SetAnchor(CENTER, button, TOPRIGHT, 0, 0)
+        bang:SetDrawLayer(DL_OVERLAY)
+        bang:SetDrawLevel(2)
+        T.Paint(bang, T.BAD)
+        local badge = T.Rect("$(parent)Badge", bang, T.VOID, DL_OVERLAY, 1)
+        badge:SetAnchor(TOPLEFT, bang, TOPLEFT, -4, 0)
+        badge:SetAnchor(BOTTOMRIGHT, bang, BOTTOMRIGHT, 4, 0)
+        badge:SetAlpha(0.88)
+        button.furyRing, button.furyBang = ring, bang
+    end
+    ring:SetHidden(not on)
+    button.furyBang:SetHidden(not on)
+end
+
+local function PaintGroup(button)
+    local n, worst = GroupCount(button.furyEntry)
+    if button.furyShown == n and button.furyWorst == worst then return end
+    button.furyShown, button.furyWorst = n, worst
+    local count = button.furyCount
+    if n > 0 then
+        count:SetText(n > 99 and "99+" or tostring(n))
+        T.Paint(count, LEVEL_COLOR[worst] or T.WARN)
+        count:SetHidden(false)
+        button:SetAlpha(1)
+    else
+        count:SetHidden(true)
+        button:SetAlpha(0.55)
+    end
+    Ring(button, worst == "bad")
+end
+
+-- The hover list --------------------------------------------------------------
+local FLY_W, FLY_ROW, FLY_MOST = 440, 30, 8
+local fly, flyOwner
+local flyRows = {}
+
+-- Is the cursor over this control (or within `pad` of it)?
+local function Over(control, pad)
+    local x, y = GetUIMousePosition()
+    return x >= control:GetLeft() - pad and x <= control:GetRight() + pad
+        and y >= control:GetTop() - pad and y <= control:GetBottom() + pad
+end
+
+local function HideFlyout()
+    if not fly or fly:IsHidden() then return end
+    EVENT_MANAGER:UnregisterForUpdate("FurysCommandCenterFly")
+    fly:SetHidden(true)
+    flyOwner = nil
+end
+
+local function FlyClicked(self)
+    local tile = self:GetParent().furyTile
+    HideFlyout()
+    CC.RunTile(tile)
+end
+
+local function FlyButtonEntered(self)
+    local tile = self:GetParent().furyTile
+    local tip = tile.action and tile.action.tip or CC.TileTip(tile)
+    T.ShowTipAt(self, (tip and tip ~= "") and tip or ("Opens " .. tile.name .. "."), LEFT, self, RIGHT, 8, 0)
+end
+
+local function FlyRow(i)
+    local row = flyRows[i]
+    if row then return row end
+    row = WINDOW_MANAGER:CreateControl("FurysCommandCenterFlyRow" .. i, fly, CT_CONTROL)
+    row:SetDimensions(FLY_W - 24, FLY_ROW)
+    row:SetAnchor(TOPLEFT, fly, TOPLEFT, 12, 40 + (i - 1) * FLY_ROW)
+    local icon = WINDOW_MANAGER:CreateControl("$(parent)Icon", row, CT_TEXTURE)
+    icon:SetDimensions(20, 20)
+    icon:SetAnchor(LEFT, row, LEFT, 0, 0)
+    local word = WINDOW_MANAGER:CreateControl("$(parent)Word", row, CT_LABEL)
+    word:SetFont(T.FONT_SMALL)
+    word:SetAnchor(LEFT, icon, RIGHT, 4, 0)
+    local button = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("$(parent)Do", row, "ZO_DefaultButton"))
+    button:SetDimensions(72, 26)
+    button:SetAnchor(RIGHT, row, RIGHT, 0, 0)
+    button:SetHandler("OnClicked", FlyClicked)
+    button:SetHandler("OnMouseEnter", FlyButtonEntered)
+    button:SetHandler("OnMouseExit", T.HideTip)
+    local text = WINDOW_MANAGER:CreateControl("$(parent)Text", row, CT_LABEL)
+    text:SetFont(T.FONT_BODY)
+    T.Paint(text, T.TEXT)
+    text:SetAnchor(LEFT, row, LEFT, 86, 0)
+    text:SetAnchor(RIGHT, row, RIGHT, -80, 0)
+    text:SetMaxLineCount(1)
+    text:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
+    row.furyIcon, row.furyWord, row.furyDo, row.furyTextLabel = icon, word, button, text
+    flyRows[i] = row
+    return row
+end
+
+local function BuildFlyout()
+    fly = WINDOW_MANAGER:CreateTopLevelWindow("FurysCommandCenterFly")
+    fly:SetHidden(true)
+    fly:SetMouseEnabled(true)
+    fly:SetClampedToScreen(true)
+    fly:SetDrawTier(DT_HIGH)
+    fly:SetWidth(FLY_W)
+    local bg = WINDOW_MANAGER:CreateControl("$(parent)Bg", fly, CT_BACKDROP)
+    bg:SetAnchorFill(fly)
+    bg:SetEdgeTexture("", 1, 1, 1, 0)
+    bg:SetCenterColor(T.PANEL.r, T.PANEL.g, T.PANEL.b, 0.96)
+    bg:SetEdgeColor(T.EDGE:UnpackRGBA())
+    local name = WINDOW_MANAGER:CreateControl("$(parent)Name", fly, CT_LABEL)
+    name:SetFont(T.FONT_HEADER)
+    T.Paint(name, T.BLUE)
+    name:SetAnchor(TOPLEFT, fly, TOPLEFT, 12, 10)
+    local state = WINDOW_MANAGER:CreateControl("$(parent)State", fly, CT_LABEL)
+    state:SetFont(T.FONT_SMALL)
+    state:SetAnchor(TOPRIGHT, fly, TOPRIGHT, -12, 13)
+    local foot = WINDOW_MANAGER:CreateControl("$(parent)Foot", fly, CT_LABEL)
+    foot:SetFont(T.FONT_SMALL)
+    T.Paint(foot, T.MUTED)
+    foot:SetAnchor(BOTTOMLEFT, fly, BOTTOMLEFT, 12, -8)
+    foot:SetWidth(FLY_W - 24)
+    fly.furyName, fly.furyState, fly.furyFoot = name, state, foot
+end
+
+local function FillFlyout(entry)
+    local lines = GroupLines(entry)
+    local needs, worst = GroupCount(entry)
+    fly.furyName:SetText(entry.name)
+    if needs > 0 then
+        fly.furyState:SetText(needs == 1 and "1 needs you" or (needs .. " need you"))
+        T.Paint(fly.furyState, LEVEL_COLOR[worst] or T.WARN)
+    else
+        fly.furyState:SetText(#CC.CardTiles(entry) > 0 and "All clear" or "")
+        T.Paint(fly.furyState, T.GOOD)
+    end
+    local shown = zo_min(#lines, FLY_MOST)
+    for i = 1, zo_max(shown, #flyRows) do
+        local row = FlyRow(i)
+        local line = lines[i]
+        if i > shown then
+            row:SetHidden(true)
+        else
+            local level = CC.LEVEL[line.level]
+            row.furyTile = line.tile
+            row.furyIcon:SetTexture(level.icon)
+            T.Paint(row.furyIcon, level.color)
+            row.furyWord:SetText(level.word)
+            T.Paint(row.furyWord, level.color)
+            row.furyTextLabel:SetText(CC.TileLine(line.tile))
+            row.furyDo:SetText(CC.ActionName(line.tile))
+            row:SetHidden(false)
+        end
+    end
+    local hint = ClickHint(entry)
+    if #lines > shown then hint = "And " .. (#lines - shown) .. " more in the Command Center window. " .. hint end
+    fly.furyFoot:SetText("Click the icon. " .. hint)
+    fly:SetHeight(40 + shown * FLY_ROW + 10 + fly.furyFoot:GetTextHeight() + 8)
+end
+
+local function ShowFlyout(button)
+    if not fly then BuildFlyout() end
+    T.HideTip()
+    flyOwner = button
+    FillFlyout(button.furyEntry)
+    fly:ClearAnchors()
+    if CC.saved.across then
+        fly:SetAnchor(TOPLEFT, button, BOTTOMLEFT, -4, 6)
+    else
+        fly:SetAnchor(TOPLEFT, button, TOPRIGHT, 6, -4)
+    end
+    fly:SetHidden(false)
+    -- it stays while the cursor is on the icon or on the list (the small gap between them counts)
+    EVENT_MANAGER:RegisterForUpdate("FurysCommandCenterFly", 150, function()
+        if not flyOwner or strip:IsHidden() or flyOwner:IsHidden() or not (Over(flyOwner, 8) or Over(fly, 8)) then HideFlyout() end
+    end)
+end
+
+local function GroupButton(entry)
+    local button, new = Button("group:" .. entry.name, entry.builtin and BUILTIN_GLYPH or entry.glyph or FALLBACK_GLYPH)
+    button.furyEntry = entry
+    button.furyGroup = true
+    if not new then return button end
+    button:SetHandler("OnClicked", function(self, mouse)
+        local entry = self.furyEntry
+        HideFlyout()
+        if IsShiftKeyDown() or (mouse == MOUSE_BUTTON_INDEX_RIGHT and not entry.settings) then
+            AddonMenu(self, entry)
+        elseif mouse == MOUSE_BUTTON_INDEX_RIGHT then
+            entry.settings()
+        else
+            entry.open()
+        end
+    end)
+    button:SetHandler("OnMouseEnter", ShowFlyout)
+    return button
+end
+
+-- 1.0.21: the most urgent line of all, in words, at the end of a grouped row (a setting).
+local words
+
+local function TopWords()
+    local first = CC.BridgeNeeds()[1]
+    if first and first.level ~= "good" then return first.text, LEVEL_COLOR[first.level] or T.WARN end
+    return "All clear", T.MUTED
+end
+
+local function PaintWords()
+    if not words or words:IsHidden() then return end
+    local text, color = TopWords()
+    if words.furyText ~= text or words.furyColor ~= color then
+        words.furyText, words.furyColor = text, color
+        words:SetText(text)
+        T.Paint(words, color)
+    end
+end
+
+------------------------------------------------------------------------------
 -- Counting: every few seconds while the strip shows, and at once on CC:Changed.
 ------------------------------------------------------------------------------
 local Layout
@@ -278,8 +550,11 @@ local function CountAll(onlyId)
         if tile and (onlyId == nil or tile.id == onlyId) then
             local busy = PaintTile(button)
             if CC.saved.quiet and not busy then relayout = true end
+        elseif button.furyGroup then
+            PaintGroup(button)
         end
     end
+    PaintWords()
     if CC.saved.quiet and not relayout then
         -- a hidden quiet tile may have something now
         for _, tile in ipairs(CC.TileList()) do
@@ -302,22 +577,36 @@ function CC.Recount(id)
     if CC.RefreshView then CC.RefreshView() end
 end
 
+local StopCounting
+
+-- 1.0.23: the timer itself only runs while the strip or the window is on screen. Before, it
+-- kept ticking every 3 seconds while both were hidden and only skipped the counting.
 local function StartCounting()
     if counting then return end
     counting = true
     EVENT_MANAGER:RegisterForUpdate("FurysCommandCenterCount", COUNT_EVERY, function()
-        -- 1.0.11: rests while nobody can see a number (strip hidden and the window closed)
         local viewOpen = CC.ViewOpen()
-        if strip:IsHidden() and not viewOpen then return end
+        if strip:IsHidden() and not viewOpen then
+            StopCounting()   -- nobody can see a number: the timer goes away until one shows again
+            return
+        end
         CountAll()
         if viewOpen then CC.RefreshCards() end
     end)
 end
 
-local function StopCounting()
+StopCounting = function()
     if not counting then return end
     counting = false
     EVENT_MANAGER:UnregisterForUpdate("FurysCommandCenterCount")
+end
+
+-- Starts or stops the timer to match what is on screen. `stripShowing` is given by the strip's
+-- own show and hide (its control may not have changed yet at that moment).
+function CC.SyncCounting(stripShowing)
+    if not strip then return end
+    if stripShowing == nil then stripShowing = not strip:IsHidden() end
+    if stripShowing or CC.ViewOpen() then StartCounting() else StopCounting() end
 end
 
 ------------------------------------------------------------------------------
@@ -332,8 +621,14 @@ Layout = function()
 
     shownList[1] = HomeButton()
     local firstTile = 2
+    local grouped = CC.saved.grouped
+    -- 1.0.21, grouped: one icon per addon that has tiles (or may have a plain button)
+    for _, entry in ipairs(grouped and CC.AddonList() or {}) do
+        local has = #CC.CardTiles(entry) > 0
+        if has or (CC.LauncherOn(entry) and not entry.builtin) then shownList[#shownList + 1] = GroupButton(entry) end
+    end
     -- each addon by name: its tiles on the strip, which are its way in, or else its plain button
-    for _, entry in ipairs(CC.AddonList()) do
+    for _, entry in ipairs(grouped and {} or CC.AddonList()) do
         local any = false
         for _, tile in ipairs(CC.TileList(entry.name)) do
             if CC.TileOn(tile) and (not CC.saved.quiet or CC.CountOf(tile) > 0) then
@@ -370,11 +665,29 @@ Layout = function()
         button.furyCount:SetFont(size.font)
         button.furyCount:SetHidden(true)
         button:SetAlpha(1)
-        button.furyShown, button.furyColor = nil, nil   -- so the count below is drawn
+        button.furyShown, button.furyColor, button.furyWorst = nil, nil, nil   -- so the count below is drawn
         button:SetHidden(false)
         at = at + size.icon + size.pad
     end
     divider:SetHidden(not (hasTiles and firstTile > 1))
+
+    -- 1.0.21: the top item in words, after the last icon of a grouped row
+    local showWords = grouped and across and CC.saved.stripWords == true
+    if showWords and not words then
+        words = WINDOW_MANAGER:CreateControl("$(parent)Words", strip, CT_LABEL)
+        words:SetFont(T.FONT_SMALL)
+        words:SetMaxLineCount(1)
+        words:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
+        words:SetWidth(240)
+    end
+    if words then
+        words:SetHidden(not showWords)
+        if showWords then
+            words:ClearAnchors()
+            words:SetAnchor(LEFT, strip, LEFT, at + 6, 0)
+            at = at + 6 + 240 + size.pad
+        end
+    end
 
     local long, short = at, size.icon + 2 * size.pad
     grip:ClearAnchors()
@@ -390,8 +703,10 @@ Layout = function()
 
     -- counts, without laying out again
     for _, button in ipairs(shownList) do
-        if button.furyTile then PaintTile(button) end
+        if button.furyTile then PaintTile(button) elseif button.furyGroup then PaintGroup(button) end
     end
+    PaintWords()
+    HideFlyout()
     PaintHome(shownList[1])
 end
 
@@ -407,7 +722,7 @@ function CC.ApplyStrip()
     else
         HUD_SCENE:RemoveFragment(fragment)
     end
-    if saved.shown then StartCounting() else StopCounting() end
+    CC.SyncCounting()
 end
 
 -- Lays the strip out again after something was registered or a setting changed.
@@ -469,7 +784,12 @@ local function Build()
     fragment = ZO_HUDFadeSceneFragment:New(strip)
     -- 1.0.11: the numbers are brought up to date the moment the strip comes back into view
     fragment:RegisterCallback("StateChange", function(_, newState)
-        if newState == SCENE_FRAGMENT_SHOWING and CC.saved.shown then CountAll() end
+        if newState == SCENE_FRAGMENT_SHOWING then
+            if CC.saved.shown then CountAll() end
+            CC.SyncCounting(true)
+        elseif newState == SCENE_FRAGMENT_HIDDEN then
+            CC.SyncCounting(false)   -- 1.0.23: no timer while the strip is out of sight
+        end
     end)
     HUD_UI_SCENE:AddFragment(fragment)
     EVENT_MANAGER:RegisterForEvent("FurysCommandCenterStrip", EVENT_PLAYER_COMBAT_STATE, CC.ApplyStrip)

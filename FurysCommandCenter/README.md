@@ -7,7 +7,9 @@ One place for all of **Fury's addons** in The Elder Scrolls Online.
 **Requires:** [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It is a separate download: search for it in Minion (Minion 3 does not install libraries for you) or get it from ESOUI. Without it, this addon will not load.
 
 - **The strip.** A small bar you can drag anywhere, as a row or a column: your Fury addons A to Z, each one as its tiles (a number for the things that need you) or, when it has no tile on the strip, a plain button. Icons only; hover one to see what it is. Left-click opens the addon right where the tile points, right-click opens that addon's settings, Shift+click gives a menu (the tile's extra choices, take it off the strip, the strip's options). It hides in combat.
-- **The Command Center window** (`/fury`). A card for each Fury addon you have, status first: one line per thing it watches with its number in color ("2 pending applications", "1 new bank alert", "4 writs open on 2 characters"), "All clear" or "N need you" at the top, and small Open and Settings links. Then the Fury addons you don't have yet, each with a button to its ESOUI page.
+- **One icon per addon (optional).** Settings > Addons > Fury's Command Center > The strip > "One icon per addon" swaps the tiles for one icon per Fury addon, with the number of its lines that need you. An addon with something urgent gets a ring and a "!". Hover an icon for that addon's lines, each with its own button. "Name the top item in words" writes the most urgent line at the end of the row. Both start turned off.
+- **The Bridge** (`/fury`, the window's first tab). What needs you across all your Fury addons in one list, most urgent first (Urgent, To do: a word and an icon each), with a button that opens the right place, and a "Good to know" block under it for the tiles that only report. Beside it, what is coming up in the next 7 days: resets, the guild trader change, research and riding on this character. On top, your gold, bag, bank and reset timers. Drag any edge to resize the window.
+- **The Addons tab.** A card for each Fury addon you have, status first: one line per thing it watches with its number in color ("2 pending applications", "1 new bank alert", "4 writs open on 2 characters"), "All clear" or "N need you" at the top, and small Open and Settings links. Then the Fury addons you don't have yet, each with a button to its ESOUI page.
 - **Built-in tiles.** Useful with no other addon: bag almost full, gear needs repair, weapon charge low, unread mail, and (without Fury's Character Tracker) riding lesson ready and skill points to spend. All start turned off.
 - **Inbox** (`/fury inbox`). Tiles count what needs you now; the inbox keeps what happened while you weren't looking (an automatic demotion, a watched player joining, research done). The Command Center's icon on the strip shows how many are unread. Starts turned off.
 - **Settings.** In Settings > Addons > Fury's Command Center (`/fury settings`, or the gear in the window): the strip's options, the inbox, and a box for every button and tile: on the strip or not.
@@ -41,6 +43,7 @@ FurysCommandCenter:RegisterAddon({
     settings = function() ... end,           -- opens your settings (optional)
     about = "One line on what it does.",     -- shown on your card (optional)
 })                                           -- (addons are sorted by name; an old `order` is ignored)
+FurysCommandCenter:AddonLast("My Addon")     -- optional: sit below the other addons on the Addons tab
 
 FurysCommandCenter:RegisterTile({
     id = "MyAddon.pending",                  -- unique: "<AddonFolder>.<what>"
@@ -59,6 +62,16 @@ FurysCommandCenter:RegisterTile({
 })
 
 FurysCommandCenter:Changed("MyAddon.pending") -- the number changed: show it now
+
+-- The Bridge (1.0.17). A tile may also carry the button for its "Needs you" line:
+--     action = { name = "Review", run = function() ... end, tip = "What the button does." },
+-- and anything on a clock goes on "Coming up":
+FurysCommandCenter:RegisterTimeline({
+    id = "MyAddon.events", addon = "My Addon",
+    list = function() return {               -- asked only while the Bridge is on screen
+        { at = 1796400000, text = "Raffle ends", sub = "My guild", open = function() ... end },
+    } end,
+})
 
 FurysCommandCenter:Post({                     -- a line in the inbox (kept only while the player has it on)
     addon = "My Addon",                      -- the name you registered with

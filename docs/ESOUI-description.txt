@@ -15,10 +15,13 @@
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/SIZE]
-A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z, each one as its tiles, with a number on them for the things that need you. An addon with no tile on the strip gets a plain button instead. Icons only: hover one to see what it is. [B]Left-click[/B] opens the addon right where the tile points, [B]right-click[/B] opens that addon's settings, [B]Shift+click[/B] gives a menu (take it off the strip, the strip's options). It hides in combat.[/QUOTE]
+A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z, each one as its tiles, with a number on them for the things that need you. An addon with no tile on the strip gets a plain button instead. Icons only: hover one to see what it is. [B]Left-click[/B] opens the addon right where the tile points, [B]right-click[/B] opens that addon's settings, [B]Shift+click[/B] gives a menu (take it off the strip, the strip's options). It hides in combat.
+
+[B]One icon per addon (optional):[/B] a setting swaps the tiles for one icon per Fury addon, with the number of its lines that need you, and a ring and a "!" on an addon with something urgent. Hover an icon for that addon's lines, each with its own button. Starts turned off.[/QUOTE]
 [LIST]
 [*][COLOR="#A08CFF"][B]On from the start.[/B][/COLOR]  Installing the Command Center is the choice to have it, so the strip and its most useful tiles are on right away. Every other tile starts turned off.
-[*][COLOR="#A08CFF"][B]Status first.[/B][/COLOR]  [FONT="Courier New"][B]/fury[/B][/FONT] opens a window with a card per Fury addon: "All clear" or "2 need you" at the top, one line per thing it watches with its number in color, and small Open and Settings links. Click a line to go straight there.
+[*][COLOR="#A08CFF"][B]The Bridge.[/B][/COLOR]  [FONT="Courier New"][B]/fury[/B][/FONT] opens a window on the Bridge: everything your Fury addons are counting in one list, most urgent first (Urgent, To do: a word and an icon each, never color alone), with a button that opens the right place. Beside it, what is coming up in the next 7 days, and on top your gold, bag, bank and reset timers. Drag any edge to resize the window.
+[*][COLOR="#A08CFF"][B]Status first.[/B][/COLOR]  The Addons tab has a card per Fury addon: "All clear" or "2 need you" at the top, one line per thing it watches with its number in color, and small Open and Settings links. Click a line to go straight there.
 [*][COLOR="#A08CFF"][B]Built-in tiles.[/B][/COLOR]  Useful with no other addon at all: bag almost full, gear needs repair, weapon charge low, unread mail, and (when Fury's Character Tracker isn't installed) riding lesson ready and skill points to spend. All start turned off: pick yours in Settings > Addons > Fury's Command Center.
 [*][COLOR="#A08CFF"][B]Inbox.[/B][/COLOR]  Tiles count what needs you now; the inbox keeps what happened while you weren't looking: an automatic demotion, a watched player joining, research done. The Command Center's own icon on the strip shows how many are unread. Starts turned off ([FONT="Courier New"][B]/fury inbox[/B][/FONT], or Settings > Addons > Fury's Command Center).
 [*][COLOR="#A08CFF"][B]Every tile is a choice.[/B][/COLOR]  Settings > Addons > Fury's Command Center has a box for every button and tile, plus row or column, bigger icons, lock in place, hide in combat and more.
@@ -38,6 +41,8 @@ The tiles need the latest version of each addon.
 [LIST]
 [*][FONT="Courier New"][B]/fury[/B][/FONT] open or close the Command Center
 [*][FONT="Courier New"][B]/fury strip[/B][/FONT] show or hide the strip
+[*][FONT="Courier New"][B]/fury bridge[/B][/FONT] the Bridge tab
+[*][FONT="Courier New"][B]/fury addons[/B][/FONT] the Addons tab
 [*][FONT="Courier New"][B]/fury inbox[/B][/FONT] the Inbox tab
 [*][FONT="Courier New"][B]/fury settings[/B][/FONT] Settings > Addons > Fury's Command Center
 [*][FONT="Courier New"][B]/fury demo[/B][/FONT] four test tiles to try the strip with (gone after a reload)
