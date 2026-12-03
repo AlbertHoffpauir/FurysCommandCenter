@@ -2,6 +2,7 @@
 
 [COLOR="#A08CFF"][B]Credits[/B][/COLOR]
 [LIST]
+[*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
 [*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
 [*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
 [/LIST][/QUOTE]
@@ -11,19 +12,24 @@
 [CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Command Center[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
 
 [B]Pending applications, bank alerts, writs still open, endeavors left: how do you see all of it without opening five windows?[/B] Fury's Command Center puts it on one small strip and one window. It takes over from Fury's Addons Menu.
+
+[B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/SIZE]
 A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z, each one as its tiles, with a number on them for the things that need you. An addon with no tile on the strip gets a plain button instead. Icons only: hover one to see what it is. [B]Left-click[/B] opens the addon right where the tile points, [B]right-click[/B] opens that addon's settings, [B]Shift+click[/B] gives a menu (take it off the strip, the strip's options). It hides in combat.[/QUOTE]
 [LIST]
 [*][COLOR="#A08CFF"][B]On from the start.[/B][/COLOR]  Installing the Command Center is the choice to have it, so the strip and its most useful tiles are on right away. Every other tile starts turned off.
 [*][COLOR="#A08CFF"][B]Status first.[/B][/COLOR]  [FONT="Courier New"][B]/fury[/B][/FONT] opens a window with a card per Fury addon: "All clear" or "2 need you" at the top, one line per thing it watches with its number in color, and small Open and Settings links. Click a line to go straight there.
-[*][COLOR="#A08CFF"][B]Every tile is a choice.[/B][/COLOR]  The Settings tab has a box for every button and tile, plus row or column, bigger icons, lock in place, hide in combat and more.
+[*][COLOR="#A08CFF"][B]Built-in tiles.[/B][/COLOR]  Useful with no other addon at all: bag almost full, gear needs repair, weapon charge low, unread mail, and (when Fury's Character Tracker isn't installed) riding lesson ready and skill points to spend. All start turned off: pick yours in Settings > Addons > Fury's Command Center.
+[*][COLOR="#A08CFF"][B]Inbox.[/B][/COLOR]  Tiles count what needs you now; the inbox keeps what happened while you weren't looking: an automatic demotion, a watched player joining, research done. The Command Center's own icon on the strip shows how many are unread. Starts turned off ([FONT="Courier New"][B]/fury inbox[/B][/FONT], or Settings > Addons > Fury's Command Center).
+[*][COLOR="#A08CFF"][B]Every tile is a choice.[/B][/COLOR]  Settings > Addons > Fury's Command Center has a box for every button and tile, plus row or column, bigger icons, lock in place, hide in combat and more.
 [/LIST]
-[B]Requires:[/B] nothing. The tiles come from Fury's addons themselves, so install the ones you use. Fury's addons work without the Command Center too.
+[B]Requires:[/B] nothing. The built-in tiles work on their own; the rest come from Fury's addons themselves, so install the ones you use. Fury's addons work without the Command Center too.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What the tiles show[/B][/COLOR][/FONT][/SIZE]
 [QUOTE][LIST]
-[*][COLOR="#A08CFF"][B]Fury's Guild Toolset:[/B][/COLOR]  pending guild applications (click to open the game's Applications page; Shift+click to pick the guild), new bank alerts, and members waiting for a warn or demote.
-[*][COLOR="#A08CFF"][B]Fury's Character Tracker:[/B][/COLOR]  daily writs still open today on your characters, and the account's daily endeavors left.
+[*][COLOR="#A08CFF"][B]Built in:[/B][/COLOR]  bag almost full, gear needs repair, weapon charge low, unread mail, riding lesson ready, skill points to spend (all off until you pick them).
+[*][COLOR="#A08CFF"][B]Fury's Guild Toolset:[/B][/COLOR]  pending guild applications (click to open the game's Applications page; Shift+click to pick the guild), new bank alerts, and members waiting for a warn or demote; and, off until you pick them, inactive members, watched players who joined, the raffle and anniversaries waiting. With the inbox on, its alerts leave a line there too.
+[*][COLOR="#A08CFF"][B]Fury's Character Tracker:[/B][/COLOR]  daily writs still open today on your characters, and the account's daily endeavors left; and, off until you pick it, Ready for you (research slots, riding, daily rewards, skill points, weeklies). With the inbox on, its research and riding alerts leave a line there too.
 [*][COLOR="#A08CFF"][B]Fury's other addons[/B][/COLOR]  get a card and a button now, and their own tiles in later updates.
 [/LIST][/QUOTE]
 The tiles need the latest version of each addon.
@@ -32,7 +38,8 @@ The tiles need the latest version of each addon.
 [LIST]
 [*][FONT="Courier New"][B]/fury[/B][/FONT] open or close the Command Center
 [*][FONT="Courier New"][B]/fury strip[/B][/FONT] show or hide the strip
-[*][FONT="Courier New"][B]/fury settings[/B][/FONT] the Settings tab
+[*][FONT="Courier New"][B]/fury inbox[/B][/FONT] the Inbox tab
+[*][FONT="Courier New"][B]/fury settings[/B][/FONT] Settings > Addons > Fury's Command Center
 [*][FONT="Courier New"][B]/fury demo[/B][/FONT] four test tiles to try the strip with (gone after a reload)
 [*][FONT="Courier New"][B]/furycc[/B][/FONT] does the same as /fury
 [/LIST]
@@ -47,7 +54,7 @@ No. The Command Center does everything the Addons Menu did and more, and [FONT="
 Drag its violet line. Right-click its first button (the Command Center's own) to lock it in place, make it a column or hide it.
 
 [B]A tile shows 0 and is dim.[/B]
-Nothing needs you there. Turn on "Hide tiles with nothing to show" in the Settings tab if you would rather not see it.
+Nothing needs you there. Turn on "Hide tiles with nothing to show" in Settings > Addons > Fury's Command Center if you would rather not see it.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]

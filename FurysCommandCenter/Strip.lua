@@ -4,6 +4,9 @@
 -- right-click opens the addon's settings, Shift+click gives a menu. Plain buttons work the same.
 -- Tiles show a number; a tile with nothing to show goes dim (or away, if the player asked).
 -- Hidden in combat.
+-- 1.0.11: nothing is counted while the strip is out of sight (in combat, in menus), and it is
+-- counted the moment it comes back. A button's click and hover code is set once, when the button
+-- is made, and its number is only redrawn when it changes.
 
 local CC = FurysCommandCenter
 local T = CC.Theme
@@ -27,17 +30,17 @@ local function OverTexture(glyph)
     return glyph
 end
 
+-- 1.0.12: the Fury Night tip box (Theme.lua). Under a row of icons, beside a column.
 local function ShowTip(control, text)
     if CC.saved.across then
-        InitializeTooltip(InformationTooltip, control, BOTTOM, 0, -6, TOP)
+        T.ShowTipAt(control, text, TOP, control, BOTTOM, 0, 6)
     else
-        InitializeTooltip(InformationTooltip, control, LEFT, 6, 0, RIGHT)
+        T.ShowTipAt(control, text, LEFT, control, RIGHT, 6, 0)
     end
-    SetTooltipText(InformationTooltip, text)
 end
 
 local function HideTip()
-    ClearTooltip(InformationTooltip)
+    T.HideTip()
 end
 
 ------------------------------------------------------------------------------
@@ -45,7 +48,7 @@ end
 ------------------------------------------------------------------------------
 local function StripItems()
     AddMenuItem("Fury's Command Center", function() CC.OpenView("addons") end)
-    AddMenuItem("Strip and tile settings", function() CC.OpenView("settings") end)
+    AddMenuItem("Strip and tile settings", function() CC.OpenSettings() end)
     AddMenuItem(CC.saved.locked and "Unlock the strip" or "Lock the strip in place", function()
         CC.saved.locked = not CC.saved.locked
         CC.ApplyStrip()
@@ -89,9 +92,10 @@ end
 ------------------------------------------------------------------------------
 -- Buttons
 ------------------------------------------------------------------------------
+-- Returns the button and whether it was just made (its click and hover code is set then, once).
 local function Button(key, glyph)
     local button = buttons[key]
-    if button then return button end
+    if button then return button, false end
     local index = 0
     for _ in pairs(buttons) do index = index + 1 end
     button = WINDOW_MANAGER:CreateControl("FurysCommandCenterStripButton" .. (index + 1), strip, CT_BUTTON)
@@ -101,19 +105,63 @@ local function Button(key, glyph)
     local count = WINDOW_MANAGER:CreateControl("$(parent)Count", button, CT_LABEL)
     count:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, 3, 3)
     count:SetDrawLayer(DL_OVERLAY)
+    count:SetDrawLevel(2)
+    count:SetFont("$(BOLD_FONT)|13|soft-shadow-thin")
     count:SetHidden(true)
+    -- 1.0.12: the number sits on a small dark badge, so it reads on any icon and any background.
+    local badge = T.Rect("$(parent)Badge", count, T.VOID, DL_OVERLAY, 1)
+    badge:SetAnchor(TOPLEFT, count, TOPLEFT, -4, -1)
+    badge:SetAnchor(BOTTOMRIGHT, count, BOTTOMRIGHT, 4, 1)
+    badge:SetAlpha(0.88)
     button.furyCount = count
     buttons[key] = button
-    return button
+    return button, true
+end
+
+-- 1.0.8: with the inbox on, the Command Center's own icon shows how many messages are unread,
+-- and a left-click opens the Inbox tab while there are any.
+local function PaintHome(button)
+    local n = CC.UnreadCount()
+    if button.furyShown == n then return end
+    button.furyShown = n
+    local count = button.furyCount
+    if n > 0 then
+        count:SetText(n > 99 and "99+" or tostring(n))
+        T.Paint(count, T.VIOLET)
+        count:SetHidden(false)
+    else
+        count:SetHidden(true)
+    end
 end
 
 local function HomeButton()
-    local button = Button("home", T.GLYPH)
+    local button, new = Button("home", T.GLYPH)
+    if not new then return button end
+    button.furyHome = true
     button:SetHandler("OnClicked", function(self, mouse)
-        if mouse == MOUSE_BUTTON_INDEX_RIGHT then HomeMenu(self) else CC.ToggleView() end
+        if mouse == MOUSE_BUTTON_INDEX_RIGHT then
+            HomeMenu(self)
+        elseif CC.UnreadCount() > 0 then
+            CC.OpenView("inbox")
+        else
+            CC.ToggleView()
+        end
     end)
     button:SetHandler("OnMouseEnter", function(self)
-        ShowTip(self, VIOLET .. "Fury's Command Center|r\nLeft-click: open it. Right-click: the strip's options.\nDrag the violet line to move the strip.")
+        local lines = { VIOLET .. "Fury's Command Center|r", "Left-click: open it. Right-click: the strip's options.", "Drag the violet line to move the strip." }
+        local n = CC.UnreadCount()
+        if n > 0 then
+            lines[#lines + 1] = string.format("%d unread %s in the inbox (click to read):", n, n == 1 and "message" or "messages")
+            local shown = 0
+            for _, item in ipairs(CC.InboxList()) do
+                if item.unread then
+                    shown = shown + 1
+                    if shown > 5 then lines[#lines + 1] = "..."; break end
+                    lines[#lines + 1] = item.text
+                end
+            end
+        end
+        ShowTip(self, table.concat(lines, "\n"))
     end)
     button:SetHandler("OnMouseExit", HideTip)
     return button
@@ -128,8 +176,11 @@ local function ClickHint(entry)
 end
 
 local function AddonButton(entry)
-    local button = Button("addon:" .. entry.name, entry.glyph or FALLBACK_GLYPH)
+    local button, new = Button("addon:" .. entry.name, entry.glyph or FALLBACK_GLYPH)
+    button.furyEntry = entry   -- the click and hover code reads it from the button
+    if not new then return button end
     button:SetHandler("OnClicked", function(self, mouse)
+        local entry = self.furyEntry
         if IsShiftKeyDown() or (mouse == MOUSE_BUTTON_INDEX_RIGHT and not entry.settings) then
             AddonMenu(self, entry)
         elseif mouse == MOUSE_BUTTON_INDEX_RIGHT then
@@ -139,18 +190,32 @@ local function AddonButton(entry)
         end
     end)
     button:SetHandler("OnMouseEnter", function(self)
+        local entry = self.furyEntry
         ShowTip(self, VIOLET .. entry.name .. "|r\n" .. ClickHint(entry))
     end)
     button:SetHandler("OnMouseExit", HideTip)
     return button
 end
 
+local tileKeys = {}   -- tile id -> its key in `buttons`, made once
+
+local function TileKey(id)
+    local key = tileKeys[id]
+    if not key then
+        key = "tile:" .. id
+        tileKeys[id] = key
+    end
+    return key
+end
+
 local function TileButton(tile)
     local entry = CC.addons[tile.addon]
     local glyph = tile.glyph or (entry and entry.glyph) or FALLBACK_GLYPH
-    local button = Button("tile:" .. tile.id, glyph)
-    button.furyTile = tile
+    local button, new = Button(TileKey(tile.id), glyph)
+    button.furyTile = tile   -- the click and hover code reads it from the button
+    if not new then return button end
     button:SetHandler("OnClicked", function(self, mouse)
+        local tile = self.furyTile
         local owner = CC.addons[tile.addon]
         if IsShiftKeyDown() or (mouse == MOUSE_BUTTON_INDEX_RIGHT and not (owner and owner.settings)) then
             TileMenu(self, tile)
@@ -162,6 +227,8 @@ local function TileButton(tile)
     end)
     button:SetHandler("OnMouseEnter", function(self)
         -- the addon's name and the clicks on top, so a long tip can't bury them
+        local tile = self.furyTile
+        local entry = CC.addons[tile.addon]
         local n = CC.CountOf(tile)
         local lines = {}
         if entry then lines[#lines + 1] = VIOLET .. entry.name .. "|r" end
@@ -182,15 +249,20 @@ local Layout
 
 local function PaintTile(button)
     local n, level = CC.CountOf(button.furyTile)
-    local count = button.furyCount
-    if n > 0 then
-        count:SetText(n > 999 and "999+" or tostring(n))
-        T.Paint(count, LEVEL_COLOR[level or "warn"] or T.WARN)
-        count:SetHidden(false)
-        button:SetAlpha(1)
-    else
-        count:SetHidden(true)
-        button:SetAlpha(0.4)
+    local color = LEVEL_COLOR[level or "warn"] or T.WARN
+    -- drawn again only when the number or its color changed
+    if button.furyShown ~= n or button.furyColor ~= color then
+        button.furyShown, button.furyColor = n, color
+        local count = button.furyCount
+        if n > 0 then
+            count:SetText(n > 999 and "999+" or tostring(n))
+            T.Paint(count, color)
+            count:SetHidden(false)
+            button:SetAlpha(1)
+        else
+            count:SetHidden(true)
+            button:SetAlpha(0.4)
+        end
     end
     return n > 0
 end
@@ -199,6 +271,7 @@ end
 -- back) while quiet tiles are hidden, so the strip has to be laid out again.
 local function CountAll(onlyId)
     if not strip then return end
+    if buttons.home then PaintHome(buttons.home) end
     local relayout = false
     for _, button in ipairs(shownList) do
         local tile = button.furyTile
@@ -211,12 +284,17 @@ local function CountAll(onlyId)
         -- a hidden quiet tile may have something now
         for _, tile in ipairs(CC.TileList()) do
             if CC.TileOn(tile) and (onlyId == nil or tile.id == onlyId) then
-                local button = buttons["tile:" .. tile.id]
+                local button = buttons[TileKey(tile.id)]
                 if not (button and not button:IsHidden()) and CC.CountOf(tile) > 0 then relayout = true end
             end
         end
     end
     if relayout then Layout() end
+end
+
+-- The unread number on the Command Center's icon again (the Inbox tab was just read).
+function CC.RepaintHome()
+    if strip and buttons.home then PaintHome(buttons.home) end
 end
 
 function CC.Recount(id)
@@ -228,8 +306,11 @@ local function StartCounting()
     if counting then return end
     counting = true
     EVENT_MANAGER:RegisterForUpdate("FurysCommandCenterCount", COUNT_EVERY, function()
+        -- 1.0.11: rests while nobody can see a number (strip hidden and the window closed)
+        local viewOpen = CC.ViewOpen()
+        if strip:IsHidden() and not viewOpen then return end
         CountAll()
-        if CC.RefreshCards then CC.RefreshCards() end
+        if viewOpen then CC.RefreshCards() end
     end)
 end
 
@@ -260,7 +341,8 @@ Layout = function()
                 any = true
             end
         end
-        if not any and CC.LauncherOn(entry) then shownList[#shownList + 1] = AddonButton(entry) end
+        -- (the Command Center's own card has the home icon already, so no plain button)
+        if not any and CC.LauncherOn(entry) and not entry.builtin then shownList[#shownList + 1] = AddonButton(entry) end
     end
     local hasTiles = #shownList >= firstTile
 
@@ -288,6 +370,7 @@ Layout = function()
         button.furyCount:SetFont(size.font)
         button.furyCount:SetHidden(true)
         button:SetAlpha(1)
+        button.furyShown, button.furyColor = nil, nil   -- so the count below is drawn
         button:SetHidden(false)
         at = at + size.icon + size.pad
     end
@@ -309,6 +392,7 @@ Layout = function()
     for _, button in ipairs(shownList) do
         if button.furyTile then PaintTile(button) end
     end
+    PaintHome(shownList[1])
 end
 
 -- Puts the saved settings on the strip.
@@ -383,6 +467,10 @@ local function Build()
     divider = T.Rect("$(parent)Divider", strip, T.EDGE, DL_CONTROLS, 1)
 
     fragment = ZO_HUDFadeSceneFragment:New(strip)
+    -- 1.0.11: the numbers are brought up to date the moment the strip comes back into view
+    fragment:RegisterCallback("StateChange", function(_, newState)
+        if newState == SCENE_FRAGMENT_SHOWING and CC.saved.shown then CountAll() end
+    end)
     HUD_UI_SCENE:AddFragment(fragment)
     EVENT_MANAGER:RegisterForEvent("FurysCommandCenterStrip", EVENT_PLAYER_COMBAT_STATE, CC.ApplyStrip)
     Layout()

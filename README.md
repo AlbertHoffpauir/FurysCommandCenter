@@ -22,7 +22,7 @@ Settings are saved once for the whole PC, in `SavedVariables/FurysCommandCenter.
 
 ## Downloads
 
-Get it from ESOUI or Minion: search for "Fury's Command Center". The same files are in [`FurysCommandCenter/`](FurysCommandCenter/) here, and as [FurysCommandCenter-1.0.7.zip](https://github.com/AlbertHoffpauir/FurysCommandCenter/raw/main/downloads/FurysCommandCenter-1.0.7.zip). To install by hand, copy the `FurysCommandCenter` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
+Get it from ESOUI or Minion: search for "Fury's Command Center". The same files are in [`FurysCommandCenter/`](FurysCommandCenter/) here, and as [FurysCommandCenter-1.0.12.zip](https://github.com/AlbertHoffpauir/FurysCommandCenter/raw/main/downloads/FurysCommandCenter-1.0.12.zip). To install by hand, copy the `FurysCommandCenter` folder to `Documents/Elder Scrolls Online/live/AddOns/`.
 
 ## For addon authors
 
