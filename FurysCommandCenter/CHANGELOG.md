@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.25
+- **Crisper text on light buttons:** the light violet buttons (Yes, Start, Send and the like) drew their dark text with a shadow under it, which made it look blurry. Their text now has no shadow, so it reads sharp. Dark buttons are unchanged.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.0.24
 - **Fixed:** hovering a text box that has a hover tip could raise a UI error in the shared window code. Fixed here as in the other Fury addons.
 - **Nothing new to turn on.** No setting changed.
