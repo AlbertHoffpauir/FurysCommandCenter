@@ -14,7 +14,7 @@
 [B]Pending applications, bank alerts, writs still open, endeavors left: how do you see all of it without opening five windows?[/B] Fury's Command Center puts it on one small strip and one window. It takes over from Fury's Addons Menu.
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.1 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.5 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/SIZE]
 A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z, each one as its tiles, with a number on them for the things that need you. An addon with no tile on the strip gets a plain button instead. Icons only: hover one to see what it is. [B]Left-click[/B] opens the addon right where the tile points, [B]right-click[/B] opens that addon's settings, [B]Shift+click[/B] gives a menu (take it off the strip, the strip's options). It hides in combat.
 
@@ -42,6 +42,7 @@ The tiles need the latest version of each addon.
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands and keys[/B][/COLOR][/FONT][/SIZE]
 [LIST]
 [*][FONT="Courier New"][B]/fury[/B][/FONT] open or close the Command Center
+[*][FONT="Courier New"][B]/fury start[/B][/FONT] the Start here guide: the first setup, one step at a time. It opens by itself with the window the first time, and the Start here button in the window's title bar brings it back
 [*][FONT="Courier New"][B]/fury strip[/B][/FONT] show or hide the strip
 [*][FONT="Courier New"][B]/fury bridge[/B][/FONT] the Bridge tab
 [*][FONT="Courier New"][B]/fury addons[/B][/FONT] the Addons tab
