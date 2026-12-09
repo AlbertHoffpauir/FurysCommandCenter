@@ -12,9 +12,18 @@
 [CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [COLOR="#A08CFF"][B]Command Center[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
 
 [B]Pending applications, bank alerts, writs still open, endeavors left: how do you see all of it without opening five windows?[/B] Fury's Command Center puts it on one small strip and one window. It takes over from Fury's Addons Menu.
+[QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Guided setup: Start here[/B][/COLOR][/SIZE]
+You don't need to read this whole page to get going. On a new install, the Start here guide opens with the window the first time and takes you through setup in 5 short steps, one at a time. You can go Back, Next or Skip at any point.
+[LIST]
+[*]The switches in the guide are the real ones. What you set there is set.
+[*]The strip and its most useful tiles are already on, so nothing is tagged (suggested). The guide shows you how to shape them.
+[*]The steps: the strip (where and when it shows), the tiles and the inbox, Stealth mode for streams and screen sharing, and how to use it.
+[*]The last step tells you what is on. Nothing in it needs a reload.
+[*]Already using it? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fury start[/B][/FONT].
+[/LIST][/QUOTE]
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.5 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.08.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/SIZE]
 A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z, each one as its tiles, with a number on them for the things that need you. An addon with no tile on the strip gets a plain button instead. Icons only: hover one to see what it is. [B]Left-click[/B] opens the addon right where the tile points, [B]right-click[/B] opens that addon's settings, [B]Shift+click[/B] gives a menu (take it off the strip, the strip's options). It hides in combat.
 
@@ -28,6 +37,8 @@ A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z
 [*][COLOR="#A08CFF"][B]Stealth mode.[/B][/COLOR]  For classes, streams and screen sharing: one switch that makes every Fury addon write the accounts and characters you list as "Hidden" and gold amounts as three dots. A "Stealth on" badge shows while it is on. Set it up in Fury's Command Center settings > Stealth mode; a Stealth button for the strip is there too. Starts turned off ([FONT="Courier New"][B]/fury stealth[/B][/FONT]). It covers Fury's addons only, not the game's own windows.
 [*][COLOR="#A08CFF"][B]Every tile is a choice.[/B][/COLOR]  Settings > Addons > Fury's Command Center has a box for every button and tile, plus row or column, bigger icons, lock in place, hide in combat and more.
 [/LIST]
+[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode.
+
 [B]Requires:[/B] nothing. The built-in tiles work on their own; the rest come from Fury's addons themselves, so install the ones you use. Fury's addons work without the Command Center too.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What the tiles show[/B][/COLOR][/FONT][/SIZE]
