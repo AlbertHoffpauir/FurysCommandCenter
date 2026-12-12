@@ -403,7 +403,51 @@ Ring = function(button, on)
     button.furyBang:SetHidden(not on)
 end
 
+-- 2026.12.11.04 (Albert): a soft light that slowly fades in and out around an icon whose tile
+-- asks for it (tile.glow, e.g. Guild Toolset anniversaries while someone on the list is online).
+-- One small game animation, made the first time it's needed, and stopped whenever the tile
+-- stops asking, the icon leaves the strip, or the strip goes out of sight.
+local GLOW_MS = 1300
+local function Glow(button, on)
+    local glow = button.furyGlow
+    if not glow then
+        if not on then return end
+        glow = WINDOW_MANAGER:CreateControl("$(parent)Glow", button, CT_BACKDROP)
+        glow:SetAnchor(TOPLEFT, button, TOPLEFT, -3, -3)
+        glow:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, 3, 3)
+        glow:SetEdgeTexture("", 1, 1, 2, 0)
+        glow:SetCenterColor(0, 0, 0, 0)
+        glow:SetEdgeColor(0.87, 0.84, 1, 1)
+        local timeline = ANIMATION_MANAGER:CreateTimeline()
+        local fade = timeline:InsertAnimation(ANIMATION_ALPHA, glow, 0)
+        fade:SetAlphaValues(0.1, 0.9)
+        fade:SetDuration(GLOW_MS)
+        fade:SetEasingFunction(ZO_EaseInOutQuadratic)
+        timeline:SetPlaybackType(ANIMATION_PLAYBACK_PING_PONG, LOOP_INDEFINITELY)
+        button.furyGlow, button.furyGlowAnim = glow, timeline
+    end
+    on = on == true
+    if button.furyGlowOn == on then return end
+    button.furyGlowOn = on
+    glow:SetHidden(not on)
+    if on then button.furyGlowAnim:PlayFromStart() else button.furyGlowAnim:Stop() end
+end
+
+-- Whether a tile wants its icon to glow now (only a tile with something on it).
+local function TileGlows(tile)
+    return tile.glow ~= nil and CC.CountOf(tile) > 0 and tile.glow() == true
+end
+
+local function StopGlows()
+    for _, button in pairs(buttons) do Glow(button, false) end
+end
+
 local function PaintGroup(button)
+    local glows = false
+    for _, tile in ipairs(CC.CardTiles(button.furyEntry)) do
+        if TileGlows(tile) then glows = true break end
+    end
+    Glow(button, glows)
     local n, worst = GroupCount(button.furyEntry)
     if button.furyShown == n and button.furyWorst == worst then return end
     button.furyShown, button.furyWorst = n, worst
@@ -606,6 +650,7 @@ end
 local Layout
 
 local function PaintTile(button)
+    Glow(button, TileGlows(button.furyTile))
     local n, level = CC.CountOf(button.furyTile)
     local color = LEVEL_COLOR[level or "warn"] or T.WARN
     -- drawn again only when the number or its color changed
@@ -703,6 +748,7 @@ Layout = function()
     local size = CC.saved.big and BIG or SMALL
     local across = CC.saved.across
     for _, button in pairs(buttons) do button:SetHidden(true) end
+    StopGlows()   -- the icons still on the strip start theirs again when counted below
     shownList = {}
 
     shownList[1] = HomeButton()
@@ -882,6 +928,7 @@ local function Build()
             CC.SyncCounting(true)
         elseif newState == SCENE_FRAGMENT_HIDDEN then
             CC.SyncCounting(false)   -- 1.0.23: no timer while the strip is out of sight
+            StopGlows()   -- 2026.12.11.04: no glow while the strip is out of sight
         end
     end)
     HUD_UI_SCENE:AddFragment(fragment)

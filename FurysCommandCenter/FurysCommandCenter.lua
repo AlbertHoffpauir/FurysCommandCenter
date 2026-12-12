@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.08.03"
+CC.version = "2026.12.11.06"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -173,6 +173,9 @@ end
 --   menu       function returning extra choices for the tile's Shift+click menu, { { "words", function }, ... }
 --              (optional), e.g. one per guild
 --   tip        text or function returning text, shown under the name on hover (optional)
+--   glow       function returning true while the tile's strip icon should glow softly (optional,
+--              2026.12.11.04), e.g. someone on a waiting list is online. Use it for things you
+--              can act on right now; the number and its words still say what it is.
 --   order      where it sits among the addon's tiles, lower first (optional)
 function CC:RegisterTile(tile)
     tiles[tile.id] = tile

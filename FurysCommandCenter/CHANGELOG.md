@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026.12.11.06
+- **No changes in the game:** version number only.
+
+## 2026.12.11.04
+- **A tile can glow:** an addon can ask for a soft light that slowly fades in and out around its icon on the strip, for something you can act on right now. First user: Guild Toolset's anniversaries tile while someone on the list is online (Guild Toolset 2026.12.11.13). The glow only runs while the strip is on screen and stops as soon as the tile stops asking. In grouped mode the addon's icon glows.
+
+## 2026.12.11.03
+- **Chat messages** (new box in Command Center settings): pick which chat lines Fury's addons print. **All my addons** sets All, Important only or None for every Fury addon at once; the line below it sets this addon on its own (Same as all addons, or its own pick). **Important notices as pop-ups** (starts off) also shows each important line as a small pop-up, even with chat set to None. Answers to a command you type or a button you click always show. Nothing changes until you pick: everything starts on All. The Command Center prints no lines of its own; the box is here so the setting is also found here.
+- **Needs LibFury 2026.12.11.04.**
+
+## 2026.12.11.02
+- **Fixed: UI error on the Inbox tab** ("View.lua:382: function expected instead of nil"). The Inbox's new Addon drop-down and search box need LibFury 2026.12.11.03, which hands the list helpers to the Command Center too.
+
+## 2026.12.11.01
+- **Inbox: filter and search:** an **Addon** drop-down (tick one or several addons; remembered) and a search box sit above the messages on the left. Mark all read and Clear all moved to the right.
+- **Needs LibFury 2026.12.11.01.**
+
 ## 2026.12.08.03
 - **Tidy, nothing changes in the game:** the rows under "Needs you" and "Coming up" built their two text lines with the same code twice. They share one helper now.
 

@@ -23,7 +23,7 @@ You don't need to read this whole page to get going. On a new install, the Start
 [/LIST][/QUOTE]
 
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). Install it separately, from the link or by searching for LibAddonMenu in Minion. Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.08.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.11.03 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/SIZE]
 A small bar you can drag anywhere, as a row or a column. Your Fury addons A to Z, each one as its tiles, with a number on them for the things that need you. An addon with no tile on the strip gets a plain button instead. Icons only: hover one to see what it is. [B]Left-click[/B] opens the addon right where the tile points, [B]right-click[/B] opens that addon's settings, [B]Shift+click[/B] gives a menu (take it off the strip, the strip's options). It hides in combat.
 

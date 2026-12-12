@@ -136,6 +136,8 @@ local function Options()
           } },
     }
 
+    for _, o in ipairs(T.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
+
     -- 1.0.32: the tile boxes read as one group.
     options[#options + 1] = { type = "header", name = "Tiles", group = true }
     for _, entry in ipairs(CC.AddonList()) do
