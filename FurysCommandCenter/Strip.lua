@@ -47,33 +47,42 @@ end
 ------------------------------------------------------------------------------
 -- Right-click menus
 ------------------------------------------------------------------------------
+-- 2026.12.12.01 (Albert: the cursor stayed up after a pick): after a pick on a strip menu the
+-- cursor goes away and you play on, unless the pick opened a window or a menu screen.
+local function Item(label, fn)
+    AddMenuItem(label, function(...)
+        if fn then fn(...) end
+        T.BackToGame()
+    end)
+end
+
 local function StripItems()
-    AddMenuItem("Fury's Command Center", function() CC.OpenView("addons") end)
-    AddMenuItem("Strip and tile settings", function() CC.OpenSettings() end)
-    AddMenuItem(CC.saved.locked and "Unlock the strip" or "Lock the strip in place", function()
+    Item("Fury's Command Center", function() CC.OpenView("addons") end)
+    Item("Strip and tile settings", function() CC.OpenSettings() end)
+    Item(CC.saved.locked and "Unlock the strip" or "Lock the strip in place", function()
         CC.saved.locked = not CC.saved.locked
         CC.ApplyStrip()
     end)
-    AddMenuItem(CC.saved.grouped and "One icon per tile" or "One icon per addon", function()
+    Item(CC.saved.grouped and "One icon per tile" or "One icon per addon", function()
         CC.saved.grouped = not CC.saved.grouped
         CC.Rebuild()
     end)
-    AddMenuItem(CC.saved.across and "Make it a column" or "Make it a row", function()
+    Item(CC.saved.across and "Make it a column" or "Make it a row", function()
         CC.saved.across = not CC.saved.across
         CC.Rebuild()
     end)
-    AddMenuItem("Hide the strip (/fury strip brings it back)", function() CC.SetStripShown(false) end)
+    Item("Hide the strip (/fury strip brings it back)", function() CC.SetStripShown(false) end)
 end
 
 local function AddonMenu(control, entry)
     ClearMenu()
-    AddMenuItem("Open " .. entry.name, entry.open)
+    Item("Open " .. entry.name, entry.open)
     -- 1.0.28: the addon's own choices (entry.menu, e.g. a switch for the whole addon)
     if entry.menu then
-        for _, item in ipairs(entry.menu()) do AddMenuItem(item[1], item[2]) end
+        for _, item in ipairs(entry.menu()) do Item(item[1], item[2]) end
     end
-    if entry.settings then AddMenuItem(entry.name .. " settings", entry.settings) end
-    AddMenuItem("Take this button off the strip", function() CC.SetLauncherOn(entry, false) end)
+    if entry.settings then Item(entry.name .. " settings", entry.settings) end
+    Item("Take this button off the strip", function() CC.SetLauncherOn(entry, false) end)
     StripItems()
     ShowMenu(control)
 end
@@ -81,16 +90,16 @@ end
 local function TileMenu(control, tile)
     local entry = CC.addons[tile.addon]
     ClearMenu()
-    AddMenuItem("Open: " .. tile.name, function() CC.OpenTile(tile) end)
+    Item("Open: " .. tile.name, function() CC.OpenTile(tile) end)
     -- the tile's own extra choices, e.g. one per guild
     if tile.menu then
-        for _, item in ipairs(tile.menu()) do AddMenuItem(item[1], item[2]) end
+        for _, item in ipairs(tile.menu()) do Item(item[1], item[2]) end
     end
     if entry and entry.menu and entry.menu ~= tile.menu then
-        for _, item in ipairs(entry.menu()) do AddMenuItem(item[1], item[2]) end
+        for _, item in ipairs(entry.menu()) do Item(item[1], item[2]) end
     end
-    if entry and entry.settings then AddMenuItem(entry.name .. " settings", entry.settings) end
-    AddMenuItem("Take this tile off the strip", function() CC.SetTileOn(tile, false) end)
+    if entry and entry.settings then Item(entry.name .. " settings", entry.settings) end
+    Item("Take this tile off the strip", function() CC.SetTileOn(tile, false) end)
     StripItems()
     ShowMenu(control)
 end
@@ -849,11 +858,15 @@ Layout = function()
     PaintHome(shownList[1])
 end
 
+-- 2026.12.12.02: true while Move my windows (shared by all Fury addons, LibFury) is up: a locked
+-- strip can be dragged then too, and locks again after.
+local movingAll = false
+
 -- Puts the saved settings on the strip.
 function CC.ApplyStrip()
     if not strip then return end
     local saved = CC.saved
-    strip:SetMovable(not saved.locked)
+    strip:SetMovable(movingAll or not saved.locked)
     fragment:SetHiddenForReason("off", not saved.shown)
     fragment:SetHiddenForReason("combat", saved.combat and IsUnitInCombat("player"))
     if saved.always then
@@ -941,6 +954,10 @@ end
 -- registered.
 function CC.StartStrip()
     if not strip then Build() end
+    CC.Theme.AddMover(function(on)
+        movingAll = on
+        CC.ApplyStrip()
+    end)
 end
 
 ------------------------------------------------------------------------------

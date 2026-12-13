@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.12.03
+- **Fixed: a UI error at login** ("Strip.lua:957: function expected instead of nil"). Needs LibFury 2026.12.12.05, which hands the Command Center the helpers it was missing. This also makes the strip's right-click menu picks go back to the game as intended.
+
+## 2026.12.12.02
+- **Move my windows moves the strip too:** when any Fury addon's Move my windows screen is up (like Quality of Life's or Tank Tools'), the strip can be dragged there even if you locked it, so you can place it against your other windows. It locks again when you click Done or press Esc. Needs LibFury 2026.12.12.03.
+
+## 2026.12.12.01
+- **Back to the game after a strip menu pick:** after you pick something in a right-click menu on the strip, the cursor goes away and you play on. A pick that opens a window or a menu screen keeps the cursor, as before. Needs LibFury 2026.12.12.01.
+
 ## 2026.12.11.06
 - **No changes in the game:** version number only.
 
