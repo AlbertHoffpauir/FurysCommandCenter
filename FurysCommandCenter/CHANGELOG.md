@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.13.01
+- **Review fixes (ESOUI addon check):** the addon icon is now a compressed texture (4 KB instead of 16 KB; it looks the same). Nothing changes in what the addon does.
+- **Needs LibFury 2026.12.12.08** (the current one). In Minion, update LibFury too.
+
 ## 2026.12.12.03
 - **Fixed: a UI error at login** ("Strip.lua:957: function expected instead of nil"). Needs LibFury 2026.12.12.05, which hands the Command Center the helpers it was missing. This also makes the strip's right-click menu picks go back to the game as intended.
 
