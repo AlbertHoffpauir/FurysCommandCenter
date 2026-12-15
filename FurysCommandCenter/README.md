@@ -31,6 +31,8 @@ The strip and its most useful tiles are on as soon as you install it: installing
 
 ## Commands and keys
 
+`/fcc` does the same as `/fury`.
+
 - `/fury` opens or closes the Command Center.
 - `/fury start` opens the Start here guide: the first setup, one step at a time (also the Start here button in the window's title bar).
 - `/fury strip` shows or hides the strip.

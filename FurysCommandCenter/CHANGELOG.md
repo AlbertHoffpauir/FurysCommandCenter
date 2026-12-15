@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.13.02
+- **New short name:** /fcc opens or closes the Command Center, the same as /fury and /furycc. It is only set when no other addon already uses it. Stealth mode tips now name /fstealth (LibFury 2026.12.13.07); /furystealth still works.
+
 ## 2026.12.13.01
 - **Review fixes (ESOUI addon check):** the addon icon is now a compressed texture (4 KB instead of 16 KB; it looks the same). Nothing changes in what the addon does.
 - **Needs LibFury 2026.12.12.08** (the current one). In Minion, update LibFury too.

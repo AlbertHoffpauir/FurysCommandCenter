@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.13.01"
+CC.version = "2026.12.13.02"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -473,6 +473,8 @@ end
 -- 2026.12.08.01: /furycc is the addon's own command; /fury is only taken when no other addon has it.
 SLASH_COMMANDS["/furycc"] = Slash
 if SLASH_COMMANDS["/fury"] == nil then SLASH_COMMANDS["/fury"] = Slash end
+-- 2026.12.13 (Albert, Z1/G3): f names for every slash command. The f name is only set when no other addon has it; the old name keeps working.
+if SLASH_COMMANDS["/fcc"] == nil then SLASH_COMMANDS["/fcc"] = Slash end
 EVENT_MANAGER:RegisterForEvent(CC.name, EVENT_ADD_ON_LOADED, OnLoaded)
 
 -- 2026.12.08.01: the Command Center hands itself to LibFury as the addon that lists the others

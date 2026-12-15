@@ -110,7 +110,7 @@ local function Options()
               text = "For classes, streams and screen sharing. One switch hides your private things in every Fury addon at once, and a small \"Stealth on\" badge shows on screen while it is on. Starts turned off." },
             { type = "header", name = "What it hides", tooltip = "What reads differently while Stealth mode is on." },
             { type = "checkbox", name = "Stealth mode",
-              tooltip = "Hide everything below right now. Its key (Controls > Keybindings > Fury's Addons), /fury stealth and /furystealth do the same.",
+              tooltip = "Hide everything below right now. Its key (Controls > Keybindings > Fury's Addons), /fury stealth and /fstealth do the same.",
               getFunc = function() return LibFury:IsStealth() end,
               setFunc = function(on) LibFury:SetStealth(on) end,
               default = false },
@@ -244,7 +244,7 @@ local function StepStealth()
         intro = "For classes, streams and screen sharing. One switch hides your private things in every Fury addon at once, and a small Stealth on badge shows on screen while it is on.",
         controls = {
             { type = "checkbox", name = "Stealth mode",
-              tooltip = "Hide your private things right now. Its key (Controls > Keybindings > Fury's Addons), /fury stealth and /furystealth do the same.",
+              tooltip = "Hide your private things right now. Its key (Controls > Keybindings > Fury's Addons), /fury stealth and /fstealth do the same.",
               getFunc = function() return LibFury:IsStealth() end,
               setFunc = function(on) LibFury:SetStealth(on) end },
             { type = "checkbox", name = "Hide gold amounts",
