@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.13.02"
+CC.version = "2026.12.15.01"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -459,6 +459,12 @@ end
 local function OnLoaded(_, name)
     if name ~= CC.name then return end
     EVENT_MANAGER:UnregisterForEvent(CC.name, EVENT_ADD_ON_LOADED)
+    -- 2026.12.15 (ESOUI checker): slash commands are set here, at add-on loaded, not at file level.
+    -- 2026.12.08.01: /furycc is the addon's own command; /fury is only taken when no other addon has it.
+    SLASH_COMMANDS["/furycc"] = Slash
+    if SLASH_COMMANDS["/fury"] == nil then SLASH_COMMANDS["/fury"] = Slash end
+    -- 2026.12.13 (Albert, Z1/G3): f names for every slash command. The f name is only set when no other addon has it; the old name keeps working.
+    if SLASH_COMMANDS["/fcc"] == nil then SLASH_COMMANDS["/fcc"] = Slash end
     local saved = CC.Theme.SavedVars("FurysCommandCenter_SV")
     for key, value in pairs(DEFAULTS) do
         if saved[key] == nil then saved[key] = value end
@@ -470,11 +476,6 @@ local function OnLoaded(_, name)
     EVENT_MANAGER:RegisterForEvent(CC.name, EVENT_PLAYER_ACTIVATED, OnActivated)
 end
 
--- 2026.12.08.01: /furycc is the addon's own command; /fury is only taken when no other addon has it.
-SLASH_COMMANDS["/furycc"] = Slash
-if SLASH_COMMANDS["/fury"] == nil then SLASH_COMMANDS["/fury"] = Slash end
--- 2026.12.13 (Albert, Z1/G3): f names for every slash command. The f name is only set when no other addon has it; the old name keeps working.
-if SLASH_COMMANDS["/fcc"] == nil then SLASH_COMMANDS["/fcc"] = Slash end
 EVENT_MANAGER:RegisterForEvent(CC.name, EVENT_ADD_ON_LOADED, OnLoaded)
 
 -- 2026.12.08.01: the Command Center hands itself to LibFury as the addon that lists the others
