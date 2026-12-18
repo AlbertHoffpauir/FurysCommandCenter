@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.15.01"
+CC.version = "2026.12.17.01"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -435,8 +435,8 @@ local function Slash(text)
     end
 end
 
-ZO_CreateStringId("SI_BINDING_NAME_FURYSCOMMANDCENTER_VIEW", "Open or close Fury's Command Center")
-ZO_CreateStringId("SI_BINDING_NAME_FURYSCOMMANDCENTER_STRIP", "Show or hide the Command Center strip")
+ZO_CreateStringId("SI_BINDING_NAME_FURYSCOMMANDCENTER_VIEW", "Command Center - Open/close")
+ZO_CreateStringId("SI_BINDING_NAME_FURYSCOMMANDCENTER_STRIP", "Command Center - Show/hide the strip")
 
 local function OnActivated()
     EVENT_MANAGER:UnregisterForEvent(CC.name, EVENT_PLAYER_ACTIVATED)
