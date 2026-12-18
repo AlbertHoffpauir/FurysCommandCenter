@@ -1,8 +1,5 @@
 # Changelog
 
-## 2026.12.17.01
-- **Keys in Controls:** every Fury addon's keys now sit under the **Fury's Addons** header in Controls > Keybindings (Command Center's already did), each named with its addon first (for example "Command Center - ..."). Keys you already set stay set.
-
 ## 2026.12.15.01
 - **Review fixes (ESOUI addon check):** small code tidy-ups the ESOUI checker asks for (no needless fallbacks after game calls, no checks for game parts that always exist, slash commands and long table fields set up the standard way). Nothing changes in what the addon does.
 
