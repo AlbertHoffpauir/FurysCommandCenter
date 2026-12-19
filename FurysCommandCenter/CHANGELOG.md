@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.19.01
+- **Ready for other languages (nothing changes in English).** Every text the Command Center shows (strip, window, tiles, settings, Start here) now lives in one file, lang/en.lua, instead of being spread through the code. A translation can later be added as lang/de.lua, lang/fr.lua and so on. All the English texts are exactly the same as before. Addon names stay in English.
+- Needs LibFury 2026.12.18.03 or newer (the current one on ESOUI).
+
 ## 2026.12.18.01
 - **Start here guide rewritten.** Plain words, 10 steps: the strip and how to use it, its look, the built-in tiles, the window, the inbox, stealth mode and the clock. Try-it buttons open the window and the inbox.
 - **Keys:** texts now say Controls > Fury's Addons.
