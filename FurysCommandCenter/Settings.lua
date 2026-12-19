@@ -137,6 +137,7 @@ local function Options()
     }
 
     for _, o in ipairs(T.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
+    for _, o in ipairs(T.ThemeOptions()) do options[#options + 1] = o end   -- 2026.12.19.05: Theme
 
     -- 1.0.32: the tile boxes read as one group.
     options[#options + 1] = { type = "header", name = GetString(FURYSCOMMANDCENTER_TILES), group = true }
@@ -174,7 +175,7 @@ function CC.InitSettings()
     panel = LAM:RegisterAddonPanel(PANEL, {
         type = "panel",
         name = CC.title,
-        displayName = "|cA08CFF" .. CC.title .. "|r",
+        displayName = "|c" .. T.HEX.VIOLET .. CC.title .. "|r",
         author = "Furyous",
         version = CC.version,
         registerForRefresh = true,

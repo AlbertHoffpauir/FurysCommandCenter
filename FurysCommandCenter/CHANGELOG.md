@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.19.04
+- **New: Theme box.** Pick "Fury's theme" or the "ESO theme" (the game's own look) for all Fury addons at once, or for the Command Center alone. The strip and the window follow it after a reload of the UI. Needs LibFury 2026.12.19.05.
+
 ## 2026.12.19.03
 - **Other languages fit better.** The Open and Settings links on each card are as wide as their words need, a card's "needs you" words get a smaller size when they would run into the addon's name, and Mark all read is shorter. Needs LibFury 2026.12.19.04. English is unchanged.
 

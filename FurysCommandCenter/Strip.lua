@@ -11,8 +11,8 @@
 local CC = FurysCommandCenter
 local T = CC.Theme
 
-local SMALL = { icon = 30, pad = 3, grip = 10, font = "$(ANTIQUE_FONT)|14|thick-outline" }
-local BIG = { icon = 42, pad = 5, grip = 12, font = "$(ANTIQUE_FONT)|18|thick-outline" }
+local SMALL = { icon = 30, pad = 3, grip = 10, font = T.Font("$(ANTIQUE_FONT)|14|thick-outline") }
+local BIG = { icon = 42, pad = 5, grip = 12, font = T.Font("$(ANTIQUE_FONT)|18|thick-outline") }
 local DIVIDER = 7
 local COUNT_EVERY = 3000   -- ms between counts while the strip shows
 local FALLBACK_GLYPH = "EsoUI/Art/MainMenu/menuBar_collections_up.dds"
@@ -127,7 +127,7 @@ local function Button(key, glyph)
     count:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, 3, 3)
     count:SetDrawLayer(DL_OVERLAY)
     count:SetDrawLevel(2)
-    count:SetFont("$(ANTIQUE_FONT)|13|soft-shadow-thin")
+    count:SetFont(T.Font("$(ANTIQUE_FONT)|13|soft-shadow-thin"))
     count:SetHidden(true)
     -- 1.0.12: the number sits on a small dark badge, so it reads on any icon and any background.
     local badge = T.Rect("$(parent)Badge", count, T.VOID, DL_OVERLAY, 1)
@@ -396,7 +396,7 @@ Ring = function(button, on)
         ring:SetCenterColor(0, 0, 0, 0)
         ring:SetEdgeColor(T.BAD:UnpackRGBA())
         local bang = WINDOW_MANAGER:CreateControl("$(parent)Bang", button, CT_LABEL)
-        bang:SetFont("$(ANTIQUE_FONT)|15|soft-shadow-thick")
+        bang:SetFont(T.Font("$(ANTIQUE_FONT)|15|soft-shadow-thick"))
         bang:SetText("!")
         bang:SetAnchor(CENTER, button, TOPRIGHT, 0, 0)
         bang:SetDrawLayer(DL_OVERLAY)
@@ -426,7 +426,7 @@ local function Glow(button, on)
         glow:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, 3, 3)
         glow:SetEdgeTexture("", 1, 1, 2, 0)
         glow:SetCenterColor(0, 0, 0, 0)
-        glow:SetEdgeColor(0.87, 0.84, 1, 1)
+        glow:SetEdgeColor(T.VIOLET:UnpackRGBA())   -- 2026.12.19.05: the theme's accent
         local timeline = ANIMATION_MANAGER:CreateTimeline()
         local fade = timeline:InsertAnimation(ANIMATION_ALPHA, glow, 0)
         fade:SetAlphaValues(0.1, 0.9)
