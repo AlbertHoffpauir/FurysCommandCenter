@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.19.02
+- **Now in German, French, Spanish, Russian, Japanese and Chinese.** On a game client in one of those languages, the strip, window, tiles, settings and Start here show in that language. The translations are new and machine-made: better wording is welcome. English is unchanged. Addon names stay in English.
+
 ## 2026.12.19.01
 - **Ready for other languages (nothing changes in English).** Every text the Command Center shows (strip, window, tiles, settings, Start here) now lives in one file, lang/en.lua, instead of being spread through the code. A translation can later be added as lang/de.lua, lang/fr.lua and so on. All the English texts are exactly the same as before. Addon names stay in English.
 - Needs LibFury 2026.12.18.03 or newer (the current one on ESOUI).
