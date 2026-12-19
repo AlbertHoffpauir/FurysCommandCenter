@@ -143,7 +143,7 @@ SafeAddString(FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF, "Webブラウザで ",
 SafeAddString(FURYSCOMMANDCENTER_IN_YOUR_WEB_BROWSER_THE_GAME, " のESOUIページを開きます (ゲームが先に確認します)。Minionでの検索名: ", 1)
 SafeAddString(FURYSCOMMANDCENTER_NO_FURY_ADDON_HAS_PUT_ITSELF, "まだどのFuryアドオンもここに登録されていません。アップデートされると登録されます。", 1)
 SafeAddString(FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_FURY_STRIP, "/fury でこのウィンドウを開き、/fury strip でバーを表示/非表示、/fury demo でテストタイルを置きます。両方のキー: 操作 > Fury's Addons。", 1)
-SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "すべて既読にする", 1)
+SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "すべて既読", 1)
 SafeAddString(FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE, "メッセージを消さずに、バーから未読数を消します。", 1)
 SafeAddString(FURYSCOMMANDCENTER_CLEAR_ALL, "すべて削除", 1)
 SafeAddString(FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX, "受信箱のメッセージをすべて削除します。", 1)

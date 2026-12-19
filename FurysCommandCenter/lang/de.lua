@@ -143,7 +143,7 @@ SafeAddString(FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF, "Öffnet die ESOUI-Sei
 SafeAddString(FURYSCOMMANDCENTER_IN_YOUR_WEB_BROWSER_THE_GAME, " in deinem Webbrowser (das Spiel fragt vorher). In Minion suche nach ", 1)
 SafeAddString(FURYSCOMMANDCENTER_NO_FURY_ADDON_HAS_PUT_ITSELF, "Noch kein Fury-Addon hat sich hier eingetragen. Das tun sie, sobald sie aktualisiert sind.", 1)
 SafeAddString(FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_FURY_STRIP, "/fury öffnet dieses Fenster, /fury strip blendet die Leiste ein oder aus, /fury demo setzt Testkacheln darauf. Tasten für beide: Steuerung > Fury's Addons.", 1)
-SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "Alle als gelesen markieren", 1)
+SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "Alle gelesen", 1)
 SafeAddString(FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE, "Nimmt die Zahl der Ungelesenen von der Leiste, ohne die Nachrichten zu löschen.", 1)
 SafeAddString(FURYSCOMMANDCENTER_CLEAR_ALL, "Alle löschen", 1)
 SafeAddString(FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX, "Entfernt jede Nachricht aus dem Posteingang.", 1)

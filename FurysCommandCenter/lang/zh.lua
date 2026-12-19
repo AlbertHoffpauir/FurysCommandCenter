@@ -143,7 +143,7 @@ SafeAddString(FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF, "在网页浏览器中
 SafeAddString(FURYSCOMMANDCENTER_IN_YOUR_WEB_BROWSER_THE_GAME, " 的 ESOUI 页面（游戏会先询问）。在 Minion 中搜索 ", 1)
 SafeAddString(FURYSCOMMANDCENTER_NO_FURY_ADDON_HAS_PUT_ITSELF, "还没有 Fury 插件登记到这里。它们更新后就会出现。", 1)
 SafeAddString(FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_FURY_STRIP, "/fury 打开此窗口，/fury strip 显示或隐藏图标条，/fury demo 在上面放测试磁贴。两者的按键：控制 > Fury's Addons。", 1)
-SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "全部标为已读", 1)
+SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "全部已读", 1)
 SafeAddString(FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE, "从图标条移除未读数字，但不删除消息。", 1)
 SafeAddString(FURYSCOMMANDCENTER_CLEAR_ALL, "全部清除", 1)
 SafeAddString(FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX, "删除收件箱中的所有消息。", 1)

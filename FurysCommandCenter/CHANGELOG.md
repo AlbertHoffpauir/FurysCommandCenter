@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.19.03
+- **Other languages fit better.** The Open and Settings links on each card are as wide as their words need, a card's "needs you" words get a smaller size when they would run into the addon's name, and Mark all read is shorter. Needs LibFury 2026.12.19.04. English is unchanged.
+
 ## 2026.12.19.02
 - **Now in German, French, Spanish, Russian, Japanese and Chinese.** On a game client in one of those languages, the strip, window, tiles, settings and Start here show in that language. The translations are new and machine-made: better wording is welcome. English is unchanged. Addon names stay in English.
 

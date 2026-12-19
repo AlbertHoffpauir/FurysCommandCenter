@@ -74,7 +74,9 @@ local function Link(name, parent, text, width, tip, onClick)
     link:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
     link:SetPressedFontColor(T.TEXT:UnpackRGBA())
     link:SetText(text)
-    link:SetDimensions(width, 22)
+    -- 2026.12.19.03: as wide as its words need (longer in other languages), never narrower than before
+    local need = link:GetLabelControl():GetStringWidth(text) / GetUIGlobalScale() + 6
+    link:SetDimensions(math.max(width, need), 22)
     link:SetHandler("OnClicked", onClick)
     T.Tip(link, tip)
     return link
@@ -148,6 +150,9 @@ local function PaintCard(card, entry, list)
     if card.furyStateText ~= stateText or card.furyStateColor ~= stateColor then
         card.furyStateText, card.furyStateColor = stateText, stateColor
         card.furyState:SetText(stateText)
+        -- 2026.12.19.03: a smaller size when the words would run into the addon's name (other languages)
+        local nameW = card.furyName:GetStringWidth(card.furyName:GetText()) / GetUIGlobalScale()
+        T.FitFont(card.furyState, T.FONT_HEADER, CARD_W - 12 - (10 + 36 + 8) - nameW - 14)
         T.Paint(card.furyState, stateColor)
     end
     for i = 1, #list do

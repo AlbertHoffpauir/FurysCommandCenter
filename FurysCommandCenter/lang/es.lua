@@ -143,7 +143,7 @@ SafeAddString(FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF, "Abre la página de ES
 SafeAddString(FURYSCOMMANDCENTER_IN_YOUR_WEB_BROWSER_THE_GAME, " en tu navegador (el juego pregunta primero). En Minion, busca ", 1)
 SafeAddString(FURYSCOMMANDCENTER_NO_FURY_ADDON_HAS_PUT_ITSELF, "Ningún addon de Fury se ha añadido aquí todavía. Lo harán cuando se actualicen.", 1)
 SafeAddString(FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_FURY_STRIP, "/fury abre esta ventana, /fury strip muestra u oculta la barra, /fury demo pone fichas de prueba en ella. Teclas para ambos: Controles > Fury's Addons.", 1)
-SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "Marcar todo como leído", 1)
+SafeAddString(FURYSCOMMANDCENTER_MARK_ALL_READ, "Todo leído", 1)
 SafeAddString(FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE, "Quita el número de no leídos de la barra sin borrar los mensajes.", 1)
 SafeAddString(FURYSCOMMANDCENTER_CLEAR_ALL, "Borrar todo", 1)
 SafeAddString(FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX, "Quita todos los mensajes de la bandeja de entrada.", 1)
