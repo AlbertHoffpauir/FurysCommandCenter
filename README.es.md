@@ -4,11 +4,11 @@
 
 *Traducción automática del README en inglés. Si hay diferencias, vale el original en inglés. El addon muestra sus textos en el idioma de tu cliente del juego.*
 
-**Aviso sobre IA:** el código de este addon se escribió con la ayuda de un asistente de programación con IA (Claude de Anthropic), a partir de mis diseños e instrucciones. Pruebo cada versión en el juego en mis propias hermandades antes de publicarla, y la mantengo. Por favor, informa de cualquier problema en los comentarios.
+**Aviso sobre IA:** el código de este addon se escribió con la ayuda de un asistente de programación con IA (Claude de Anthropic), a partir de mis diseños e instrucciones. Pruebo cada versión en el juego en mis propios gremios antes de publicarla, y la mantengo. Por favor, informa de cualquier problema en los comentarios.
 
 **Todos los addons de Fury en un solo lugar, y lo que te necesita de un vistazo.**
 
-Solicitudes de hermandad esperando, alertas del banco, encargos aún abiertos, una bolsa casi llena: ¿cómo lo ves todo sin abrir cinco ventanas? El Command Center lo pone en una pequeña barra de iconos y una ventana. Haz clic en un icono y se abre el addon correcto, justo en eso.
+Solicitudes de gremio esperando, alertas del banco, encargos aún abiertos, una bolsa casi llena: ¿cómo lo ves todo sin abrir cinco ventanas? El Command Center lo pone en una pequeña barra de iconos y una ventana. Haz clic en un icono y se abre el addon correcto, justo en eso.
 
 Funciona con cualquier addon de Fury que tengas. Los addons de Fury también funcionan bien sin él.
 
@@ -62,7 +62,7 @@ La barra es una pequeña fila de iconos que puedes poner en cualquier parte de l
 
 Escribe `/fury`, o haz clic en el icono del Command Center en la barra. Arrastra cualquier borde para cambiar su tamaño. Tiene tres pestañas.
 
-- **Puente:** todo lo que te necesita, de cada addon de Fury, en una lista. Lo más urgente primero, marcado como Urgente o Pendiente con una palabra y un icono. Cada línea tiene un botón que te lleva al lugar correcto. Debajo, **Bueno saberlo** lista las fichas que solo informan. Al lado, **Próximamente** muestra los próximos 7 días: reinicios, el cambio de los comerciantes de hermandad, investigación y equitación en este personaje. Arriba: tu oro, bolsa, banco y temporizadores de reinicio.
+- **Puente:** todo lo que te necesita, de cada addon de Fury, en una lista. Lo más urgente primero, marcado como Urgente o Pendiente con una palabra y un icono. Cada línea tiene un botón que te lleva al lugar correcto. Debajo, **Bueno saberlo** lista las fichas que solo informan. Al lado, **Próximamente** muestra los próximos 7 días: reinicios, el cambio de los comerciantes del gremio, investigación y equitación en este personaje. Arriba: tu oro, bolsa, banco y temporizadores de reinicio.
 - **Addons:** una tarjeta por cada addon de Fury que tienes. Cada línea dice qué vigila, con su número en color, como «2 solicitudes pendientes» o «4 encargos abiertos en 2 personajes». Arriba dice «Todo en orden» o cuántos te necesitan. Pequeños enlaces para abrir y para los ajustes. Bajo las tarjetas: los addons de Fury que aún no tienes, cada uno con un botón a su página de ESOUI.
 - **Bandeja de entrada:** cosas que pasaron mientras no mirabas. Ver abajo.
 
@@ -73,7 +73,7 @@ Cada addon añade sus propias fichas. Las marcadas «desde el principio» están
 - **Integradas (sin otro addon):** bolsa casi llena, equipo por reparar, carga de arma baja, correo sin leer, lección de equitación lista y puntos de habilidad por gastar. Todas empiezan desactivadas. El espacio de bolsa se omite mientras Fury's Inventory Ledger está instalado, y la equitación y los puntos de habilidad mientras lo está Fury's Character Tracker, para que nada salga dos veces.
 - **Fury's Account Sync:** cuentas desincronizadas (desde el principio), y cuándo sincronizaste por última vez.
 - **Fury's Character Tracker:** encargos abiertos hoy y empeños diarios restantes (ambos desde el principio), y Listo para ti: huecos de investigación libres, lecciones de equitación, recompensas diarias, puntos de habilidad por gastar y semanales restantes.
-- **Fury's Guild Toolset:** solicitudes pendientes, nuevas alertas del banco, aviso o degradación pendientes, nuevos «bank hoppers» y acciones automáticas por revisar (todas desde el principio). También bancos de hermandad, miembros inactivos, jugador vigilado que se unió, rifa, aniversarios esperando y ventas del comerciante esta semana.
+- **Fury's Guild Toolset:** solicitudes pendientes, nuevas alertas del banco, aviso o degradación pendientes, nuevos «bank hoppers» y acciones automáticas por revisar (todas desde el principio). También bancos del gremio, miembros inactivos, jugador vigilado que se unió, rifa, aniversarios esperando y ventas del comerciante esta semana.
 - **Fury's Inventory Ledger:** poco espacio en bolsa o banco, materiales que se acaban, oro en todos los personajes y anuncios que terminan pronto.
 - **Fury's Quality of Life:** Quality of Life te necesita, y registro de combate activado.
 - **Fury's Tank Toolset:** resistencia por encima del límite.
@@ -90,7 +90,7 @@ Para clases, streams y compartir pantalla. Un interruptor hace que cada addon de
 2. Escribe en el cuadro las cuentas y personajes que ocultar, uno por línea.
 3. Actívalo con el interruptor de ahí, con `/fury stealth`, con su tecla, o con el botón de sigilo de la barra (activa ese botón en la misma caja).
 
-Solo afecta a los addons de Fury. No puede ocultar las pantallas del juego (lista de la hermandad, lista de amigos, correo, selección de personaje, la lista de addons y la de teclas), addons de otros autores, tu chat ni programas fuera del juego. Revísalos tú antes de compartir pantalla.
+Solo afecta a los addons de Fury. No puede ocultar las pantallas del juego (lista del gremio, lista de amigos, correo, selección de personaje, la lista de addons y la de teclas), addons de otros autores, tu chat ni programas fuera del juego. Revísalos tú antes de compartir pantalla.
 
 ## Ajustes
 
@@ -139,12 +139,12 @@ Esta parte es para desarrolladores y está completa en el [README en inglés](RE
 
 ## Más de Fury
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): iguala tus otras cuentas de este PC con la principal: ajustes, teclas, ajustes de addons y configuraciones.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más configuraciones que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista paso a paso.
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): iguala tus otras cuentas de este PC con la principal: ajustes, teclas, ajustes de addons y arquetipos.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más arquetipos que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista paso a paso.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un tablero: líneas de habilidades, artesanía, investigación, encargos diarios, monedero y equipo.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): el kit del oficial: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, rifas, inscripciones a eventos y reclutamiento.
 - [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): cada objeto que tienes en una lista, en todos tus personajes, el banco y tus casas, con exportación a Excel.
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmontar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmantelar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): para tanques: un aviso cuando tu objetivo no está provocado, una lista de provocaciones con temporizadores, un medidor, una página con tu mitigación frente a los límites y un análisis completo de cada combate que puedes guardar.
 
 Todos gratis en ESOUI y en Minion.

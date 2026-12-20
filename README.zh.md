@@ -62,7 +62,7 @@
 
 输入 `/fury`，或点击图标条上 Command Center 自己的图标。拖动任意边缘可调整大小。它有三个标签页。
 
-- **舰桥：** 所有 Fury 插件中需要你处理的事，集中在一个列表里。最紧急的在前，用文字和图标标为 紧急 或 待办。每行都有一个按钮，带你去正确的地方。下面的 **须知** 列出只做报告的磁贴。旁边的 **即将到来** 显示未来 7 天：重置、公会商人更换、这个角色的研究和骑术训练。顶部：你的金币、背包、银行和重置倒计时。
+- **舰桥：** 所有 Fury 插件中需要你处理的事，集中在一个列表里。最紧急的在前，用文字和图标标为 紧急 或 待办。每行都有一个按钮，带你去正确的地方。下面的 **须知** 列出只做报告的磁贴。旁边的 **即将到来** 显示未来 7 天：重置、公会交易员更换、这个角色的研究和骑术训练。顶部：你的金币、背包、银行和重置倒计时。
 - **插件：** 你拥有的每个 Fury 插件一张卡片。每行说明它在关注什么，数字带颜色，比如“2 个待处理申请”或“2 个角色有 4 个委托未完成”。顶部显示“一切正常”或有几项需要你处理。小小的“打开”和“设置”链接。卡片下方：你还没有的 Fury 插件，每个都有一个按钮通往它的 ESOUI 页面。
 - **收件箱：** 你没在看的时候发生的事。见下文。
 
@@ -143,7 +143,7 @@
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)：比军械库槽位更多的配装：技能、技能栏、属性、装备和勇士点数的变体不限数量，并按分步清单加载。
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html)：所有角色在一张面板上：技能线、制作、研究、每日委托、钱包和装备。
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html)：公会干部的工具箱：银行警报、成员和不活跃报告、商人周合计、抽奖、活动报名和招募。
-- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表中，涵盖所有角色、银行和你的房屋，并可导出到 Excel。
+- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表中，涵盖所有角色、银行和你的住宅，并可导出到 Excel。
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html)：日常游戏的小便利：分解时“全选”、提示正确鱼饵的钓鱼咬钩提醒、排队提醒，以及锁定你穿戴的所有物品。
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)：为坦克准备：目标未被嘲讽时的警告、带计时器的嘲讽列表、计量表、一页显示你的减伤与上限的对比，以及可保存的每场战斗完整分析。
 

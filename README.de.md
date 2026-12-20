@@ -62,7 +62,7 @@ Die Leiste ist eine kleine Reihe von Symbolen, die du überall auf den Bildschir
 
 Gib `/fury` ein oder klicke auf das eigene Symbol des Command Centers auf der Leiste. Zieh an einer Kante, um die Größe zu ändern. Es hat drei Reiter.
 
-- **Brücke:** alles, was dich braucht, aus jedem Fury-Addon, in einer Liste. Das Dringendste zuerst, markiert als Dringend oder Zu tun, mit Wort und Symbol. Jede Zeile hat einen Knopf, der dich an die richtige Stelle bringt. Darunter listet **Gut zu wissen** die Kacheln, die nur berichten. Daneben zeigt **Demnächst** die nächsten 7 Tage: Zurücksetzungen, den Wechsel der Gildenhändler, Forschung und Reiten auf diesem Charakter. Oben: dein Gold, Inventar, Bank und Reset-Timer.
+- **Brücke:** alles, was dich braucht, aus jedem Fury-Addon, in einer Liste. Das Dringendste zuerst, markiert als Dringend oder Zu tun, mit Wort und Symbol. Jede Zeile hat einen Knopf, der dich an die richtige Stelle bringt. Darunter listet **Gut zu wissen** die Kacheln, die nur berichten. Daneben zeigt **Demnächst** die nächsten 7 Tage: Zurücksetzungen, den Wechsel der Gildenhändler, Analyse und Reiten auf diesem Charakter. Oben: dein Gold, Inventar, Bank und Reset-Timer.
 - **Addons:** eine Karte für jedes Fury-Addon, das du hast. Jede Zeile sagt, was es beobachtet, mit der Zahl in Farbe, etwa „2 offene Bewerbungen“ oder „4 offene Schriebe auf 2 Charakteren“. Oben steht „Alles klar“ oder wie viele dich brauchen. Kleine Links zum Öffnen und zu den Einstellungen. Unter den Karten: die Fury-Addons, die du noch nicht hast, jeweils mit einem Knopf zu ihrer ESOUI-Seite.
 - **Posteingang:** Dinge, die passiert sind, während du nicht hingeschaut hast. Siehe unten.
 
@@ -70,17 +70,17 @@ Gib `/fury` ein oder klicke auf das eigene Symbol des Command Centers auf der Le
 
 Jedes Addon fügt seine eigenen Kacheln hinzu. Kacheln mit „von Anfang an“ sind an, sobald du installierst. Alle anderen starten ausgeschaltet. Schalte Kacheln in den Einstellungen des Command Centers ein oder aus, in der Box mit dem Namen des Addons.
 
-- **Eingebaut (kein anderes Addon nötig):** Inventar fast voll, Ausrüstung muss repariert werden, Waffenladung niedrig, ungelesene Post, Reitlektion bereit und Fertigkeitspunkte zum Ausgeben. Alle starten ausgeschaltet. Inventarplatz entfällt, solange Fury's Inventory Ledger installiert ist, und Reiten und Fertigkeitspunkte, solange Fury's Character Tracker installiert ist, damit nichts doppelt erscheint.
+- **Eingebaut (kein anderes Addon nötig):** Inventar fast voll, Ausrüstung muss repariert werden, Waffenladung niedrig, ungelesene Nachrichten, Reitlektion bereit und Fertigkeitspunkte zum Ausgeben. Alle starten ausgeschaltet. Inventarplatz entfällt, solange Fury's Inventory Ledger installiert ist, und Reiten und Fertigkeitspunkte, solange Fury's Character Tracker installiert ist, damit nichts doppelt erscheint.
 - **Fury's Account Sync:** Accounts nicht synchron (von Anfang an), und wann du zuletzt synchronisiert hast.
-- **Fury's Character Tracker:** heute offene Schriebe und übrige tägliche Bestrebungen (beide von Anfang an), und Bereit für dich: freie Forschungsplätze, Reitlektionen, tägliche Belohnungen, Fertigkeitspunkte zum Ausgeben und übrige Wochenaufgaben.
-- **Fury's Guild Toolset:** offene Bewerbungen, neue Bankwarnungen, fällige Verwarnung oder Herabstufung, neue Bank-Hopper und automatische Aktionen zum Prüfen (alle von Anfang an). Außerdem Gildenbanken, inaktive Mitglieder, beobachteter Spieler beigetreten, Verlosung, wartende Jahrestage und Händlerverkäufe dieser Woche.
+- **Fury's Character Tracker:** heute offene Schriebe und übrige tägliche Bestrebungen (beide von Anfang an), und Bereit für dich: freie Analyseplätze, Reitlektionen, tägliche Belohnungen, Fertigkeitspunkte zum Ausgeben und übrige Wochenaufgaben.
+- **Fury's Guild Toolset:** offene Bewerbungen, neue Bankwarnungen, fällige Verwarnung oder Degradierung, neue Bank-Hopper und automatische Aktionen zum Prüfen (alle von Anfang an). Außerdem Gildenbanken, inaktive Mitglieder, beobachteter Spieler beigetreten, Verlosung, wartende Jahrestage und Händlerverkäufe dieser Woche.
 - **Fury's Inventory Ledger:** wenig Platz in Inventar oder Bank, knappe Materialien, Gold auf allen Charakteren und bald endende Angebote.
 - **Fury's Quality of Life:** Quality of Life braucht dich, und Kampflog an.
 - **Fury's Tank Toolset:** Widerstand über dem Maximum.
 
 ## Der Posteingang (optional)
 
-Kacheln zählen, was dich gerade braucht. Der Posteingang hält eine Liste dessen, was passiert ist, während du nicht hingeschaut hast: eine automatische Herabstufung, ein beobachteter Spieler ist beigetreten, Forschung fertig. Das Symbol des Command Centers auf der Leiste zeigt, wie viele ungelesen sind. Zeilen bleiben 14 Tage, höchstens 100. Schalte ihn ein unter Einstellungen des Command Centers > Posteingang oder in der Anleitung „Hier starten“. Öffne ihn mit `/fury inbox`.
+Kacheln zählen, was dich gerade braucht. Der Posteingang hält eine Liste dessen, was passiert ist, während du nicht hingeschaut hast: eine automatische Degradierung, ein beobachteter Spieler ist beigetreten, Analyse fertig. Das Symbol des Command Centers auf der Leiste zeigt, wie viele ungelesen sind. Zeilen bleiben 14 Tage, höchstens 100. Schalte ihn ein unter Einstellungen des Command Centers > Posteingang oder in der Anleitung „Hier starten“. Öffne ihn mit `/fury inbox`.
 
 ## Tarnmodus (optional)
 
@@ -90,7 +90,7 @@ Für Kurse, Streams und Bildschirmfreigabe. Ein Schalter lässt jedes Fury-Addon
 2. Gib die zu versteckenden Accounts und Charaktere in das Feld ein, einen pro Zeile.
 3. Schalte ihn ein mit dem Schalter dort, mit `/fury stealth`, mit seiner Taste oder mit dem Tarn-Knopf auf der Leiste (schalte diesen Knopf in derselben Box ein).
 
-Er gilt nur für Furys Addons. Er kann die Bildschirme des Spiels (Gildenliste, Freundesliste, Post, Charakterauswahl, Addon-Liste und Tastenbelegung), Addons anderer Autoren, deinen Chat und Programme außerhalb des Spiels nicht verstecken. Prüfe diese selbst, bevor du deinen Bildschirm teilst.
+Er gilt nur für Furys Addons. Er kann die Bildschirme des Spiels (Gildenliste, Freundesliste, Nachrichten, Charakterauswahl, Einstellungen > Erweiterungen und Tastenbelegung), Addons anderer Autoren, deinen Chat und Programme außerhalb des Spiels nicht verstecken. Prüfe diese selbst, bevor du deinen Bildschirm teilst.
 
 ## Einstellungen
 
@@ -140,8 +140,8 @@ Dieser Teil richtet sich an Entwickler und steht vollständig im [englischen REA
 ## Mehr von Fury
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): Bring deine anderen Accounts auf diesem PC auf den Stand deines Hauptaccounts: Einstellungen, Tastenbelegung, Addon-Einstellungen und Builds.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Builds, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Forschung, tägliche Schriebe, Geldbörse und Ausrüstung.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Zusammenstellungen, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
+- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
 - [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): Kleine Annehmlichkeiten für jeden Tag: Alles auswählen beim Verwerten, ein Anbiss-Alarm beim Angeln mit dem richtigen Köder, ein Warteschlangen-Alarm und eine Sperre für alles, was du trägst.

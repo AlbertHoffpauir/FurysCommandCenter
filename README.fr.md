@@ -49,7 +49,7 @@ La barre est une petite rangée d'icônes que vous pouvez placer n'importe où �
 - **Laissez la souris** sur une tuile pour voir ce qu'elle compte.
 - **Clic gauche** sur une tuile : son addon s'ouvre, directement au bon endroit.
 - **Clic droit** sur une tuile : les paramètres de cet addon s'ouvrent.
-- **Maj+clic** sur une tuile : un petit menu. Les choix en plus de la tuile, la retirer de la barre, et les options de la barre.
+- **Shift+clic** sur une tuile : un petit menu. Les choix en plus de la tuile, la retirer de la barre, et les options de la barre.
 - **Clic droit sur l'icône du Command Center** (la première) pour les options de la barre.
 - Une tuile sans rien à faire est grisée. Une tuile avec un nombre vous attend.
 - Un addon sans tuile sur la barre peut avoir un simple bouton à la place, pour l'ouvrir quand même depuis là.
@@ -63,16 +63,16 @@ La barre est une petite rangée d'icônes que vous pouvez placer n'importe où �
 Tapez `/fury`, ou cliquez sur l'icône du Command Center sur la barre. Tirez un bord pour la redimensionner. Elle a trois onglets.
 
 - **Passerelle :** tout ce qui vous attend, de chaque addon de Fury, dans une seule liste. Le plus urgent d'abord, marqué Urgent ou À faire avec un mot et une icône. Chaque ligne a un bouton qui vous mène au bon endroit. En dessous, **Bon à savoir** liste les tuiles qui ne font qu'informer. À côté, **À venir** montre les 7 prochains jours : réinitialisations, changement des marchands de guilde, recherche et équitation sur ce personnage. En haut : votre or, sac, banque et minuteurs de réinitialisation.
-- **Addons :** une carte pour chaque addon de Fury que vous avez. Chaque ligne dit ce qu'il surveille, avec son nombre en couleur, comme « 2 candidatures en attente » ou « 4 commandes ouvertes sur 2 personnages ». En haut : « Tout va bien » ou combien vous attendent. Petits liens Ouvrir et Paramètres. Sous les cartes : les addons de Fury que vous n'avez pas encore, chacun avec un bouton vers sa page ESOUI.
+- **Addons :** une carte pour chaque addon de Fury que vous avez. Chaque ligne dit ce qu'il surveille, avec son nombre en couleur, comme « 2 candidatures en attente » ou « 4 commandes ouvertes sur 2 personnages ». En haut : « Tout va bien » ou combien vous attendent. Petits liens Ouvrir et Réglages. Sous les cartes : les addons de Fury que vous n'avez pas encore, chacun avec un bouton vers sa page ESOUI.
 - **Boîte de réception :** ce qui s'est passé pendant que vous ne regardiez pas. Voir plus bas.
 
 ## Ce que montrent les tuiles
 
-Chaque addon ajoute ses propres tuiles. Les tuiles marquées « dès le départ » sont activées dès l'installation. Toutes les autres démarrent désactivées. Activez ou désactivez les tuiles dans les paramètres du Command Center, dans la boîte au nom de l'addon.
+Chaque addon ajoute ses propres tuiles. Les tuiles marquées « dès le départ » sont activées dès l'installation. Toutes les autres démarrent désactivées. Activez ou désactivez les tuiles dans les réglages du Command Center, dans la boîte au nom de l'addon.
 
 - **Intégrées (aucun autre addon nécessaire) :** sac presque plein, équipement à réparer, charge d'arme faible, courrier non lu, leçon d'équitation prête et points de compétence à dépenser. Toutes démarrent désactivées. La place dans le sac est retirée tant que Fury's Inventory Ledger est installé, et l'équitation et les points de compétence tant que Fury's Character Tracker l'est, pour que rien ne s'affiche deux fois.
 - **Fury's Account Sync :** comptes désynchronisés (dès le départ), et date de la dernière synchronisation.
-- **Fury's Character Tracker :** commandes ouvertes aujourd'hui et entreprises quotidiennes restantes (les deux dès le départ), et Prêt pour vous : emplacements de recherche libres, leçons d'équitation, récompenses quotidiennes, points de compétence à dépenser et hebdomadaires restantes.
+- **Fury's Character Tracker :** commandes ouvertes aujourd'hui et défis journaliers restants (les deux dès le départ), et Prêt pour vous : emplacements de recherche libres, leçons d'équitation, récompenses quotidiennes, points de compétence à dépenser et hebdomadaires restantes.
 - **Fury's Guild Toolset :** candidatures en attente, nouvelles alertes de banque, avertissement ou rétrogradation à faire, nouveaux « bank hoppers » et actions automatiques à vérifier (tous dès le départ). Aussi banques de guilde, membres inactifs, joueur surveillé arrivé, tombola, anniversaires en attente et ventes au marchand cette semaine.
 - **Fury's Inventory Ledger :** peu de place dans le sac ou la banque, matériaux qui baissent, or sur tous les personnages et annonces qui finissent bientôt.
 - **Fury's Quality of Life :** Quality of Life vous attend, et journal de combat activé.
@@ -80,13 +80,13 @@ Chaque addon ajoute ses propres tuiles. Les tuiles marquées « dès le départ 
 
 ## La boîte de réception (optionnelle)
 
-Les tuiles comptent ce qui vous attend maintenant. La boîte de réception garde la liste de ce qui s'est passé pendant que vous ne regardiez pas : une rétrogradation automatique, un joueur surveillé qui arrive, une recherche terminée. L'icône du Command Center sur la barre montre combien sont non lus. Les lignes sont gardées 14 jours, au plus 100. Activez-la dans les paramètres du Command Center > Boîte de réception, ou dans le guide « Commencer ici ». Ouvrez-la avec `/fury inbox`.
+Les tuiles comptent ce qui vous attend maintenant. La boîte de réception garde la liste de ce qui s'est passé pendant que vous ne regardiez pas : une rétrogradation automatique, un joueur surveillé qui arrive, une recherche terminée. L'icône du Command Center sur la barre montre combien sont non lus. Les lignes sont gardées 14 jours, au plus 100. Activez-la dans les réglages du Command Center > Boîte de réception, ou dans le guide « Commencer ici ». Ouvrez-la avec `/fury inbox`.
 
 ## Mode furtif (optionnel)
 
 Pour les cours, les streams et le partage d'écran. Un interrupteur fait écrire à chaque addon de Fury les comptes et personnages de votre liste comme « Hidden », et l'or en points. Un badge « Stealth on » s'affiche tant qu'il est activé.
 
-1. Ouvrez les paramètres du Command Center > Mode furtif.
+1. Ouvrez les réglages du Command Center > Mode furtif.
 2. Tapez les comptes et personnages à cacher dans la zone, un par ligne.
 3. Activez-le avec l'interrupteur, avec `/fury stealth`, avec sa touche, ou avec le bouton furtif sur la barre (activez ce bouton dans la même boîte).
 
@@ -94,7 +94,7 @@ Il ne concerne que les addons de Fury. Il ne peut pas cacher les écrans du jeu 
 
 ## Paramètres
 
-Ouvrez-les avec l'engrenage de la fenêtre, ou Paramètres > Extensions > Fury's Command Center, ou `/fury settings`. Chaque partie a sa boîte. Cliquez sur une boîte pour l'ouvrir.
+Ouvrez-les avec l'engrenage de la fenêtre, ou Réglages > Extensions > Fury's Command Center, ou `/fury settings`. Chaque partie a sa boîte. Cliquez sur une boîte pour l'ouvrir.
 
 - **La barre :** l'afficher, l'afficher sans le curseur, la cacher en combat, boutons pour les addons sans tuile, une icône par addon, écrire l'élément du haut en toutes lettres, cacher les tuiles vides, ligne ou colonne, icônes plus grandes, la verrouiller et réinitialiser sa place.
 - **Dates et heures :** une horloge sur 24 heures pour tous les addons de Fury.
@@ -123,7 +123,7 @@ Les paramètres sont enregistrés une fois pour tout le PC, dans `SavedVariables
 
 **Comment déplacer la barre ?** Faites glisser sa ligne violette. Clic droit sur l'icône du Command Center (la première) pour les options de la barre : la verrouiller, en faire une colonne, ou la cacher.
 
-**Une tuile affiche 0 et est grisée.** Rien ne vous y attend. Activez **Masquer les tuiles sans rien à montrer** dans les paramètres du Command Center > La barre si vous préférez ne pas la voir.
+**Une tuile affiche 0 et est grisée.** Rien ne vous y attend. Activez **Masquer les tuiles sans rien à montrer** dans les réglages du Command Center > La barre si vous préférez ne pas la voir.
 
 **Je ne vois pas la barre.** Le curseur de la souris doit être visible (ouvrez un menu), sauf si **Afficher la barre aussi sans le curseur** est activé. Vérifiez aussi que **Afficher la barre** est activé, ou tapez `/fury strip`.
 
@@ -139,8 +139,8 @@ Cette partie s'adresse aux développeurs et se trouve en entier dans le [README 
 
 ## Plus de Fury
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : paramètres, raccourcis, paramètres d'addons et builds.
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus de builds que l'armurerie n'a d'emplacements : variantes illimitées de compétences, barres, attributs, équipement et points de champion, chargées avec une liste étape par étape.
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html) : alignez vos autres comptes sur ce PC sur votre compte principal : réglages, raccourcis, réglages des addons et archétypes.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus d'archétypes que l'armurerie n'a d'emplacements : variantes illimitées de compétences, barres, caractéristiques, équipement et points de champion, chargées avec une liste étape par étape.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html) : tous vos personnages sur un seul tableau : lignes de compétences, artisanat, recherche, commandes quotidiennes, bourse et équipement.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html) : la boîte à outils de l'officier : alertes de banque, rapports de membres et d'inactivité, totaux hebdomadaires du marchand, tombolas, inscriptions aux événements et recrutement.
 - [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html) : chaque objet que vous possédez dans une seule liste, sur tous vos personnages, la banque et vos maisons, avec export vers Excel.
