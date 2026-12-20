@@ -54,7 +54,7 @@ end
 local function WhenText(at, now)
     local left = at - now
     if left < 86400 then return zo_strformat(GetString(FURYSCOMMANDCENTER_IN_TIME), CC.Span(left)) end
-    return os.date("%a ", at) .. T.Time(at)
+    return T.OsDate("%a ", at) .. T.Time(at)
 end
 
 ------------------------------------------------------------------------------
