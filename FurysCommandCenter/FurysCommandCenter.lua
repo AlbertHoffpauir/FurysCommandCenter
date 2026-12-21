@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.21.06"
+CC.version = "2026.12.21.07"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -384,6 +384,19 @@ local function LayoutTitle(row)
             previous = item.icon
         end
     end
+    if row.more then
+        local any = false
+        for _, entry in ipairs(row.rest) do
+            if not CC.Hidden(entry.name) then any = true end
+        end
+        row.more:SetHidden(not any)
+        if any then
+            shown = shown + 1
+            row.more:ClearAnchors()
+            row.more:SetAnchor(LEFT, previous, RIGHT, shown == 1 and 10 or TITLE_GAP, 0)
+            previous = row.more
+        end
+    end
     -- the version moves right of the icons, still on the title's baseline; Start here follows
     opts.version:ClearAnchors()
     if shown > 0 then
@@ -418,6 +431,12 @@ function CC:TitleIcons(win, opts)
         local room = opts.rightOf:GetLeft() - (opts.reserve or 0) - left:GetRight() - 24
         local count = zo_min(#others, zo_floor(room / (TITLE_ICON + TITLE_GAP)))
         if count < 1 then return end
+        -- 2026.12.21.07 (Albert, Q118): when they don't all fit, the last spot is an arrow that lists the rest
+        local rest = {}
+        if count < #others then
+            for i = count, #others do rest[#rest + 1] = others[i] end
+            count = count - 1
+        end
 
         local row = { opts = opts, start = start, icons = {} }
         for i = 1, count do
@@ -426,6 +445,25 @@ function CC:TitleIcons(win, opts)
             icon:SetDrawLayer(DL_CONTROLS)
             icon:SetDrawLevel(1)
             row.icons[i] = { icon = icon, entry = others[i] }
+        end
+        if #rest > 0 then
+            local more = WINDOW_MANAGER:CreateControl(win:GetName() .. "FuryIconMore", win, CT_BUTTON)
+            more:SetDimensions(TITLE_ICON, TITLE_ICON)
+            more:SetDrawLayer(DL_CONTROLS)
+            more:SetDrawLevel(1)
+            local arrow = WINDOW_MANAGER:CreateControl(nil, more, CT_TEXTURE)
+            arrow:SetTexture("EsoUI/Art/Miscellaneous/list_sortDown.dds")
+            arrow:SetDimensions(16, 16)
+            arrow:SetAnchor(CENTER, more, CENTER, 0, 1)
+            more:SetHandler("OnClicked", function()
+                ClearMenu()
+                for _, entry in ipairs(rest) do
+                    if not CC.Hidden(entry.name) then AddMenuItem(entry.name, function() entry.open() end) end
+                end
+                ShowMenu(more)
+            end)
+            CC.Theme.Tip(more, GetString(LIBFURY_JUMP_MORE))
+            row.more, row.rest = more, rest
         end
         titleRows[#titleRows + 1] = row
         LayoutTitle(row)
