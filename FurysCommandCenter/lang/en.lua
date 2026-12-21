@@ -286,3 +286,10 @@ ZO_CreateStringId("FURYSCOMMANDCENTER_OPEN_SETTINGS", "Open settings") -- LAM bu
 ZO_CreateStringId("FURYSCOMMANDCENTER_OPENS_COMMAND_CENTER_SETTINGS_WHERE_THE", "Opens Command Center settings, where the strip, the inbox, Stealth mode and every addon's tiles have their own box.\n(also /fury settings)") -- LAM button tooltip | long, wraps | Command Center settings, slash command
 ZO_CreateStringId("FURYSCOMMANDCENTER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK", "Want this guide again later? Click Start here in the window's title bar, or type /fury start.") -- first-time guide (walkthrough) LAM description | long, wraps | Start here button, slash command
 ZO_CreateStringId("FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER_START_HERE", "Fury's Command Center: Start here") -- first-time guide (walkthrough) window title | one line, ~45 chars | first setup
+ZO_CreateStringId("FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES", "Hide until it changes") -- right-click menu item on a tile | ~30 chars | hide a tile until its number changes
+ZO_CreateStringId("FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES", "Show hidden tiles again (<<1>>)") -- right-click menu item; <<1>> count | ~35 chars | tiles hidden until they change
+ZO_CreateStringId("FURYSCOMMANDCENTER_RIGHT_CLICK_HIDE_UNTIL_IT_CHANGES", "Right-click: hide until it changes.") -- last line of a hover text | one line | Needs you list
+ZO_CreateStringId("FURYSCOMMANDCENTER_CAP_NAME", "Currency near its cap") -- tile name | ~25 chars | currencies with a cap (transmute crystals, trade bars)
+ZO_CreateStringId("FURYSCOMMANDCENTER_CAP_LINE", "<<1>>: <<2>> of <<3>>") -- status line part; <<1>> currency name, <<2>> amount, <<3>> cap | short | currency cap
+ZO_CreateStringId("FURYSCOMMANDCENTER_CAP_NONE", "No currency near its cap") -- card line | one line | currency cap
+ZO_CreateStringId("FURYSCOMMANDCENTER_CAP_TIP", "Lights when your <<1>> or <<2>> reach 90% of what you can hold, red at the cap. New ones past the cap are lost, so spend some first.") -- tile hover text | wraps | currency cap

@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.21.01"
+CC.version = "2026.12.21.02"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -219,12 +219,42 @@ function CC.CountOf(tile)
     if kept and kept[1] == now then return kept[2], kept[3] end
     local n, level = tile.count()
     n = n or 0
+    -- 2026.12.21.02 (Albert, C1): "Hide until it changes" keeps the number you hid; the tile shows
+    -- again as soon as its number is different (or drops to nothing and comes back).
+    local held = CC.saved and CC.saved.snooze and CC.saved.snooze[tile.id]
+    if held then
+        if n == held then n = 0 else CC.saved.snooze[tile.id] = nil end
+    end
     if kept then
         kept[1], kept[2], kept[3] = now, n, level
     else
         counted[tile] = { now, n, level }
     end
     return n, level
+end
+
+-- 2026.12.21.02 (C1): hides a tile until its number changes.
+function CC.HideUntilChanged(tile)
+    if not (CC.saved and tile.count) then return end
+    local n = tile.count() or 0
+    if n <= 0 then return end
+    CC.saved.snooze = CC.saved.snooze or {}
+    CC.saved.snooze[tile.id] = n
+    counted[tile] = nil
+    if CC.Recount then CC.Recount() end
+end
+
+-- How many tiles are hidden until they change.
+function CC.HiddenCount()
+    local n = 0
+    for _ in pairs((CC.saved and CC.saved.snooze) or {}) do n = n + 1 end
+    return n
+end
+
+function CC.ShowHiddenTiles()
+    CC.saved.snooze = nil
+    counted = {}
+    if CC.Recount then CC.Recount() end
 end
 
 function CC.OpenTile(tile)
@@ -455,6 +485,9 @@ local function OnActivated()
     CC.Theme.Welcome(CC.saved, "welcomed", GetString(FURYSCOMMANDCENTER_WELCOME_TO_FURY_S_COMMAND_CENTER) .. HELP)
 end
 
+-- 2026.12.21.02: tiles that used to be on at install (essential) and no longer are.
+local KEPT_ON = { "FurysCharacterTracker.dailies" }
+
 local function OnLoaded(_, name)
     if name ~= CC.name then return end
     EVENT_MANAGER:UnregisterForEvent(CC.name, EVENT_ADD_ON_LOADED)
@@ -465,12 +498,20 @@ local function OnLoaded(_, name)
     -- 2026.12.13 (Albert, Z1/G3): f names for every slash command. The f name is only set when no other addon has it; the old name keeps working.
     if SLASH_COMMANDS["/fcc"] == nil then SLASH_COMMANDS["/fcc"] = Slash end
     local saved = CC.Theme.SavedVars("FurysCommandCenter_SV")
+    local existing = saved.shown ~= nil   -- the Command Center ran on this PC before
     for key, value in pairs(DEFAULTS) do
         if saved[key] == nil then saved[key] = value end
     end
     saved.tiles = saved.tiles or {}
     saved.hiddenAddons = saved.hiddenAddons or {}
     saved.inbox = saved.inbox or { list = {}, nextId = 0 }
+    -- 2026.12.21.02 (Albert, C3): tiles that are no longer on at install stay on where they already were
+    if existing and not saved.keptOn2112 then
+        for _, id in ipairs(KEPT_ON) do
+            if saved.tiles[id] == nil then saved.tiles[id] = true end
+        end
+    end
+    saved.keptOn2112 = true
     CC.saved = saved
     EVENT_MANAGER:RegisterForEvent(CC.name, EVENT_PLAYER_ACTIVATED, OnActivated)
 end

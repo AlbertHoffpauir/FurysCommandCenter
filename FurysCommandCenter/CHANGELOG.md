@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.21.02
+- **Hide until it changes.** Shift+click a tile on the strip, or right-click a line under Needs you, and pick Hide until it changes: the tile stays dark until its number is different. Show hidden tiles again is on the strip's menu.
+- **Currency near its cap** (new built-in tile): transmute crystals and trade bars at 90% of what you can hold, red at the cap, so new ones aren't lost.
+- Daily endeavors left (Character Tracker) is no longer on at install. Where it was already on, it stays on.
+
 ## 2026.12.21.01
 - Full code review, fixes: the strip lays itself out again after tiles change while "quiet" is on; a timer tile from another Fury addon shows its end time.
 

@@ -72,6 +72,9 @@ local function StripItems()
         CC.Rebuild()
     end)
     Item(GetString(FURYSCOMMANDCENTER_HIDE_THE_STRIP_FURY_STRIP_BRINGS), function() CC.SetStripShown(false) end)
+    -- 2026.12.21.02 (C1): the tiles hidden until they change come back from here
+    local hidden = CC.HiddenCount()
+    if hidden > 0 then Item(zo_strformat(GetString(FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES), hidden), CC.ShowHiddenTiles) end
 end
 
 local function AddonMenu(control, entry)
@@ -99,6 +102,8 @@ local function TileMenu(control, tile)
         for _, item in ipairs(entry.menu()) do Item(item[1], item[2]) end
     end
     if entry and entry.settings then Item(zo_strformat(GetString(FURYSCOMMANDCENTER_ADDON_SETTINGS), entry.name), entry.settings) end
+    -- 2026.12.21.02 (C1)
+    if (CC.CountOf(tile)) > 0 then Item(GetString(FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES), function() CC.HideUntilChanged(tile) end) end
     Item(GetString(FURYSCOMMANDCENTER_TAKE_THIS_TILE_OFF_THE_STRIP), function() CC.SetTileOn(tile, false) end)
     StripItems()
     ShowMenu(control)
