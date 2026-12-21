@@ -43,7 +43,7 @@ local function Options()
           text = GetString(FURYSCOMMANDCENTER_ONE_PLACE_FOR_ALL_OF_FURY_S_ADDONS) },
         -- 1.0.32: the same two buttons, in the same order, as every Fury addon. Open the inbox
         -- moved into the Inbox box.
-        { type = "button", name = GetString(FURYSCOMMANDCENTER_START_HERE), width = "half",
+        { type = "button", name = GetString(LIBFURY_START_HERE), width = "half",
           tooltip = GetString(FURYSCOMMANDCENTER_A_SHORT_GUIDE_THROUGH_THE_FIRST),
           func = function() CC.ShowWalkthrough() end },
         { type = "button", name = GetString(FURYSCOMMANDCENTER_OPEN_THE_COMMAND_CENTER), width = "half",
@@ -62,7 +62,7 @@ local function Options()
             { type = "header", name = GetString(FURYSCOMMANDCENTER_WHEN_IT_SHOWS), tooltip = GetString(FURYSCOMMANDCENTER_WHEN_THE_STRIP_IS_ON_SCREEN) },
             Option("always", GetString(FURYSCOMMANDCENTER_SHOW_THE_STRIP_WITHOUT_THE_CURSOR), GetString(FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_STAYS)),
             Option("combat", GetString(FURYSCOMMANDCENTER_HIDE_THE_STRIP_IN_COMBAT), GetString(FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_IS)),
-            { type = "header", name = GetString(FURYSCOMMANDCENTER_LOOK), tooltip = GetString(FURYSCOMMANDCENTER_HOW_THE_STRIP_LOOKS_AND_WHERE) },
+            { type = "header", name = GetString(LIBFURY_W_LOOK), tooltip = GetString(FURYSCOMMANDCENTER_HOW_THE_STRIP_LOOKS_AND_WHERE) },
             Option("across", GetString(FURYSCOMMANDCENTER_A_ROW_OF_ICONS_OFF_A), GetString(FURYSCOMMANDCENTER_WITH_THIS_ON_THE_ICONS_SIT)),
             Option("big", GetString(FURYSCOMMANDCENTER_BIGGER_ICONS), GetString(FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_S)),
             Option("locked", GetString(FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE), GetString(FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_CAN)),
@@ -285,7 +285,7 @@ local function StepWindow()
             GetString(FURYSCOMMANDCENTER_INBOX_THINGS_THAT_HAPPENED_WHILE_YOU),
             GetString(FURYSCOMMANDCENTER_TRY_IT_CLICK_THE_BUTTON_THE),
         }, {
-            { type = "button", name = GetString(FURYSCOMMANDCENTER_OPEN_THE_WINDOW), tooltip = GetString(FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_ALSO),
+            { type = "button", name = GetString(LIBFURY_W_OPEN_THE_WINDOW), tooltip = GetString(FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_ALSO),
               func = function() CC.OpenView("bridge") end },
         }) }
 end
@@ -335,7 +335,7 @@ local function StepClock()
 end
 
 local function StepDone()
-    return { title = GetString(FURYSCOMMANDCENTER_YOU_RE_ALL_SET), note = NOTE_LAST,
+    return { title = GetString(LIBFURY_W_YOURE_ALL_SET), note = NOTE_LAST,
         controls = {
             { type = "description", text = function()
                 return string.format(GetString(FURYSCOMMANDCENTER_THE_STRIP_IS_THE_INBOX_IS),
@@ -345,7 +345,7 @@ local function StepDone()
             { type = "button", name = GetString(FURYSCOMMANDCENTER_OPEN_THE_COMMAND_CENTER), width = "half",
               tooltip = GetString(FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_WHAT),
               func = function() walk:Hide() CC.OpenView() end },
-            { type = "button", name = GetString(FURYSCOMMANDCENTER_OPEN_SETTINGS), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
               tooltip = GetString(FURYSCOMMANDCENTER_OPENS_COMMAND_CENTER_SETTINGS_WHERE_THE),
               func = function() walk:Hide() CC.OpenSettings() end },
             { type = "description", text = GetString(FURYSCOMMANDCENTER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK) },
