@@ -1,108 +1,95 @@
-[QUOTE][B]AI disclosure:[/B] This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game in my own guilds before it goes up, and I maintain it. Please report any problem in the comments.
+[SIZE="1"][COLOR="#A9A9A9"][B]AI disclosure:[/B] This addon's code was written with the help of an AI coding assistant (Claude by Anthropic), from my designs and instructions. I test every release in game on my own characters and maintain it. Please report any problem in the comments.[/COLOR][/SIZE]
 
-[COLOR="#A08CFF"][B]Credits[/B][/COLOR]
-[LIST]
-[*][COLOR="#B4B0D8"]Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator.[/COLOR]
-[*][COLOR="#B4B0D8"]Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.[/COLOR]
-[*][COLOR="#B4B0D8"]License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR]
-[/LIST][/QUOTE]
-
-[CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Command Center[/B][/COLOR][/FONT][/SIZE]
-[SIZE="3"][COLOR="#5CC2FF"][I]All of Fury's addons in one place, and what needs you at a glance.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="2"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 [CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5106.html"]Account Sync[/URL]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [COLOR="#A08CFF"][B]Command Center[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Toolset[/URL][/SIZE][/CENTER]
 
-Guild applications waiting, bank alerts, writs still open, a bag that is almost full: how do you see all of it without opening five windows? The Command Center puts it on one small strip of icons and one window. Click an icon and the right addon opens, right at that thing.
+[CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/banner.png[/IMG][/CENTER]
 
-It works with any Fury addon you have. Fury's addons also work fine without it.
+[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43 or newer) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.21.05 or newer). In Minion, search for each one.
+[SIZE="1"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What you need[/B][/COLOR][/FONT][/SIZE]
-You need two small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
-[LIST]
-[*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
-[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.20.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
-[/LIST]
-The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
+[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md#the-start-here-guide"]Start here guide[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md#the-strip"]The strip[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md#the-window"]The window[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md#what-the-tiles-show"]Tiles[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md#stealth-mode-optional"]Stealth mode[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md#commands-and-keys"]Commands and keys[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysCommandCenter/blob/main/README.md#questions"]Questions[/URL] [/CENTER]
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Your first five minutes[/B][/COLOR][/FONT][/SIZE]
+Guild applications waiting, bank alerts, writs still open, a bag that is almost full: the Command Center puts all of it on one small strip of icons and one window. Click an icon and the right addon opens, right at that thing. It works with any Fury addon you have, and it is useful with none.
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/divider.png[/IMG]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/icon-grid.png[/IMG] [COLOR="#A08CFF"][B]One strip for every Fury addon.[/B][/COLOR] Each icon counts one thing that needs you. One click takes you to the exact place.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/icon-checklist.png[/IMG] [COLOR="#A08CFF"][B]The Bridge.[/B][/COLOR] One list of what needs you, most urgent first, with a button on every line. Beside it: what is coming up this week.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/icon-bag.png[/IMG] [COLOR="#A08CFF"][B]Useful alone.[/B][/COLOR] Seven built-in tiles need no other addon: bag, repair, weapon charge, mail, currency cap, riding and skill points.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/icon-eye.png[/IMG] [COLOR="#A08CFF"][B]Stealth mode for streamers and teachers.[/B][/COLOR] One switch hides the names you list and your gold in every Fury addon.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/icon-mail.png[/IMG] [COLOR="#A08CFF"][B]An inbox for what you missed.[/B][/COLOR] Automatic demotions, watched players joining, research done. Kept for 14 days.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/icon-gear.png[/IMG] [COLOR="#A08CFF"][B]One place for shared settings.[/B][/COLOR] Clock, theme and chat messages for every Fury addon.
+
+[CENTER][IMG]https://cdn-eso.mmoui.com/preview/pvw19106.png[/IMG]
+[SIZE="1"][I]The strip and the Command Center window.[/I][/SIZE][/CENTER]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Start in one minute[/B][/COLOR][/FONT][/SIZE]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/divider.png[/IMG]
+[LIST=1][*]Install the addon and the two libraries, then log in. The strip is at the top of your screen.
+[*]Type [FONT="Courier New"][B]/fury[/B][/FONT] and press Enter. The window opens, and the first time the [B]Start here[/B] guide opens with it.
+[*]In the guide, click [B]Show test tiles[/B] and try the strip. Then pick the tiles you want.
+[*]Drag the strip by its violet line to where you like it.[/LIST]
+
+[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/divider.png[/IMG]
+[B]The Start here guide[/B]
+[SPOILER]A short tour, one subject per step, about two minutes. Most steps have the real switches and buttons in them, so what you set in the guide is really set. It opens by itself the first time you open the window. Go Back, Next or Skip at any time. Switches marked (suggested) are only a hint: they stay off until you click them. Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fury start[/B][/FONT].
 [LIST=1]
-[*]Install the addon and the two libraries, then start the game.
-[*]Log in. The strip shows up at the top of your screen when your mouse cursor is out (open any menu to see it).
-[*]Type [FONT="Courier New"][B]/fury[/B][/FONT] in chat and press Enter. The window opens.
-[*]The first time, the [B]Start here[/B] guide opens too. Follow it. It takes about two minutes.
-[*]Drag the strip by its violet line to where you like it.
+[*][B]Welcome.[/B] What the Command Center does, and what is on from the start.
+[*][B]Try a tile.[/B] A [B]Show test tiles[/B] button puts four made-up tiles on the strip. Hover one, click one, Shift+click one.
+[*][B]When the strip shows.[/B] Show it, show it without the cursor, hide it in combat.
+[*][B]Put it where you like.[/B] Row or column, bigger icons, lock it, reset its place, and the strip's quick menu.
+[*][B]Pick your tiles.[/B] The tiles of every Fury addon you have, then the built-in ones.
+[*][B]Less clutter.[/B] Hide empty tiles, one icon per addon, and Hide until it changes.
+[*][B]The big window.[/B] Bridge, Coming up, Addons and Inbox, with a button to open it.
+[*][B]The inbox (optional).[/B]
+[*][B]Stealth mode (optional).[/B]
+[*][B]For all your Fury addons.[/B] The 24-hour clock, the theme and how many chat messages you get.
+[*][B]You're all set.[/B] The strip, how many tiles are on, the inbox and Stealth mode, each on or off.
 [/LIST]
-The strip and its most useful icons are on from the start. Installing the Command Center is your choice to have it. Every other icon and the inbox start turned off.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The Start here guide[/B][/COLOR][/FONT][/SIZE]
-Start here is a short tour that walks you through the addon one step at a time. Each step has one idea and a few lines to read. Most steps have real switches and buttons, so you can try things as you go. What you set in the guide is really set.
-[LIST]
-[*]It opens by itself the first time you open the window.
-[*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
-[*]The last step tells you what is on. Nothing in it needs a reload.
-[*]Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fury start[/B][/FONT].
-[/LIST]
-The steps: what the Command Center does, the strip, how to use the strip, making it look right, the built-in tiles, the big window, the inbox, Stealth mode, and the clock.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The strip[/B][/COLOR][/FONT][/SIZE]
-The strip is a small bar of icons you can put anywhere on your screen, as a row or a column. Your Fury addons are on it from A to Z. Each icon on it is called a [B]tile[/B]. A tile counts one thing that needs you.
+The strip is on from the start, and so are the most important tiles of the other Fury addons you have. The Command Center's own tiles, every other tile and the inbox start turned off.[/SPOILER]
+[B]Every feature[/B]
+[SPOILER][B]The strip.[/B] A small bar of icons you can put anywhere, as a row or a column. Each icon is a [B]tile[/B] that counts one thing that needs you. It stays on screen while you play and hides in combat; you can change both.
 [LIST]
 [*][B]Rest your mouse[/B] on a tile to see what it counts.
 [*][B]Left-click[/B] a tile: its addon opens, right at that thing.
 [*][B]Right-click[/B] a tile: that addon's settings open.
-[*][B]Shift+click[/B] a tile: a small menu. The tile's extra choices, take it off the strip, and the strip's own options.
-[*][B]Right-click the Command Center's own icon[/B] (the first one) for the strip's options.
+[*][B]Shift+click[/B] a tile: a small menu with Hide until it changes, take it off the strip, and the strip's own options.
+[*][B]Right-click the first icon[/B] (the Command Center's own) for the strip's quick menu: lock it, row or column, one icon per addon, hide it.
 [*]A tile with nothing to do is dimmed. A tile with a number wants you.
-[*]An addon with no tile on the strip can get a plain button instead, so you can still open it from there.
-[*]Drag the strip by its violet line. Lock it when it sits right.
-[*]It hides in combat, unless you turn that off.
 [/LIST]
-[B]One icon per addon (optional).[/B] Instead of one icon per tile, the strip can show one icon per Fury addon, with the number of its things that need you. An addon with something urgent gets a ring and a "!". Rest your mouse on an icon for its list, each line with its own button. [B]Name the top item in words[/B] writes the most urgent thing at the end of the row. Both start off.
+[B]Hide until it changes.[/B] Shift+click a tile, or right-click a line under Needs you in the window. The tile stays hidden until its number is different. [B]Show hidden tiles again[/B] is on the strip's quick menu.
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The window[/B][/COLOR][/FONT][/SIZE]
-Type [FONT="Courier New"][B]/fury[/B][/FONT], or click the Command Center's own icon on the strip. Drag any edge to resize it. It has three tabs.
+[B]One icon per addon (optional).[/B] One icon per Fury addon with the number of its things that need you, a ring and a "!" when something is urgent, and its list on hover. [B]Name the top item in words[/B] writes the most urgent thing at the end of the row.
+
+[B]The window.[/B] Type [FONT="Courier New"][B]/fury[/B][/FONT] or click the first icon on the strip. Drag any edge to resize it.
 [LIST]
-[*][B]Bridge:[/B] everything that needs you, from every Fury addon, in one list. Most urgent first, marked Urgent or To do with a word and an icon. Each line has a button that takes you to the right place. Under it, [B]Good to know[/B] lists the tiles that only report. Beside it, [B]Coming up[/B] shows the next 7 days: resets, the guild trader change, research and riding on this character. On top: your gold, bag, bank and reset timers.
-[*][B]Addons:[/B] a card for each Fury addon you have. Each line says what it watches, with its number in color, like "2 pending applications" or "4 writs open on 2 characters". The top says "All clear" or how many need you. Small Open and Settings links. Under the cards: the Fury addons you don't have yet, each with a button to its ESOUI page.
-[*][B]Inbox:[/B] things that happened while you weren't looking. See below.
+[*][B]Bridge:[/B] everything that needs you in one list, most urgent first, marked Urgent or To do. Each line has a button that takes you there. [B]Good to know[/B] lists the tiles that only report. [B]Coming up[/B] shows the next 7 days: resets, the guild trader change, research and riding. On top: your gold, bag, bank, reset timers and what is new since you last looked.
+[*][B]Addons:[/B] a card for each Fury addon you have, with what it watches. Under the cards: the Fury addons you don't have yet.
+[*][B]Inbox (optional):[/B] what happened while you weren't looking. Kept for 14 days, at most 100 lines. Turn it on in Command Center settings > Inbox.
 [/LIST]
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]What the tiles show[/B][/COLOR][/FONT][/SIZE]
-Each addon adds its own tiles. Tiles marked "on from the start" are on as soon as you install. Every other tile starts off. Turn tiles on or off in Command Center settings, in the box with the addon's name.
+[B]What the tiles show.[/B] Tiles marked "on from the start" are on as soon as you install. Every other tile starts off.
 [LIST]
-[*][B]Built in (no other addon needed):[/B] bag almost full, gear needs repair, weapon charge low, unread mail, riding lesson ready and skill points to spend. All start off. Bag space is left out while Fury's Inventory Ledger is installed, and riding and skill points while Fury's Character Tracker is, so nothing shows twice.
+[*][B]Built in (no other addon needed):[/B] bag almost full, gear needs repair, weapon charge low, unread mail, currency near its cap, riding lesson ready and skill points to spend. All seven start off.
 [*][B]Fury's Account Sync:[/B] accounts out of sync (on from the start), and when you last synced.
-[*][B]Fury's Character Tracker:[/B] writs open today and daily endeavors left (both on from the start), and Ready for you: free research slots, riding lessons, daily rewards, skill points to spend and weeklies left.
-[*][B]Fury's Guild Toolset:[/B] pending applications, new bank alerts, warn or demote due, new bank hoppers and automatic actions to review (all on from the start). Also guild banks, inactive members, watched player joined, raffle, anniversaries waiting, and trader sales this week.
+[*][B]Fury's Character Tracker:[/B] writs open today (on from the start), daily endeavors left, and Ready for you.
+[*][B]Fury's Guild Toolset:[/B] pending applications, new bank alerts, warn or demote due, new bank hoppers, automatic actions to review and trader bids not placed (all on from the start). Also guild banks, inactive members, watched player joined, raffle, anniversaries waiting, and trader sales this week.
 [*][B]Fury's Inventory Ledger:[/B] bag or bank space low, materials running low, gold on all characters, and listings ending soon.
 [*][B]Fury's Quality of Life:[/B] Quality of Life needs you, and combat log on.
 [*][B]Fury's Tank Toolset:[/B] resist over cap.
 [/LIST]
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]The inbox (optional)[/B][/COLOR][/FONT][/SIZE]
-Tiles count what needs you right now. The inbox keeps a list of what happened while you weren't looking: an automatic demotion, a watched player joining, research done. The Command Center's icon on the strip shows how many are unread. Lines are kept for 14 days, at most 100. Turn it on in Command Center settings > Inbox, or in the Start here guide. Open it with [FONT="Courier New"][B]/fury inbox[/B][/FONT].
+[B]Stealth mode (optional).[/B] For classes, streams and screen sharing. Type the accounts and characters to hide in Command Center settings > Stealth mode, one per line. Turn it on there, with [FONT="Courier New"][B]/fury stealth[/B][/FONT], with its key, or with the Stealth button on the strip. Every Fury addon then writes those names as "Hidden" and gold as dots, and a "Stealth on" badge shows. It covers Fury's addons only. It can't hide the game's own screens (guild roster, friends list, mail, character select, the addon list and the keybindings list), other authors' addons, your chat, or programs outside the game. Check those yourself.
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Stealth mode (optional)[/B][/COLOR][/FONT][/SIZE]
-For classes, streams and screen sharing. One switch makes every Fury addon write the accounts and characters you list as "Hidden", and gold as dots. A "Stealth on" badge shows while it is on.
-[LIST=1]
-[*]Open Command Center settings > Stealth mode.
-[*]Type the accounts and characters to hide in the box, one per line.
-[*]Turn it on with the switch there, with [FONT="Courier New"][B]/fury stealth[/B][/FONT], with its key, or with the Stealth button on the strip (turn that button on in the same box).
-[/LIST]
-It covers Fury's addons only. It can't hide the game's own screens (guild roster, friends list, mail, character select, the addon list and the keybindings list), other authors' addons, your chat, or programs outside the game. Check those yourself before you share your screen.
+[B]Settings.[/B] The gear in the window, Settings > Addons > Fury's Command Center, or [FONT="Courier New"][B]/fury settings[/B][/FONT]. Boxes: The strip, Dates and times (24-hour clock), Inbox, Stealth mode, Chat messages (All, Important only, None), Theme (Fury's theme or the ESO theme) and Tiles (one box per addon).
 
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Settings[/B][/COLOR][/FONT][/SIZE]
-Open them with the gear in the window, or Settings > Addons > Fury's Command Center, or [FONT="Courier New"][B]/fury settings[/B][/FONT]. Each part has its own box. Click a box to open it.
-[LIST]
-[*][B]The strip:[/B] show it, show it without the cursor, hide it in combat, buttons for addons with no tile, one icon per addon, name the top item in words, hide empty tiles, row or column, bigger icons, lock it, and reset its place.
-[*][B]Dates and times:[/B] a 24-hour clock for every Fury addon.
-[*][B]Inbox:[/B] keep messages from your Fury addons, and open the inbox.
-[*][B]Stealth mode:[/B] the switch, the names to hide, hide gold, and the strip button.
-[*][B]Chat messages:[/B] how many chat lines Fury addons print: All, Important only, or None.
-[*][B]Tiles:[/B] one box for the built-in tiles, and one box for each Fury addon you have.
-[/LIST]
-Settings are saved once for the whole PC, in [FONT="Courier New"][B]SavedVariables/FurysCommandCenter.lua[/B][/FONT].
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Commands and keys[/B][/COLOR][/FONT][/SIZE]
-[FONT="Courier New"][B]/fcc[/B][/FONT] does the same as [FONT="Courier New"][B]/fury[/B][/FONT].
+The full text of every section is in the README (links at the top).[/SPOILER]
+[B]Commands and keys[/B]
+[SPOILER][FONT="Courier New"][B]/fcc[/B][/FONT] does the same as [FONT="Courier New"][B]/fury[/B][/FONT].
 [LIST]
 [*][FONT="Courier New"][B]/fury[/B][/FONT] open or close the Command Center on the tab you used last
 [*][FONT="Courier New"][B]/fury start[/B][/FONT] the Start here guide
@@ -112,16 +99,23 @@ Settings are saved once for the whole PC, in [FONT="Courier New"][B]SavedVariabl
 [*][FONT="Courier New"][B]/fury settings[/B][/FONT] the settings page
 [*][FONT="Courier New"][B]/fury demo[/B][/FONT] four test tiles on the strip, to try it out. They are gone after a reload.
 [/LIST]
-[B]Keys:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. Under [B]Fury's Addons[/B] there is a key for the window and one for the strip. They start with no key.
-
-[SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Questions[/B][/COLOR][/FONT][/SIZE]
-[B]How do I move the strip?[/B] Drag its violet line. Right-click the Command Center's own icon (the first one) for the strip's options: lock it, make it a column, or hide it.
+[B]Keys:[/B] press Esc, click [B]Controls[/B], then click [B]Fury's Addons[/B]. There is a key for the window, one for the strip and one for Stealth mode. They start with no key.[/SPOILER]
+[B]Questions[/B]
+[SPOILER][B]How do I move the strip?[/B] Drag its violet line. Right-click the first icon for the strip's quick menu: lock it, make it a column, or hide it.
 
 [B]A tile shows 0 and is dim.[/B] Nothing needs you there. Turn on [B]Hide tiles with nothing to show[/B] in Command Center settings > The strip if you'd rather not see it.
 
-[B]I don't see the strip.[/B] Your mouse cursor has to be out (open a menu), unless [B]Show the strip without the cursor too[/B] is on. Also check [B]Show the strip[/B] is on, or type [FONT="Courier New"][B]/fury strip[/B][/FONT].
+[B]A tile is gone and I didn't turn it off.[/B] You may have picked [B]Hide until it changes[/B]. It comes back when its number is different. To bring it back now, right-click the first icon and pick [B]Show hidden tiles again[/B].
 
-[B]I used Fury's Addons Menu.[/B] The Command Center does everything it did and more. The Addons Menu is retired: you can uninstall it.
+[B]I don't see the strip.[/B] Check that [B]Show the strip[/B] is on in Command Center settings > The strip, or type [FONT="Courier New"][B]/fury strip[/B][/FONT]. It hides in combat while [B]Hide the strip in combat[/B] is on. If [B]Show the strip without the cursor too[/B] is off, it shows only while your mouse cursor is out (open a menu).
+
+[B]I have no other Fury addon. Is it useful?[/B] Yes. Turn on the built-in tiles you want in step 5 of the Start here guide.
+
+[B]I used Fury's Addons Menu.[/B] The Command Center does everything it did and more. The Addons Menu is retired: you can uninstall it.[/SPOILER]
+[B]Saved data and gamepad[/B]
+[SPOILER]Settings are saved once for the whole PC, in [FONT="Courier New"][B]SavedVariables/FurysCommandCenter.lua[/B][/FONT]. The addon is made for keyboard and mouse. It is not built or tested for gamepad mode. Fury's addons also work fine without the Command Center.[/SPOILER]
+
+[SIZE="1"][COLOR="#A9A9A9"][B]Credits:[/B] Settings page uses [B]LibAddonMenu-2.0[/B] by Seerah and sirinsidiator. Game API details from the ESOUI wiki and ZeniMax's ESO UI source code. License: PolyForm Noncommercial 1.0.0. Free to use and share; selling it needs a separate license from the author.[/COLOR][/SIZE]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
