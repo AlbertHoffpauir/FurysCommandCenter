@@ -71,7 +71,7 @@ end
 
 local function NextTraderChange()
     local _, endTime = GetGuildKioskCycleTimes()
-    return endTime or 0
+    return endTime
 end
 
 -- Seconds until the weekly endeavors start over (0: not known). 1.0.18: the game gives the

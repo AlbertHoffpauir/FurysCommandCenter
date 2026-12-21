@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.01
+- Full code review, fixes: the strip lays itself out again after tiles change while "quiet" is on; a timer tile from another Fury addon shows its end time.
+
 ## 2026.12.20.01
 - **Dates in your language.** Day and month names in dates on screen now come in the game's language instead of always English. English is unchanged. Needs LibFury 2026.12.20.02.
 - **Smoother translations.** Sentences in German, French, Spanish, Russian, Japanese and Chinese that were joined from older pieces were reread and reworded so they read as one natural sentence (word order, agreement, counts, punctuation). English is unchanged.

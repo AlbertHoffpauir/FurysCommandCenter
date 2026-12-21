@@ -695,7 +695,7 @@ local function CountAll(onlyId)
         end
     end
     PaintWords()
-    if CC.saved.quiet and not relayout then
+    if CC.saved.quiet and not CC.saved.grouped and not relayout then   -- one icon per addon has no tile buttons to bring back
         -- a hidden quiet tile may have something now
         for _, tile in ipairs(CC.TileList()) do
             if CC.TileOn(tile) and (onlyId == nil or tile.id == onlyId) then
