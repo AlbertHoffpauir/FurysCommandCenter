@@ -87,11 +87,11 @@ Gib `/fury` ein oder klicke auf das eigene Symbol des Command Centers auf der Le
 
 Jedes Addon fügt seine eigenen Kacheln hinzu. Kacheln mit „von Anfang an“ sind an, sobald du installierst. Alle anderen starten ausgeschaltet. Schalte Kacheln unter Einstellungen des Command Centers > Kacheln ein oder aus, in der Box mit dem Namen des Addons, oder in Schritt 5 der Anleitung „Hier starten“.
 
-- **Eingebaut (kein anderes Addon nötig):** Inventar fast voll, Ausrüstung muss repariert werden, Waffenladung niedrig, ungelesene Nachrichten, Währung nahe am Limit, Reitlektion bereit und Fertigkeitspunkte zum Ausgeben. Alle sieben starten ausgeschaltet. Inventarplatz entfällt, solange Fury's Inventory Ledger installiert ist, und Reiten und Fertigkeitspunkte, solange Fury's Character Tracker installiert ist, damit nichts doppelt erscheint.
+- **Eingebaut (kein anderes Addon nötig):** Inventar fast voll, Ausrüstung muss repariert werden, Waffenladung niedrig, ungelesene Nachrichten, Währung nahe am Limit, Reitlektion bereit und Fertigkeitspunkte zum Ausgeben. Alle sieben starten ausgeschaltet. Inventarplatz entfällt, solange Fury's Inventory Toolset installiert ist, und Reiten und Fertigkeitspunkte, solange Fury's Character Tracker installiert ist, damit nichts doppelt erscheint.
 - **Fury's Account Sync:** Accounts nicht synchron (von Anfang an), und wann du zuletzt synchronisiert hast.
 - **Fury's Character Tracker:** heute offene Schriebe (von Anfang an), übrige tägliche Bestrebungen, und Bereit für dich: freie Analyseplätze, Reitlektionen, tägliche Belohnungen, Fertigkeitspunkte zum Ausgeben und übrige Wochenaufgaben.
 - **Fury's Guild Toolset:** offene Bewerbungen, neue Bankwarnungen, fällige Verwarnung oder Degradierung, neue Bank-Hopper, automatische Aktionen zum Prüfen und nicht abgegebene Händlergebote (alle von Anfang an). Außerdem Gildenbanken, inaktive Mitglieder, beobachteter Spieler beigetreten, Verlosung, wartende Jahrestage und Händlerverkäufe dieser Woche.
-- **Fury's Inventory Ledger:** wenig Platz in Inventar oder Bank, knappe Materialien, Gold auf allen Charakteren und bald endende Angebote.
+- **Fury's Inventory Toolset:** wenig Platz in Inventar oder Bank, knappe Materialien, Gold auf allen Charakteren und bald endende Angebote.
 - **Fury's Quality of Life:** Quality of Life braucht dich, und Kampflog an.
 - **Fury's Tank Toolset:** Widerstand über dem Maximum.
 
@@ -165,7 +165,7 @@ Dieser Teil richtet sich an Entwickler und steht vollständig im [englischen REA
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Zusammenstellungen, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
-- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): Kleine Annehmlichkeiten für jeden Tag: Alles auswählen beim Verwerten, ein Anbiss-Alarm beim Angeln mit dem richtigen Köder, ein Warteschlangen-Alarm und eine Sperre für alles, was du trägst.
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): Für Tanks: eine Warnung, wenn dein Ziel nicht verspottet ist, eine Spott-Liste mit Timern, ein Messgerät, eine Seite mit deiner Schadensminderung gegen die Obergrenzen und eine vollständige Auswertung jedes Kampfes, die du speichern kannst.
 

@@ -87,11 +87,11 @@ Tapez `/fury`, ou cliquez sur l'icône du Command Center sur la barre. Tirez un 
 
 Chaque addon ajoute ses propres tuiles. Les tuiles marquées « dès le départ » sont activées dès l'installation. Toutes les autres démarrent désactivées. Activez ou désactivez les tuiles dans les réglages du Command Center > Tuiles, dans la boîte au nom de l'addon, ou à l'étape 5 du guide Commencer ici.
 
-- **Intégrées (aucun autre addon nécessaire) :** sac presque plein, équipement à réparer, charge d'arme faible, courrier non lu, monnaie proche du plafond, leçon d'équitation prête et points de compétence à dépenser. Les sept démarrent désactivées. La place dans le sac est retirée tant que Fury's Inventory Ledger est installé, et l'équitation et les points de compétence tant que Fury's Character Tracker l'est, pour que rien ne s'affiche deux fois.
+- **Intégrées (aucun autre addon nécessaire) :** sac presque plein, équipement à réparer, charge d'arme faible, courrier non lu, monnaie proche du plafond, leçon d'équitation prête et points de compétence à dépenser. Les sept démarrent désactivées. La place dans le sac est retirée tant que Fury's Inventory Toolset est installé, et l'équitation et les points de compétence tant que Fury's Character Tracker l'est, pour que rien ne s'affiche deux fois.
 - **Fury's Account Sync :** comptes désynchronisés (dès le départ), et date de la dernière synchronisation.
 - **Fury's Character Tracker :** commandes ouvertes aujourd'hui (dès le départ), défis journaliers restants, et Prêt pour vous : emplacements de recherche libres, leçons d'équitation, récompenses quotidiennes, points de compétence à dépenser et hebdomadaires restantes.
 - **Fury's Guild Toolset :** candidatures en attente, nouvelles alertes de banque, avertissement ou rétrogradation à faire, nouveaux « bank hoppers », actions automatiques à vérifier et enchères de marchand non placées (tous dès le départ). Aussi banques de guilde, membres inactifs, joueur surveillé arrivé, tombola, anniversaires en attente et ventes au marchand cette semaine.
-- **Fury's Inventory Ledger :** peu de place dans le sac ou la banque, matériaux qui baissent, or sur tous les personnages et annonces qui finissent bientôt.
+- **Fury's Inventory Toolset :** peu de place dans le sac ou la banque, matériaux qui baissent, or sur tous les personnages et annonces qui finissent bientôt.
 - **Fury's Quality of Life :** Quality of Life vous attend, et journal de combat activé.
 - **Fury's Tank Toolset :** résistance au-delà du plafond.
 
@@ -165,7 +165,7 @@ Cette partie s'adresse aux développeurs et se trouve en entier dans le [README 
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus d'archétypes que l'armurerie n'a d'emplacements : variantes illimitées de compétences, barres, caractéristiques, équipement et points de champion, chargées avec une liste étape par étape.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html) : tous vos personnages sur un seul tableau : lignes de compétences, artisanat, recherche, commandes quotidiennes, bourse et équipement.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html) : la boîte à outils de l'officier : alertes de banque, rapports de membres et d'inactivité, totaux hebdomadaires du marchand, tombolas, inscriptions aux événements et recrutement.
-- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html) : chaque objet que vous possédez dans une seule liste, sur tous vos personnages, la banque et vos maisons, avec export vers Excel.
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html) : chaque objet que vous possédez dans une seule liste, sur tous vos personnages, la banque et vos maisons, avec export vers Excel.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html) : petits conforts du quotidien : Tout sélectionner au démontage, une alerte de touche à la pêche avec le bon appât, une alerte de file d'attente et un verrou pour tout ce que vous portez.
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html) : pour les tanks : une alerte quand votre cible n'est pas provoquée, une liste de provocations avec minuteurs, un compteur, une page de votre atténuation face aux plafonds, et une analyse complète de chaque combat, à enregistrer.
 

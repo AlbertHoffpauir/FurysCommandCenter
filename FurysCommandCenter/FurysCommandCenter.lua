@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.21.08"
+CC.version = "2026.12.21.09"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -545,6 +545,8 @@ local function OnLoaded(_, name)
     end
     saved.tiles = saved.tiles or {}
     saved.hiddenAddons = saved.hiddenAddons or {}
+    -- 2026.12.21.09: an addon that was renamed keeps its hidden button (Inventory Ledger -> Inventory Toolset)
+    LibFury:MoveRenamed(saved.hiddenAddons)
     saved.inbox = saved.inbox or { list = {}, nextId = 0 }
     -- 2026.12.21.02 (Albert, C3): tiles that are no longer on at install stay on where they already were
     if existing and not saved.keptOn2112 then

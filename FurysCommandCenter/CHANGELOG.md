@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.09
+- Fury's Inventory Ledger is now called Fury's Inventory Toolset. If you had hidden its button on the strip, it stays hidden. Needs LibFury 2026.12.21.27.
+
 ## 2026.12.21.08
 - Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
 
