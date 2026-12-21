@@ -127,7 +127,7 @@ local function NearCap()
 end
 
 local function CapLine(item)
-    return zo_strformat(GetString(FURYSCOMMANDCENTER_CAP_LINE), item.name, ZO_CommaDelimitNumber(item.have), ZO_CommaDelimitNumber(item.most))
+    return zo_strformat(GetString(FURYSCOMMANDCENTER_CAP_LINE), item.name, LibFury.Num(item.have), LibFury.Num(item.most))
 end
 
 ------------------------------------------------------------------------------

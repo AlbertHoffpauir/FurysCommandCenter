@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.08
+- Big numbers use the grouping mark of your game language (12,345 in English, 12.345 in German).
+
 ## 2026.12.21.06
 - The same words work after every Fury command now: `/fury move` unlocks every Fury window on the game screen so you can drag it, `/fury config` opens the settings, and `/fury help` ends with the same lines as every Fury addon.
 
