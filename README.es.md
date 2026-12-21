@@ -87,9 +87,9 @@ Escribe `/fury`, o haz clic en el icono del Command Center en la barra. Arrastra
 
 Cada addon añade sus propias fichas. Las marcadas «desde el principio» están activadas en cuanto instalas. Todas las demás empiezan desactivadas. Activa o desactiva fichas en los ajustes del Command Center > Fichas, en la caja con el nombre del addon, o en el paso 5 de la guía Empieza aquí.
 
-- **Integradas (sin otro addon):** bolsa casi llena, equipo por reparar, carga de arma baja, correo sin leer, moneda cerca del límite, lección de equitación lista y puntos de habilidad por gastar. Las siete empiezan desactivadas. El espacio de bolsa se omite mientras Fury's Inventory Toolset está instalado, y la equitación y los puntos de habilidad mientras lo está Fury's Character Tracker, para que nada salga dos veces.
+- **Integradas (sin otro addon):** bolsa casi llena, equipo por reparar, carga de arma baja, correo sin leer, moneda cerca del límite, lección de equitación lista y puntos de habilidad por gastar. Las siete empiezan desactivadas. El espacio de bolsa se omite mientras Fury's Inventory Toolset está instalado, y la equitación y los puntos de habilidad mientras lo está Fury's Character Toolset, para que nada salga dos veces.
 - **Fury's Account Sync:** cuentas desincronizadas (desde el principio), y cuándo sincronizaste por última vez.
-- **Fury's Character Tracker:** encargos abiertos hoy (desde el principio), empeños diarios restantes, y Listo para ti: huecos de investigación libres, lecciones de equitación, recompensas diarias, puntos de habilidad por gastar y semanales restantes.
+- **Fury's Character Toolset:** encargos abiertos hoy (desde el principio), empeños diarios restantes, y Listo para ti: huecos de investigación libres, lecciones de equitación, recompensas diarias, puntos de habilidad por gastar y semanales restantes.
 - **Fury's Guild Toolset:** solicitudes pendientes, nuevas alertas del banco, aviso o degradación pendientes, nuevos «bank hoppers», acciones automáticas por revisar y pujas de comerciante sin hacer (todas desde el principio). También bancos del gremio, miembros inactivos, jugador vigilado que se unió, rifa, aniversarios esperando y ventas del comerciante esta semana.
 - **Fury's Inventory Toolset:** poco espacio en bolsa o banco, materiales que se acaban, oro en todos los personajes y anuncios que terminan pronto.
 - **Fury's Quality of Life:** Quality of Life te necesita, y registro de combate activado.
@@ -163,7 +163,7 @@ Esta parte es para desarrolladores y está completa en el [README en inglés](RE
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): iguala tus otras cuentas de este PC con la principal: ajustes, teclas, ajustes de addons y arquetipos.
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más arquetipos que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista paso a paso.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un tablero: líneas de habilidades, artesanía, investigación, encargos diarios, monedero y equipo.
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un tablero: líneas de habilidades, artesanía, investigación, encargos diarios, monedero y equipo.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): el kit del oficial: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, rifas, inscripciones a eventos y reclutamiento.
 - [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): cada objeto que tienes en una lista, en todos tus personajes, el banco y tus casas, con exportación a Excel.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmantelar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.

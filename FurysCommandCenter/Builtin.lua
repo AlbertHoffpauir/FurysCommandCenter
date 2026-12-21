@@ -3,7 +3,7 @@
 -- Addons > Fury's Command Center. Each reads the game directly, for the character you are on, and is cheap to count.
 --
 -- A built-in tile that another Fury addon already covers is left out while that addon is
--- installed (bag space: Inventory Toolset; riding and skill points: Character Tracker), so the
+-- installed (bag space: Inventory Toolset; riding and skill points: Character Toolset), so the
 -- same thing never shows twice.
 
 local CC = FurysCommandCenter

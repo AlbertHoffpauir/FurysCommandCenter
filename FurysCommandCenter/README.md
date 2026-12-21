@@ -83,9 +83,9 @@ Type `/fury`, or click the Command Center's own icon on the strip. Drag any edge
 
 Each addon adds its own tiles. Tiles marked "on from the start" are on as soon as you install. Every other tile starts off. Turn tiles on or off in Command Center settings > Tiles, in the box with the addon's name, or in step 5 of the Start here guide.
 
-- **Built in (no other addon needed):** bag almost full, gear needs repair, weapon charge low, unread mail, currency near its cap (transmute crystals and trade bars), riding lesson ready and skill points to spend. All seven start off. Bag space is left out while Fury's Inventory Toolset is installed, and riding and skill points while Fury's Character Tracker is, so nothing shows twice.
+- **Built in (no other addon needed):** bag almost full, gear needs repair, weapon charge low, unread mail, currency near its cap (transmute crystals and trade bars), riding lesson ready and skill points to spend. All seven start off. Bag space is left out while Fury's Inventory Toolset is installed, and riding and skill points while Fury's Character Toolset is, so nothing shows twice.
 - **Fury's Account Sync:** accounts out of sync (on from the start), and when you last synced.
-- **Fury's Character Tracker:** writs open today (on from the start), daily endeavors left, and Ready for you: free research slots, riding lessons, daily rewards, skill points to spend and weeklies left.
+- **Fury's Character Toolset:** writs open today (on from the start), daily endeavors left, and Ready for you: free research slots, riding lessons, daily rewards, skill points to spend and weeklies left.
 - **Fury's Guild Toolset:** pending applications, new bank alerts, warn or demote due, new bank hoppers, automatic actions to review and trader bids not placed (all on from the start). Also guild banks, inactive members, watched player joined, raffle, anniversaries waiting, and trader sales this week.
 - **Fury's Inventory Toolset:** bag or bank space low, materials running low, gold on all characters, and listings ending soon.
 - **Fury's Quality of Life:** Quality of Life needs you, and combat log on.
@@ -215,7 +215,7 @@ Tiles are counted every few seconds while the strip or the window shows (not whi
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html): make your other accounts on this PC match your main one: settings, keybinds, addon settings and builds.
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
 - [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.

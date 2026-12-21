@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.10
+- Fury's Character Tracker is now called Fury's Character Toolset. If you had hidden its button on the strip, it stays hidden. Needs LibFury 2026.12.21.28.
+
 ## 2026.12.21.09
 - Fury's Inventory Ledger is now called Fury's Inventory Toolset. If you had hidden its button on the strip, it stays hidden. Needs LibFury 2026.12.21.27.
 

@@ -196,7 +196,7 @@ local function BuiltinTimeline(now)
     if weekly > 0 then list[#list + 1] = { at = now + weekly, text = GetString(FURYSCOMMANDCENTER_WEEKLY_RESET), sub = GetString(FURYSCOMMANDCENTER_WEEKLY_ENDEAVORS) } end
     local trader = NextTraderChange()
     if trader > now then list[#list + 1] = { at = trader, text = GetString(FURYSCOMMANDCENTER_GUILD_TRADERS_CHANGE) } end
-    -- 1.0.20: Fury's Character Tracker lists research and riding for every character; without
+    -- 1.0.20: Fury's Character Toolset (was Character Tracker) lists research and riding for every character; without
     -- it, the character you are on.
     if not FurysCharacterTracker then
         local riding = GetTimeUntilCanBeTrained()

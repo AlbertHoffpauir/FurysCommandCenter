@@ -87,9 +87,9 @@
 
 每个插件添加自己的磁贴。标有“一开始就开启”的磁贴在安装后立即开启。其他磁贴一开始都是关闭的。在 Command Center 设置 > 磁贴 中以该插件名称命名的框里，或在“从这里开始”指南的第 5 步，开启或关闭磁贴。
 
-- **内置（不需要其他插件）：** 背包快满、装备需要修理、武器充能不足、未读邮件、货币接近上限、可以进行骑术训练、有可用的技能点。七个全部一开始关闭。安装 Fury's Inventory Toolset 时不显示背包空间，安装 Fury's Character Tracker 时不显示骑术和技能点，所以不会重复显示。
+- **内置（不需要其他插件）：** 背包快满、装备需要修理、武器充能不足、未读邮件、货币接近上限、可以进行骑术训练、有可用的技能点。七个全部一开始关闭。安装 Fury's Inventory Toolset 时不显示背包空间，安装 Fury's Character Toolset 时不显示骑术和技能点，所以不会重复显示。
 - **Fury's Account Sync：** 未同步的账号（一开始就开启），以及上次同步的时间。
-- **Fury's Character Tracker：** 今天还开着的委托（一开始就开启）、剩余的每日奋进，以及“为你准备好”：空闲的研究位、骑术训练、每日奖励、可用的技能点和剩余的每周任务。
+- **Fury's Character Toolset：** 今天还开着的委托（一开始就开启）、剩余的每日奋进，以及“为你准备好”：空闲的研究位、骑术训练、每日奖励、可用的技能点和剩余的每周任务。
 - **Fury's Guild Toolset：** 待处理的申请、新的银行警报、该警告或降级的成员、新的银行跳槽者、待复查的自动操作以及尚未出价的商人竞标（全部一开始就开启）。还有公会银行、不活跃成员、关注的玩家加入、抽奖、待处理的周年纪念和本周商人销售额。
 - **Fury's Inventory Toolset：** 背包或银行空间不足、材料快用完、所有角色的金币，以及即将结束的上架物品。
 - **Fury's Quality of Life：** Quality of Life 需要你处理，以及战斗日志已开启。
@@ -163,7 +163,7 @@
 
 - [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html)：让这台电脑上的其他账号与你的主账号保持一致：设置、按键绑定、插件设置和配装。
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)：比军械库槽位更多的配装：技能、技能栏、属性、装备和勇士点数的变体不限数量，并按分步清单加载。
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html)：所有角色在一张面板上：技能线、制作、研究、每日委托、钱包和装备。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html)：所有角色在一张面板上：技能线、制作、研究、每日委托、钱包和装备。
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html)：公会干部的工具箱：银行警报、成员和不活跃报告、商人周合计、抽奖、活动报名和招募。
 - [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表中，涵盖所有角色、银行和你的住宅，并可导出到 Excel。
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html)：日常游戏的小便利：分解时“全选”、提示正确鱼饵的钓鱼咬钩提醒、排队提醒，以及锁定你穿戴的所有物品。
