@@ -25,7 +25,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.21.05"
+CC.version = "2026.12.21.06"
 
 ------------------------------------------------------------------------------
 -- What is registered
@@ -460,6 +460,9 @@ local function Slash(text)
         CC.Demo()
     elseif word == "help" then
         Chat(HELP)
+        CC.Theme.SlashHelp("/fury", "move", "help")
+    elseif CC.Theme.SlashWord(word) then
+        -- 2026.12.21.06 (one-product review, B2): the same words after every Fury command (LibFury): move, config
     else
         CC.ToggleView()
     end

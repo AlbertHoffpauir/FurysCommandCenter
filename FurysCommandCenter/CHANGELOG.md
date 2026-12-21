@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.06
+- The same words work after every Fury command now: `/fury move` unlocks every Fury window on the game screen so you can drag it, `/fury config` opens the settings, and `/fury help` ends with the same lines as every Fury addon.
+
 ## 2026.12.21.05
 - **Start here guide rebuilt.** 11 short steps, one subject each. New in it: a **Show test tiles** button so you can try the strip before anything real shows up, the tiles of every Fury addon you have (not only the built-in ones), Hide until it changes, the strip's quick menu, and Theme and Chat messages for all Fury addons. The last step now also says how many tiles are on.
 - The guide no longer says the strip hides while you play (it stays on screen unless you change that) or that useful icons are already on when you have no other Fury addon.
