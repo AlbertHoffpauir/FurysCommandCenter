@@ -4,296 +4,296 @@ Note format: where it shows | length limit | what it is about.
 
 SI_BINDING_NAME_FURYSCOMMANDCENTER_VIEW	Controls > key name | ~40 chars | open or close the Command Center window
 SI_BINDING_NAME_FURYSCOMMANDCENTER_STRIP	Controls > key name | ~40 chars | show or hide the strip (icon bar)
-FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR	tooltip line after an addon name on a strip button | long, wraps | mouse clicks on the strip
-FURYSCOMMANDCENTER_FURY_OPENS_THE_COMMAND_CENTER_ON	chat help text for /fury | no limit | slash commands and keybinds
-FURYSCOMMANDCENTER_WELCOME_TO_FURY_S_COMMAND_CENTER	chat welcome line, help text follows | no limit | first start
-FURYSCOMMANDCENTER_NOW	time in an Inbox row | tight, ~8 chars | message age
-FURYSCOMMANDCENTER_MINUTES_AGO	time in an Inbox row, <<1>> = minutes | tight, ~10 chars | message age
-FURYSCOMMANDCENTER_HOURS_AGO	time in an Inbox row, <<1>> = hours | tight, ~10 chars | message age
-FURYSCOMMANDCENTER_BAG_ALMOST_FULL	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | inventory space
-FURYSCOMMANDCENTER_OF_BAG_SLOTS_FREE	tile status line, two numbers | ~45 chars | inventory space
-FURYSCOMMANDCENTER_LIGHTS_UP_AT_FREE_BAG_SLOTS	tile tooltip | long, wraps | inventory space
-FURYSCOMMANDCENTER_GEAR_NEEDS_REPAIR	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | gear durability, repair
-FURYSCOMMANDCENTER_GEAR_IN_GOOD_REPAIR	tile status line | ~45 chars | gear durability
-FURYSCOMMANDCENTER_N_PIECE_AT_OR_LESS	tile status line, one item: %d count (1), %d percent | ~45 chars | gear durability
-FURYSCOMMANDCENTER_N_PIECES_AT_OR_LESS	tile status line, several items: %d count, %d percent | ~45 chars | gear durability
-FURYSCOMMANDCENTER_WORN_ARMOR_AT_CONDITION_OR_LESS	tile tooltip | long, wraps | armor durability
-FURYSCOMMANDCENTER_NEEDS_REPAIR	first line of a tile tooltip, item list follows | ~40 chars | gear repair
-FURYSCOMMANDCENTER_WEAPON_CHARGE_LOW	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | weapon enchantment charge
-FURYSCOMMANDCENTER_WEAPONS_CHARGED	tile status line | ~45 chars | weapon enchantment charge
-FURYSCOMMANDCENTER_N_WEAPON_AT_CHARGE_OR_LESS	tile status line, one weapon: %d count (1), %d percent | ~45 chars | weapon enchantment charge
-FURYSCOMMANDCENTER_N_WEAPONS_AT_CHARGE_OR_LESS	tile status line, several weapons: %d count, %d percent | ~45 chars | weapon enchantment charge
-FURYSCOMMANDCENTER_WEAPON_ENCHANTMENTS_AT_CHARGE_OR_LESS	tile tooltip | long, wraps | weapon enchantment charge, front and back bar
-FURYSCOMMANDCENTER_CHARGE_LOW	first line of a tile tooltip, item list follows | ~40 chars | weapon charge
-FURYSCOMMANDCENTER_RECHARGE_WITH_A_SOUL_GEM_FROM	last line of a tile tooltip | long, wraps | soul gems, recharging weapons
-FURYSCOMMANDCENTER_UNREAD_MAIL	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | in game mail
-FURYSCOMMANDCENTER_NO_UNREAD_MAIL	tile status line | ~45 chars | in game mail
-FURYSCOMMANDCENTER_N_UNREAD_MAIL	tile status line, one mail: %d count (1) | ~45 chars | in game mail
-FURYSCOMMANDCENTER_N_UNREAD_MAILS	tile status line, several mails: %d count | ~45 chars | in game mail
-FURYSCOMMANDCENTER_MAIL_YOU_HAVEN_T_OPENED_YET	tile tooltip | long, wraps | in game mail
-FURYSCOMMANDCENTER_RIDING_LESSON_READY	tile name and Bridge timeline row | ~30 chars, also after Tile: in a checkbox | riding skill training
-FURYSCOMMANDCENTER_NO_RIDING_LESSON_YET	tile status line | ~45 chars | riding skill training
-FURYSCOMMANDCENTER_THIS_CHARACTER_CAN_TAKE_ITS_NEXT	tile tooltip | long, wraps | riding skill training at a stablemaster
-FURYSCOMMANDCENTER_SKILL_POINTS_TO_SPEND	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | unspent skill points
-FURYSCOMMANDCENTER_EVERY_SKILL_POINT_SPENT	tile status line | ~45 chars | skill points
-FURYSCOMMANDCENTER_N_SKILL_POINT_TO_SPEND	tile status line, one point: %d count (1) | ~45 chars | skill points
-FURYSCOMMANDCENTER_N_SKILL_POINTS_TO_SPEND	tile status line, several points: %d count | ~45 chars | skill points
-FURYSCOMMANDCENTER_SKILL_POINTS_THIS_CHARACTER_HASN_T	tile tooltip | long, wraps | skill points
-FURYSCOMMANDCENTER_BUILT_IN_TILES_THAT_NEED_NO	about text on the Command Center card (Addons tab) | long, wraps | built in tiles
-FURYSCOMMANDCENTER_URGENT	level badge word in Bridge rows | tight, ~10 chars | priority of an item that needs you
-FURYSCOMMANDCENTER_URGENT_SOMETHING_IS_WRONG_OR_SOMEONE	tooltip on the Urgent badge | long, wraps | priority levels
-FURYSCOMMANDCENTER_TO_DO	level badge word in Bridge rows | tight, ~10 chars | priority of an item that needs you
-FURYSCOMMANDCENTER_TO_DO_YOURS_TO_DO_WHEN	tooltip on the To do badge | long, wraps | priority levels
-FURYSCOMMANDCENTER_GOOD_TO_KNOW_NOTHING_IS_WRONG	tooltip on the info icon of low priority rows | long, wraps | priority levels
-FURYSCOMMANDCENTER_UNDER_1M	time span value in Bridge | tight, ~10 chars | countdown shorter than a minute
-FURYSCOMMANDCENTER_IN_TIME	countdown in a Bridge timeline row, <<1>> = time span like 3h 12m | tight, keep short | Bridge timeline times
-FURYSCOMMANDCENTER_GOLD_ON_THIS_CHARACTER_AND_IN_YOUR_BANK	tooltip on the Gold stat, <<1>> carried gold, <<2>> banked gold | long, wraps | gold
-FURYSCOMMANDCENTER_BAG	stat label in the Bridge top row | tight, ~10 chars | inventory slots
-FURYSCOMMANDCENTER_N_OF_N	Bag and Bank stat value, <<1>> used slots, <<2>> all slots (e.g. 120 of 180) | tight, keep short | bag and bank slots
-FURYSCOMMANDCENTER_BAG_SLOTS_USED_ON_THIS_CHARACTER	tooltip on the Bag stat | long, wraps | inventory slots
-FURYSCOMMANDCENTER_BANK_SLOTS_USED_ON_THIS_ACCOUNT	tooltip on the Bank stat | long, wraps | bank slots (account wide)
-FURYSCOMMANDCENTER_DAILY_RESET_IN	stat label in the Bridge top row, a time follows | ~20 chars | daily server reset
-FURYSCOMMANDCENTER_TIME_UNTIL_WRITS_DAILY_QUESTS_AND	tooltip on the daily reset stat | long, wraps | crafting writs, daily quests, endeavors
-FURYSCOMMANDCENTER_WEEKLY_RESET_IN	stat label in the Bridge top row, a time follows | ~20 chars | weekly reset
-FURYSCOMMANDCENTER_TIME_UNTIL_THE_WEEKLY_ENDEAVORS_START	tooltip on the weekly reset stat | long, wraps | weekly endeavors
-FURYSCOMMANDCENTER_TRADER_CHANGE_IN	stat label in the Bridge top row, a time follows | ~20 chars | guild trader (kiosk) bids week
-FURYSCOMMANDCENTER_TIME_UNTIL_THE_GUILD_TRADERS_CHANGE	tooltip on the trader change stat | long, wraps | guild traders (kiosks) change owners
-FURYSCOMMANDCENTER_RESEARCH_DONE_LINE	Coming up timeline row title, <<C:1>> = research line (e.g. Axe) | ~40 chars | crafting trait research
-FURYSCOMMANDCENTER_DAILY_RESET	Coming up timeline row title | ~30 chars | daily server reset
-FURYSCOMMANDCENTER_WRITS_DAILY_QUESTS_DAILY_ENDEAVORS	Coming up timeline row subtitle | ~45 chars, small font | crafting writs, dailies, endeavors
-FURYSCOMMANDCENTER_WEEKLY_RESET	Coming up timeline row title | ~30 chars | weekly reset
-FURYSCOMMANDCENTER_WEEKLY_ENDEAVORS	Coming up timeline row subtitle | ~45 chars, small font | weekly endeavors
-FURYSCOMMANDCENTER_GUILD_TRADERS_CHANGE	Coming up timeline row title | ~30 chars | guild trader (kiosk) change
-FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_THE_ADDONS	one line text at the top of the Bridge tab | long, wraps | first use hint
-FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_TURN_ON_THE_INBOX	one line at the top of the Bridge tab, inbox off; <<1>> = time ago (e.g. 3h ago) | long, wraps | inbox summary, settings path
-FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_NOTHING_NEW	one line at the top of the Bridge tab, no new messages; <<1>> = time ago | long, wraps | inbox summary
-FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE	one line at the top of the Bridge tab, one new message; <<1>> = time ago | long, wraps | inbox summary
-FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE_1_URGENT	one line at the top of the Bridge tab, one new message and it is urgent; <<1>> = time ago | long, wraps | inbox summary
-FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES	one line at the top of the Bridge tab; <<1>> = time ago, <<2>> = number of new messages (2 or more) | long, wraps | inbox summary
-FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES_N_URGENT	one line at the top of the Bridge tab; <<1>> = time ago, <<2>> = new messages (2 or more), <<3>> = how many of them are urgent | long, wraps | inbox summary
-FURYSCOMMANDCENTER_CLICK_TO_OPEN	tooltip last line, starts with a line break | wraps | Bridge rows and inbox lines
-FURYSCOMMANDCENTER_OPENS_TILE_IN_ADDON	tooltip on a Bridge row button, <<1>> = tile name, <<2>> = addon name | long, wraps | Bridge rows
-FURYSCOMMANDCENTER_OPENS_NAME	tooltip on an addon card Open link and a strip tile, <<1>> = addon or tile name | tooltip, wraps | opening an addon
-FURYSCOMMANDCENTER_NEEDS_YOU	section header in the Bridge tab | ~25 chars, header font | items that need you
-FURYSCOMMANDCENTER_ALL_CLEAR_NOTHING_NEEDS_YOU_RIGHT	one line in the Bridge tab when the list is empty | ~50 chars | items that need you
-FURYSCOMMANDCENTER_GOOD_TO_KNOW	section header in the Bridge tab | ~25 chars, header font | low priority notes
-FURYSCOMMANDCENTER_COMING_UP	section header in the Bridge tab | ~25 chars, header font | upcoming timers and resets
-FURYSCOMMANDCENTER_NEXT_7_DAYS	small note beside the Coming up header | ~15 chars, small font | upcoming timers
-FURYSCOMMANDCENTER_NOTHING_ON_THE_CLOCK_IN_THE	one line in the Bridge tab when the timeline is empty | ~50 chars | upcoming timers
-FURYSCOMMANDCENTER_N1_THING	count beside the Needs you header | ~30 chars, small font | items that need you
-FURYSCOMMANDCENTER_N_THINGS_MOST_URGENT_FIRST	count beside the Needs you header, <<1>> = number (2 or more) | ~30 chars, small font | items that need you
-FURYSCOMMANDCENTER_AND_N_MORE_ON_THE_ADDONS_TAB	overflow line under a Bridge list, <<1>> = number | ~40 chars, small font | overflow line in Bridge lists
-FURYSCOMMANDCENTER_N_MORE_ON_THE_ADDONS_TAB	overflow note beside the Good to know header when no row fits, <<1>> = number | ~40 chars, small font | overflow line in Bridge lists
-FURYSCOMMANDCENTER_STRIP_AND_TILE_SETTINGS	right-click menu entry on the strip | ~40 chars, menu widens | strip settings
-FURYSCOMMANDCENTER_UNLOCK_THE_STRIP	right-click menu entry on the strip | ~40 chars, menu widens | moving the strip
-FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE	LAM checkbox label, also in the guide | ~45 chars, wraps | strip position
-FURYSCOMMANDCENTER_ONE_ICON_PER_TILE	right-click menu entry on the strip (toggle) | ~40 chars, menu widens | strip layout
-FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON	LAM checkbox label, also in the guide | ~45 chars, wraps | strip layout
-FURYSCOMMANDCENTER_MAKE_IT_A_COLUMN	right-click menu entry on the strip (toggle, vertical layout) | ~40 chars | strip layout
-FURYSCOMMANDCENTER_MAKE_IT_A_ROW	right-click menu entry on the strip (toggle, horizontal layout) | ~40 chars | strip layout
-FURYSCOMMANDCENTER_HIDE_THE_STRIP_FURY_STRIP_BRINGS	right-click menu entry on the strip | ~45 chars, menu widens | hiding the strip, slash command
-FURYSCOMMANDCENTER_OPEN_ADDON	right-click menu entry on the strip, <<1>> = addon name | ~40 chars | opening an addon
-FURYSCOMMANDCENTER_ADDON_SETTINGS	right-click menu entry on the strip, <<1>> = addon name | ~40 chars | addon settings
-FURYSCOMMANDCENTER_TAKE_THIS_BUTTON_OFF_THE_STRIP	right-click menu entry on a strip button | ~40 chars, menu widens | strip buttons
-FURYSCOMMANDCENTER_OPEN_TILE	right-click menu entry on a strip tile, <<1>> = tile name | ~40 chars | opening a tile
-FURYSCOMMANDCENTER_TAKE_THIS_TILE_OFF_THE_STRIP	right-click menu entry on a strip tile | ~40 chars, menu widens | strip tiles
-FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER	tooltip title on the strip icon, ends a color code | one line | addon name, do not translate
-FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_IT_RIGHT_CLICK	tooltip line on the Command Center strip icon | wraps | strip mouse actions
-FURYSCOMMANDCENTER_DRAG_THE_VIOLET_LINE_TO_MOVE	tooltip line on the Command Center strip icon | wraps | moving the strip
-FURYSCOMMANDCENTER_N_UNREAD_MESSAGE_IN_THE_INBOX	tooltip line on the Command Center strip icon, one message: %d count (1) | wraps | unread inbox messages
-FURYSCOMMANDCENTER_N_UNREAD_MESSAGES_IN_THE_INBOX	tooltip line on the Command Center strip icon, several messages: %d count | wraps | unread inbox messages
-FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_2	hint line at the foot of a strip pop-out and tooltip | ~45 chars, wraps | strip mouse actions
-FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_3	hint line at the foot of a strip pop-out and tooltip | wraps | strip mouse actions
-FURYSCOMMANDCENTER_ON	value inserted into a status sentence (on/off) | short | settings state
-FURYSCOMMANDCENTER_STEALTH_MODE_IS_ON	tooltip title on the Stealth button of the strip | one line | Stealth mode
-FURYSCOMMANDCENTER_STEALTH_MODE	LAM submenu and checkbox label | ~40 chars | Stealth mode (hide private info)
-FURYSCOMMANDCENTER_HIDDEN_ACCOUNTS_GOLD_AMOUNTS_AND_YOUR	tooltip text on the Stealth button, mode on | wraps | Stealth mode
-FURYSCOMMANDCENTER_LEFT_CLICK_TO_HIDE_HIDDEN_ACCOUNTS	tooltip text on the Stealth button, mode off | wraps | Stealth mode for classes and screen sharing
-FURYSCOMMANDCENTER_RIGHT_CLICK_FOR_THE_STRIP_S	tooltip text on the Stealth button, starts with a line break | wraps | Stealth mode keybind, slash command
-FURYSCOMMANDCENTER_N1_NEEDS_YOU	state label top right of addon card and pop-out | ~15 chars | count of things that need attention
-FURYSCOMMANDCENTER_N_NEED_YOU	state label top right of addon card and pop-out, <<1>> = number (2 or more) | ~15 chars | count of things that need attention
-FURYSCOMMANDCENTER_ALL_CLEAR	state label top right of addon card and pop-out, nothing needs you | ~15 chars | tile status
-FURYSCOMMANDCENTER_AND_N_MORE_IN_THE_COMMAND_CENTER_WINDOW	footer of a strip pop-out, <<1>> = number, <<2>> = the click hint line | footer, wraps | strip pop-out
-FURYSCOMMANDCENTER_STRIP_ON_FURY_STRIP_HIDES_IT	chat line | no limit | showing the strip, slash command
-FURYSCOMMANDCENTER_STRIP_OFF_FURY_STRIP_OR_THE	chat line | no limit | hiding the strip, slash command
-FURYSCOMMANDCENTER_TEST_TILES	addon name of the demo tiles, card title and tooltip | ~25 chars | demo tiles
-FURYSCOMMANDCENTER_THE_TEST_TILES_ARE_ALREADY_ON	chat line | no limit | demo tiles
-FURYSCOMMANDCENTER_MADE_UP_TILES_TO_TRY_THE	addon card description for the demo tiles | wraps | demo tiles
-FURYSCOMMANDCENTER_SOMETHING_URGENT	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, red level
-FURYSCOMMANDCENTER_SOMETHING_TO_LOOK_AT	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, yellow level
-FURYSCOMMANDCENTER_NOTHING_TO_DO_DIM	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, dimmed tile
-FURYSCOMMANDCENTER_GOOD_NEWS	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, green level
-FURYSCOMMANDCENTER_A_TEST_TILE_LEFT_CLICK_ADDS	tooltip on a demo tile | wraps | demo tiles
-FURYSCOMMANDCENTER_FOUR_TEST_TILES_ARE_ON_THE	chat line | no limit | demo tiles
-FURYSCOMMANDCENTER_NOTHING_TO_REPORT_FROM_THIS_ADDON	text on an addon card | wraps, card width | addon cards
-FURYSCOMMANDCENTER_OPENS_THE_SETTINGS_OF_ADDON	tooltip on the Settings link of an addon card, <<1>> = addon name | wraps | addon settings
-FURYSCOMMANDCENTER_GET_IT	small button on a card for a Fury addon you do not have | tight, ~8 chars | downloading addons
-FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF_ADDON	tooltip on the Get it button, <<1>> = addon name (twice) | wraps | downloading addons, Minion
-FURYSCOMMANDCENTER_NO_FURY_ADDON_HAS_PUT_ITSELF	text in the Addons tab when the list is empty | wraps | addon cards
-FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_FURY_STRIP	help text at the bottom of the Addons tab | wraps | slash commands, keybinds
-FURYSCOMMANDCENTER_MARK_ALL_READ	small button in the Inbox tab | tight, ~14 chars (font shrinks) | inbox of addon messages
-FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE	tooltip of the Mark all read button | wraps | inbox of addon messages
-FURYSCOMMANDCENTER_CLEAR_ALL	small button in the Inbox tab | tight, ~12 chars (font shrinks) | inbox of addon messages
-FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX	tooltip of the Clear all button | wraps | inbox of addon messages
-FURYSCOMMANDCENTER_CLEAR_THE_INBOX	confirm dialog title | one line, ~30 chars | inbox of addon messages
-FURYSCOMMANDCENTER_REMOVE_EVERY_MESSAGE_FROM_THE_INBOX	confirm dialog question | wraps | inbox of addon messages
-FURYSCOMMANDCENTER_CLEAR	confirm dialog button | tight, ~10 chars | inbox of addon messages
-FURYSCOMMANDCENTER_ALL_ADDONS	drop-down choice in the Inbox tab filter | ~20 chars | inbox filter by addon
-FURYSCOMMANDCENTER_ADDON	fragment: drop-down label prefix, joined as X .. chosen addon | tight | inbox filter by addon
-FURYSCOMMANDCENTER_WHICH_ADDONS_MESSAGES_TO_SHOW	drop-down tooltip | wraps | inbox filter by addon
-FURYSCOMMANDCENTER_TYPE_PART_OF_A_MESSAGE_OR	search box tooltip | wraps | inbox search
-FURYSCOMMANDCENTER_THE_INBOX_IS_TURNED_OFF_TURN	intro text in the Inbox tab | long, wraps | inbox off, settings path
-FURYSCOMMANDCENTER_NO_MESSAGES_YET_YOUR_FURY_ADDONS	intro text in the Inbox tab | wraps | empty inbox
-FURYSCOMMANDCENTER_NO_MESSAGE_FITS_THE_ADDON_PICK	intro text in the Inbox tab | wraps | inbox filter and search
-FURYSCOMMANDCENTER_WHAT_HAPPENED_NEWEST_FIRST_CLICK_A	intro text in the Inbox tab | wraps | inbox of addon messages
-FURYSCOMMANDCENTER_ON_ACCOUNT	tooltip line of an inbox row, starts with a line break; %s = @account or character the message came from | wraps | which account a message came from
-FURYSCOMMANDCENTER_INBOX	window tab label with unread count (110 px) | tight, ~14 chars (font may shrink) | inbox tab
-FURYSCOMMANDCENTER_INBOX_2	window tab label (110 px), also used elsewhere | tight, ~12 chars | inbox tab
-FURYSCOMMANDCENTER_OPENS_SETTINGS_ADDONS_FURY_S_COMMAND	tooltip of the gear button in the window title bar | wraps | Command Center settings
-FURYSCOMMANDCENTER_NEW_HERE_A_SHORT_GUIDE_THROUGH	tooltip of the Start here button in the window title bar | wraps | first setup guide
-FURYSCOMMANDCENTER_BRIDGE	window tab label (110 px), as in a ship command bridge | tight, ~12 chars | overview of what needs you
-FURYSCOMMANDCENTER_WHAT_NEEDS_YOU_ACROSS_ALL_YOUR	tooltip of the Bridge tab | wraps | overview of what needs you
-FURYSCOMMANDCENTER_ADDONS	window tab label (110 px) | tight, ~12 chars | addon cards
-FURYSCOMMANDCENTER_YOUR_FURY_ADDONS_WHAT_EACH_ONE	tooltip of the Addons tab | wraps | addon cards
-FURYSCOMMANDCENTER_MESSAGES_FROM_YOUR_FURY_ADDONS_WHAT	tooltip of the Inbox tab | wraps | inbox of addon messages, settings path
-FURYSCOMMANDCENTER_TILE_NAME	LAM checkbox label, <<1>> = tile name | ~45 chars total | tiles on the strip
-FURYSCOMMANDCENTER_ON_FROM_THE_START	last line of a tile checkbox tooltip | long, wraps | default state
-FURYSCOMMANDCENTER_STARTS_TURNED_OFF	last line of a tile checkbox tooltip | long, wraps | default state
-FURYSCOMMANDCENTER_ONE_PLACE_FOR_ALL_OF_FURY_S_ADDONS	LAM description at the top of the settings | long, wraps | addon overview
-FURYSCOMMANDCENTER_A_SHORT_GUIDE_THROUGH_THE_FIRST	LAM button tooltip | long, wraps | setup guide
-FURYSCOMMANDCENTER_OPEN_THE_COMMAND_CENTER	LAM button, half width (English is already 23 chars) | ~14-23 chars, cut off | opens the window
-FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_FURY	LAM button tooltip | long, wraps | Command Center window
-FURYSCOMMANDCENTER_THE_STRIP	LAM submenu name, also guide step title | ~40 chars | the strip (small icon bar on screen)
-FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE	LAM submenu tooltip | long, wraps | strip settings
-FURYSCOMMANDCENTER_WHAT_IT_SHOWS	LAM header | ~40 chars | strip contents
-FURYSCOMMANDCENTER_THE_STRIP_ITSELF_AND_WHAT_SITS	LAM header tooltip | long, wraps | strip contents
-FURYSCOMMANDCENTER_SHOW_THE_STRIP	LAM checkbox label, also in the guide | ~45 chars, wraps | strip visibility
-FURYSCOMMANDCENTER_THE_SMALL_BAR_WITH_YOUR_FURY	LAM checkbox tooltip | long, wraps | strip visibility, slash command
-FURYSCOMMANDCENTER_A_BUTTON_FOR_ADDONS_WITH_NO	LAM checkbox label, also quoted in another tooltip | ~45 chars, wraps | launcher buttons on the strip
-FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS	LAM checkbox tooltip | long, wraps | grouped icons on the strip
-FURYSCOMMANDCENTER_NAME_THE_TOP_ITEM_IN_WORDS	LAM checkbox label, also in the guide | ~45 chars, wraps | strip text
-FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON	LAM checkbox tooltip | long, wraps | strip text
-FURYSCOMMANDCENTER_HIDE_TILES_WITH_NOTHING_TO_SHOW	LAM checkbox label, also in the guide | ~45 chars, wraps | empty tiles
-FURYSCOMMANDCENTER_WITH_THIS_ON_A_TILE_WHOSE	LAM checkbox tooltip | long, wraps | empty tiles
-FURYSCOMMANDCENTER_WHEN_IT_SHOWS	LAM header | ~40 chars | strip visibility
-FURYSCOMMANDCENTER_WHEN_THE_STRIP_IS_ON_SCREEN	LAM header tooltip | long, wraps | strip visibility
-FURYSCOMMANDCENTER_SHOW_THE_STRIP_WITHOUT_THE_CURSOR	LAM checkbox label, also in the guide | ~45 chars, wraps | strip visibility, mouse cursor
-FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_STAYS	LAM checkbox tooltip | long, wraps | strip visibility, mouse cursor
-FURYSCOMMANDCENTER_HIDE_THE_STRIP_IN_COMBAT	LAM checkbox label, also in the guide | ~45 chars, wraps | strip visibility in combat
-FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_IS	LAM checkbox tooltip | long, wraps | strip visibility in combat
-FURYSCOMMANDCENTER_HOW_THE_STRIP_LOOKS_AND_WHERE	LAM header tooltip | long, wraps | strip appearance
-FURYSCOMMANDCENTER_A_ROW_OF_ICONS_OFF_A	LAM checkbox label, also in the guide | ~45 chars, wraps | strip layout
-FURYSCOMMANDCENTER_WITH_THIS_ON_THE_ICONS_SIT	LAM checkbox tooltip | long, wraps | strip layout
-FURYSCOMMANDCENTER_BIGGER_ICONS	LAM checkbox label, also in the guide | ~45 chars, wraps | strip icon size
-FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_S	LAM checkbox tooltip | long, wraps | strip icon size
-FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_CAN	LAM checkbox tooltip | long, wraps | strip position
-FURYSCOMMANDCENTER_RESET_PLACE	LAM button, half width | ~14-20 chars, cut off | reset the strip position
-FURYSCOMMANDCENTER_PUTS_THE_STRIP_BACK_AT_THE	LAM button tooltip | long, wraps | strip position
-FURYSCOMMANDCENTER_DATES_AND_TIMES	LAM submenu name | ~40 chars | clock format
-FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_HOW	LAM submenu tooltip | long, wraps | clock format
-FURYSCOMMANDCENTER_ONE_SETTING_FOR_ALL_OF_FURY	LAM description | long, wraps | clock format
-FURYSCOMMANDCENTER_N24_HOUR_CLOCK	LAM checkbox label | ~45 chars, wraps | clock format
-FURYSCOMMANDCENTER_WITH_THIS_ON_EVERY_FURY_ADDON	LAM checkbox tooltip | long, wraps | clock format
-FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_2	LAM submenu tooltip | long, wraps | inbox settings
-FURYSCOMMANDCENTER_TILES_COUNT_WHAT_NEEDS_YOU_NOW_THE_INBOX_KEEPS	LAM description in the Inbox box | long, wraps | inbox (addon message log)
-FURYSCOMMANDCENTER_KEEP_MESSAGES_FROM_YOUR_FURY_ADDONS	LAM checkbox label, also in the guide | ~45 chars, wraps | inbox
-FURYSCOMMANDCENTER_OPEN_THE_INBOX	LAM button, half width | ~14-20 chars, cut off | opens the inbox
-FURYSCOMMANDCENTER_OPENS_THE_INBOX_TAB_OF_THE	LAM button tooltip | long, wraps | inbox
-FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_3	LAM submenu tooltip | long, wraps | Stealth mode for streaming
-FURYSCOMMANDCENTER_FOR_CLASSES_STREAMS_AND_SCREEN_SHARING	LAM description | long, wraps | Stealth mode for streaming
-FURYSCOMMANDCENTER_WHAT_IT_HIDES	LAM header | ~40 chars | Stealth mode
-FURYSCOMMANDCENTER_WHAT_READS_DIFFERENTLY_WHILE_STEALTH_MODE	LAM header tooltip | long, wraps | Stealth mode
-FURYSCOMMANDCENTER_HIDDEN_ACCOUNTS_AND_CHARACTERS	LAM editbox label (multiline) | ~45 chars, wraps | Stealth mode, hidden names
-FURYSCOMMANDCENTER_ONE_PER_LINE_AN_ACCOUNT_OR	LAM editbox tooltip | long, wraps | Stealth mode, hidden names
-FURYSCOMMANDCENTER_HIDE_GOLD_AMOUNTS	LAM checkbox label, also in the guide | ~45 chars, wraps | Stealth mode, gold
-FURYSCOMMANDCENTER_WITH_THIS_ON_FURY_S_ADDONS	LAM checkbox tooltip | long, wraps | Stealth mode, gold, trader bids
-FURYSCOMMANDCENTER_HOW_YOU_SWITCH_IT	LAM header | ~40 chars | Stealth mode switch
-FURYSCOMMANDCENTER_WHERE_THE_SWITCH_IS_BESIDES_ITS	LAM header tooltip | long, wraps | Stealth mode switch
-FURYSCOMMANDCENTER_STEALTH_BUTTON_ON_THE_STRIP	LAM checkbox label, also in the guide | ~45 chars, wraps | Stealth mode button on the strip
-FURYSCOMMANDCENTER_A_BUTTON_RIGHT_AFTER_THE_COMMAND	LAM checkbox tooltip | long, wraps | Stealth mode button on the strip
-FURYSCOMMANDCENTER_WHAT_IT_CAN_T_HIDE	LAM header | ~40 chars | Stealth mode limits
-FURYSCOMMANDCENTER_CHECK_THESE_YOURSELF_BEFORE_YOU_SHARE	LAM header tooltip | long, wraps | Stealth mode limits
-FURYSCOMMANDCENTER_THE_GAME_S_OWN_SCREENS_GUILD	LAM description | long, wraps | Stealth mode limits, game screens
-FURYSCOMMANDCENTER_TILES	LAM header | ~40 chars | tiles on the strip
-FURYSCOMMANDCENTER_USEFUL_WITH_NO_OTHER_ADDON_BAG_SPACE_IS_LEFT_OUT	LAM description in the built-in tiles box | long, wraps | built in tiles, other Fury addons
-FURYSCOMMANDCENTER_ITS_BUTTON_WHEN_NO_TILE_SHOWS	LAM checkbox label inside each addon submenu | ~45 chars, wraps | launcher buttons on the strip
-FURYSCOMMANDCENTER_SHOWS_A_PLAIN_BUTTON_FOR_ADDON	LAM checkbox tooltip, <<1>> = addon name; the quoted text is another checkbox label | long, wraps | launcher buttons
-FURYSCOMMANDCENTER_BUILT_IN_TILES_NO_OTHER_ADDON	LAM submenu name | ~40 chars | built in tiles
-FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_BUTTONS_AND_TILES_OF	LAM submenu tooltip, <<1>> = addon name | long, wraps | tiles per addon
-FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_BUTTONS_AND_TILES_OF_THE_COMMAND_CENTER	LAM submenu tooltip of the built-in tiles box | long, wraps | tiles per addon
-FURYSCOMMANDCENTER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES	note line on the first step of the Start here guide | long, wraps | setup guide
-FURYSCOMMANDCENTER_HALFWAY_THERE_THE_STRIP_ALREADY_WORKS	note line on the middle step of the Start here guide | long, wraps | setup guide
-FURYSCOMMANDCENTER_THAT_S_THE_WHOLE_TOUR_EVERYTHING	note line on the last step of the Start here guide | long, wraps | setup guide
-FURYSCOMMANDCENTER_WELCOME_TO_FURY_S_COMMAND_CENTER_2	title of a Start here guide step | ~40 chars, title font | setup guide
-FURYSCOMMANDCENTER_THE_COMMAND_CENTER_IS_THE_HOME	intro text of a guide step | long, wraps | setup guide, strip and window
-FURYSCOMMANDCENTER_HERE_IS_THE_WHOLE_IDEA	guide step text line, numbered list follows | long, wraps | setup guide
-FURYSCOMMANDCENTER_N1_THE_STRIP_SHOWS_A_SMALL	numbered guide step line | long, wraps | setup guide, tiles
-FURYSCOMMANDCENTER_N2_CLICK_AN_ICON_AND_THE	numbered guide step line | long, wraps | setup guide, tiles
-FURYSCOMMANDCENTER_N3_TYPE_FURY_TO_OPEN_THE	numbered guide step line | long, wraps | setup guide, slash command
-FURYSCOMMANDCENTER_EACH_ICON_ON_THE_STRIP_IS	intro text of a guide step | long, wraps | setup guide, tiles
-FURYSCOMMANDCENTER_A_TILE_WITH_NOTHING_TO_DO	guide step text line | long, wraps | tiles
-FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS_2	checkbox tooltip in the guide | long, wraps | grouped icons on the strip
-FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON_2	checkbox tooltip in the guide | long, wraps | strip text
-FURYSCOMMANDCENTER_WITH_THIS_ON_A_FURY_ADDON	checkbox tooltip in the guide | long, wraps | launcher buttons on the strip
-FURYSCOMMANDCENTER_PUT_THE_STRIP_WHERE_YOU_LIKE	intro text of a guide step | long, wraps | strip position
-FURYSCOMMANDCENTER_THE_BIG_WINDOW	title of a Start here guide step | ~40 chars, title font | Command Center window
-FURYSCOMMANDCENTER_TYPE_FURY_TO_OPEN_IT_OR	intro text of a guide step | long, wraps | Command Center window
-FURYSCOMMANDCENTER_ADDONS_A_CARD_FOR_EACH_FURY	numbered guide step line about the Addons tab | long, wraps | Command Center window
-FURYSCOMMANDCENTER_INBOX_THINGS_THAT_HAPPENED_WHILE_YOU	numbered guide step line about the Inbox tab | long, wraps | Command Center window
-FURYSCOMMANDCENTER_TRY_IT_CLICK_THE_BUTTON_THE	first-time guide (walkthrough) step text, description | long, wraps | Command Center window
-FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_ALSO	LAM button tooltip | long, wraps | Command Center window, slash command
-FURYSCOMMANDCENTER_THE_INBOX_OPTIONAL	first-time guide (walkthrough) step title | one line, ~40 chars | inbox of addon messages
-FURYSCOMMANDCENTER_TILES_COUNT_WHAT_NEEDS_YOU_RIGHT	first-time guide (walkthrough) step intro | long, wraps | strip tiles and inbox of addon messages
-FURYSCOMMANDCENTER_WITH_THIS_ON_YOUR_FURY_ADDONS_2	LAM checkbox tooltip | long, wraps | inbox of addon messages
-FURYSCOMMANDCENTER_OPENS_THE_INBOX_TAB_OF_THE_2	LAM button tooltip | long, wraps | inbox tab, slash command
-FURYSCOMMANDCENTER_STEALTH_MODE_OPTIONAL	first-time guide (walkthrough) step title | one line, ~40 chars | Stealth mode (hide names and gold)
-FURYSCOMMANDCENTER_SHARING_YOUR_SCREEN_TEACHING_A_CLASS	first-time guide (walkthrough) step intro | long, wraps | Stealth mode for streaming and screen sharing
-FURYSCOMMANDCENTER_HIDE_YOUR_PRIVATE_THINGS_RIGHT_NOW	LAM checkbox tooltip (checkbox Stealth mode) | long, wraps | Stealth mode, keybind, slash commands
-FURYSCOMMANDCENTER_WITH_THIS_ON_FURY_S_ADDONS_2	LAM checkbox tooltip | long, wraps | Stealth mode, hiding gold amounts
-FURYSCOMMANDCENTER_A_BUTTON_RIGHT_AFTER_THE_COMMAND_2	LAM checkbox tooltip | long, wraps | Stealth button on the strip
-FURYSCOMMANDCENTER_TYPE_THE_NAMES_TO_HIDE_IN	first-time guide (walkthrough) LAM description | long, wraps | Stealth mode, list of names to hide
-FURYSCOMMANDCENTER_WITH_THIS_ON_EVERY_FURY_ADDON_2	LAM checkbox tooltip | long, wraps | 24-hour clock
-FURYSCOMMANDCENTER_OFF	fragment: fills %s in The strip is %s (state word) | short | on/off state
-FURYSCOMMANDCENTER_NEXT_PLAY_AS_USUAL_WHEN_A	first-time guide (walkthrough) LAM description | long, wraps | strip tiles
-FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_WHAT	LAM button tooltip | long, wraps | Command Center window, slash command
-FURYSCOMMANDCENTER_OPENS_COMMAND_CENTER_SETTINGS_WHERE_THE	LAM button tooltip | long, wraps | Command Center settings, slash command
-FURYSCOMMANDCENTER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK	first-time guide (walkthrough) LAM description | long, wraps | Start here button, slash command
-FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER_START_HERE	first-time guide (walkthrough) window title | one line, ~45 chars | first setup
-FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES	right-click menu item on a tile | ~30 chars | hide a tile until its number changes
-FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES	right-click menu item; <<1>> count | ~35 chars | tiles hidden until they change
-FURYSCOMMANDCENTER_RIGHT_CLICK_HIDE_UNTIL_IT_CHANGES	last line of a hover text | one line | Needs you list
-FURYSCOMMANDCENTER_CAP_NAME	tile name | ~25 chars | currencies with a cap (transmute crystals, trade bars)
-FURYSCOMMANDCENTER_CAP_LINE	status line part; <<1>> currency name, <<2>> amount, <<3>> cap | short | currency cap
-FURYSCOMMANDCENTER_CAP_NONE	card line | one line | currency cap
-FURYSCOMMANDCENTER_CAP_TIP	tile hover text | wraps | currency cap
-FURYSCOMMANDCENTER_G_WELCOME_ON	Start here guide, step 1, last line | long, wraps | what is on at install
-FURYSCOMMANDCENTER_G_TRY_TITLE	Start here guide, step 2 title | one line, ~40 chars | trying a tile
-FURYSCOMMANDCENTER_G_TRY_1	Start here guide, step 2, numbered line above the button | long, wraps | test tiles
-FURYSCOMMANDCENTER_G_TRY_2	Start here guide, step 2, numbered line | long, wraps | hover a tile
-FURYSCOMMANDCENTER_G_TRY_3	Start here guide, step 2, numbered line | long, wraps | left-click a tile
-FURYSCOMMANDCENTER_G_TRY_4	Start here guide, step 2, numbered line | long, wraps | Shift+click menu
-FURYSCOMMANDCENTER_G_TRY_5	Start here guide, step 2 line | long, wraps | right-click a tile
-FURYSCOMMANDCENTER_G_SHOW_TEST_TILES	Start here guide button | ~28 chars | puts the /fury demo tiles on the strip
-FURYSCOMMANDCENTER_G_SHOW_TEST_TILES_TIP	button tooltip, keep the line break and /fury demo | long, wraps | test tiles
-FURYSCOMMANDCENTER_G_WHEN_TITLE	Start here guide, step 3 title | one line, ~40 chars | when the strip is visible
-FURYSCOMMANDCENTER_G_WHEN_INTRO	Start here guide, step 3 intro | long, wraps | strip visibility defaults
-FURYSCOMMANDCENTER_G_WHEN_TIP	Start here guide, step 3 last line | long, wraps | the first switch is Show the strip
-FURYSCOMMANDCENTER_G_PLACE_TITLE	Start here guide, step 4 title | one line, ~40 chars | moving the strip
-FURYSCOMMANDCENTER_G_PLACE_MENU	Start here guide, step 4 last line | long, wraps | right-click menu of the first strip icon
-FURYSCOMMANDCENTER_G_PICK_TITLE	Start here guide, step 5 title | one line, ~40 chars | choosing tiles
-FURYSCOMMANDCENTER_G_PICK_INTRO	Start here guide, step 5 intro | long, wraps | tiles, some on at install
-FURYSCOMMANDCENTER_G_PICK_BUILTIN	Start here guide, step 5 small heading above the built-in tile boxes | ~40 chars | built-in tiles
-FURYSCOMMANDCENTER_G_PICK_MORE	Start here guide, step 5 last line; use the Tiles heading word of the settings page | long, wraps | where the tile boxes are
-FURYSCOMMANDCENTER_G_LESS_TITLE	Start here guide, step 6 title | one line, ~40 chars | a shorter strip
-FURYSCOMMANDCENTER_G_LESS_INTRO	Start here guide, step 6 intro | long, wraps | a shorter strip
-FURYSCOMMANDCENTER_G_LESS_HIDE	Start here guide, step 6 line; quotes the menu item HIDE_UNTIL_IT_CHANGES exactly | long, wraps | hide a tile until its number changes
-FURYSCOMMANDCENTER_G_LESS_BACK	Start here guide, step 6 line; quotes the menu item SHOW_HIDDEN_TILES (without the number) exactly | long, wraps | show hidden tiles again
-FURYSCOMMANDCENTER_G_BRIDGE_LINE	Start here guide, step 7 line; Bridge, Urgent, To do as on the window | long, wraps | Bridge tab
-FURYSCOMMANDCENTER_G_COMING_LINE	Start here guide, step 7 line; Coming up as on the window | long, wraps | Coming up list
-FURYSCOMMANDCENTER_G_ALL_TITLE	Start here guide, step 10 title | one line, ~40 chars | settings shared by all Fury addons
-FURYSCOMMANDCENTER_G_ALL_INTRO	Start here guide, step 10 intro | long, wraps | clock, theme, chat messages
-FURYSCOMMANDCENTER_G_ALL_THEME	dropdown name in the guide | ~45 chars | theme for all Fury addons
-FURYSCOMMANDCENTER_G_ALL_THEME_NOTE	Start here guide line under the theme list | long, wraps | a theme change reloads the UI after asking
-FURYSCOMMANDCENTER_G_ALL_CHAT	dropdown name in the guide | ~45 chars | chat message level for all Fury addons
-FURYSCOMMANDCENTER_G_DONE_SUMMARY	Start here guide, last step; %s on/off, %d number of tiles, %s, %s; keep this order | long, wraps | setup summary
-FURYSCOMMANDCENTER_G_DONE_KEYS	Start here guide, last step; Controls as the game menu names it | long, wraps | where the keybinds are
+SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR	tooltip line after an addon name on a strip button | long, wraps | mouse clicks on the strip
+SI_FURYSCOMMANDCENTER_FURY_OPENS_THE_COMMAND_CENTER_ON	chat help text for /fury | no limit | slash commands and keybinds
+SI_FURYSCOMMANDCENTER_WELCOME_TO_FURY_S_COMMAND_CENTER	chat welcome line, help text follows | no limit | first start
+SI_FURYSCOMMANDCENTER_NOW	time in an Inbox row | tight, ~8 chars | message age
+SI_FURYSCOMMANDCENTER_MINUTES_AGO	time in an Inbox row, <<1>> = minutes | tight, ~10 chars | message age
+SI_FURYSCOMMANDCENTER_HOURS_AGO	time in an Inbox row, <<1>> = hours | tight, ~10 chars | message age
+SI_FURYSCOMMANDCENTER_BAG_ALMOST_FULL	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | inventory space
+SI_FURYSCOMMANDCENTER_OF_BAG_SLOTS_FREE	tile status line, two numbers | ~45 chars | inventory space
+SI_FURYSCOMMANDCENTER_LIGHTS_UP_AT_FREE_BAG_SLOTS	tile tooltip | long, wraps | inventory space
+SI_FURYSCOMMANDCENTER_GEAR_NEEDS_REPAIR	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | gear durability, repair
+SI_FURYSCOMMANDCENTER_GEAR_IN_GOOD_REPAIR	tile status line | ~45 chars | gear durability
+SI_FURYSCOMMANDCENTER_N_PIECE_AT_OR_LESS	tile status line, one item: %d count (1), %d percent | ~45 chars | gear durability
+SI_FURYSCOMMANDCENTER_N_PIECES_AT_OR_LESS	tile status line, several items: %d count, %d percent | ~45 chars | gear durability
+SI_FURYSCOMMANDCENTER_WORN_ARMOR_AT_CONDITION_OR_LESS	tile tooltip | long, wraps | armor durability
+SI_FURYSCOMMANDCENTER_NEEDS_REPAIR	first line of a tile tooltip, item list follows | ~40 chars | gear repair
+SI_FURYSCOMMANDCENTER_WEAPON_CHARGE_LOW	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | weapon enchantment charge
+SI_FURYSCOMMANDCENTER_WEAPONS_CHARGED	tile status line | ~45 chars | weapon enchantment charge
+SI_FURYSCOMMANDCENTER_N_WEAPON_AT_CHARGE_OR_LESS	tile status line, one weapon: %d count (1), %d percent | ~45 chars | weapon enchantment charge
+SI_FURYSCOMMANDCENTER_N_WEAPONS_AT_CHARGE_OR_LESS	tile status line, several weapons: %d count, %d percent | ~45 chars | weapon enchantment charge
+SI_FURYSCOMMANDCENTER_WEAPON_ENCHANTMENTS_AT_CHARGE_OR_LESS	tile tooltip | long, wraps | weapon enchantment charge, front and back bar
+SI_FURYSCOMMANDCENTER_CHARGE_LOW	first line of a tile tooltip, item list follows | ~40 chars | weapon charge
+SI_FURYSCOMMANDCENTER_RECHARGE_WITH_A_SOUL_GEM_FROM	last line of a tile tooltip | long, wraps | soul gems, recharging weapons
+SI_FURYSCOMMANDCENTER_UNREAD_MAIL	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | in game mail
+SI_FURYSCOMMANDCENTER_NO_UNREAD_MAIL	tile status line | ~45 chars | in game mail
+SI_FURYSCOMMANDCENTER_N_UNREAD_MAIL	tile status line, one mail: %d count (1) | ~45 chars | in game mail
+SI_FURYSCOMMANDCENTER_N_UNREAD_MAILS	tile status line, several mails: %d count | ~45 chars | in game mail
+SI_FURYSCOMMANDCENTER_MAIL_YOU_HAVEN_T_OPENED_YET	tile tooltip | long, wraps | in game mail
+SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY	tile name and Bridge timeline row | ~30 chars, also after Tile: in a checkbox | riding skill training
+SI_FURYSCOMMANDCENTER_NO_RIDING_LESSON_YET	tile status line | ~45 chars | riding skill training
+SI_FURYSCOMMANDCENTER_THIS_CHARACTER_CAN_TAKE_ITS_NEXT	tile tooltip | long, wraps | riding skill training at a stablemaster
+SI_FURYSCOMMANDCENTER_SKILL_POINTS_TO_SPEND	built in tile name (Bridge row, strip tooltip, Tile: checkbox) | ~30 chars | unspent skill points
+SI_FURYSCOMMANDCENTER_EVERY_SKILL_POINT_SPENT	tile status line | ~45 chars | skill points
+SI_FURYSCOMMANDCENTER_N_SKILL_POINT_TO_SPEND	tile status line, one point: %d count (1) | ~45 chars | skill points
+SI_FURYSCOMMANDCENTER_N_SKILL_POINTS_TO_SPEND	tile status line, several points: %d count | ~45 chars | skill points
+SI_FURYSCOMMANDCENTER_SKILL_POINTS_THIS_CHARACTER_HASN_T	tile tooltip | long, wraps | skill points
+SI_FURYSCOMMANDCENTER_BUILT_IN_TILES_THAT_NEED_NO	about text on the Command Center card (Addons tab) | long, wraps | built in tiles
+SI_FURYSCOMMANDCENTER_URGENT	level badge word in Bridge rows | tight, ~10 chars | priority of an item that needs you
+SI_FURYSCOMMANDCENTER_URGENT_SOMETHING_IS_WRONG_OR_SOMEONE	tooltip on the Urgent badge | long, wraps | priority levels
+SI_FURYSCOMMANDCENTER_TO_DO	level badge word in Bridge rows | tight, ~10 chars | priority of an item that needs you
+SI_FURYSCOMMANDCENTER_TO_DO_YOURS_TO_DO_WHEN	tooltip on the To do badge | long, wraps | priority levels
+SI_FURYSCOMMANDCENTER_GOOD_TO_KNOW_NOTHING_IS_WRONG	tooltip on the info icon of low priority rows | long, wraps | priority levels
+SI_FURYSCOMMANDCENTER_UNDER_1M	time span value in Bridge | tight, ~10 chars | countdown shorter than a minute
+SI_FURYSCOMMANDCENTER_IN_TIME	countdown in a Bridge timeline row, <<1>> = time span like 3h 12m | tight, keep short | Bridge timeline times
+SI_FURYSCOMMANDCENTER_GOLD_ON_THIS_CHARACTER_AND_IN_YOUR_BANK	tooltip on the Gold stat, <<1>> carried gold, <<2>> banked gold | long, wraps | gold
+SI_FURYSCOMMANDCENTER_BAG	stat label in the Bridge top row | tight, ~10 chars | inventory slots
+SI_FURYSCOMMANDCENTER_N_OF_N	Bag and Bank stat value, <<1>> used slots, <<2>> all slots (e.g. 120 of 180) | tight, keep short | bag and bank slots
+SI_FURYSCOMMANDCENTER_BAG_SLOTS_USED_ON_THIS_CHARACTER	tooltip on the Bag stat | long, wraps | inventory slots
+SI_FURYSCOMMANDCENTER_BANK_SLOTS_USED_ON_THIS_ACCOUNT	tooltip on the Bank stat | long, wraps | bank slots (account wide)
+SI_FURYSCOMMANDCENTER_DAILY_RESET_IN	stat label in the Bridge top row, a time follows | ~20 chars | daily server reset
+SI_FURYSCOMMANDCENTER_TIME_UNTIL_WRITS_DAILY_QUESTS_AND	tooltip on the daily reset stat | long, wraps | crafting writs, daily quests, endeavors
+SI_FURYSCOMMANDCENTER_WEEKLY_RESET_IN	stat label in the Bridge top row, a time follows | ~20 chars | weekly reset
+SI_FURYSCOMMANDCENTER_TIME_UNTIL_THE_WEEKLY_ENDEAVORS_START	tooltip on the weekly reset stat | long, wraps | weekly endeavors
+SI_FURYSCOMMANDCENTER_TRADER_CHANGE_IN	stat label in the Bridge top row, a time follows | ~20 chars | guild trader (kiosk) bids week
+SI_FURYSCOMMANDCENTER_TIME_UNTIL_THE_GUILD_TRADERS_CHANGE	tooltip on the trader change stat | long, wraps | guild traders (kiosks) change owners
+SI_FURYSCOMMANDCENTER_RESEARCH_DONE_LINE	Coming up timeline row title, <<C:1>> = research line (e.g. Axe) | ~40 chars | crafting trait research
+SI_FURYSCOMMANDCENTER_DAILY_RESET	Coming up timeline row title | ~30 chars | daily server reset
+SI_FURYSCOMMANDCENTER_WRITS_DAILY_QUESTS_DAILY_ENDEAVORS	Coming up timeline row subtitle | ~45 chars, small font | crafting writs, dailies, endeavors
+SI_FURYSCOMMANDCENTER_WEEKLY_RESET	Coming up timeline row title | ~30 chars | weekly reset
+SI_FURYSCOMMANDCENTER_WEEKLY_ENDEAVORS	Coming up timeline row subtitle | ~45 chars, small font | weekly endeavors
+SI_FURYSCOMMANDCENTER_GUILD_TRADERS_CHANGE	Coming up timeline row title | ~30 chars | guild trader (kiosk) change
+SI_FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_THE_ADDONS	one line text at the top of the Bridge tab | long, wraps | first use hint
+SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_TURN_ON_THE_INBOX	one line at the top of the Bridge tab, inbox off; <<1>> = time ago (e.g. 3h ago) | long, wraps | inbox summary, settings path
+SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_NOTHING_NEW	one line at the top of the Bridge tab, no new messages; <<1>> = time ago | long, wraps | inbox summary
+SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE	one line at the top of the Bridge tab, one new message; <<1>> = time ago | long, wraps | inbox summary
+SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE_1_URGENT	one line at the top of the Bridge tab, one new message and it is urgent; <<1>> = time ago | long, wraps | inbox summary
+SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES	one line at the top of the Bridge tab; <<1>> = time ago, <<2>> = number of new messages (2 or more) | long, wraps | inbox summary
+SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES_N_URGENT	one line at the top of the Bridge tab; <<1>> = time ago, <<2>> = new messages (2 or more), <<3>> = how many of them are urgent | long, wraps | inbox summary
+SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN	tooltip last line, starts with a line break | wraps | Bridge rows and inbox lines
+SI_FURYSCOMMANDCENTER_OPENS_TILE_IN_ADDON	tooltip on a Bridge row button, <<1>> = tile name, <<2>> = addon name | long, wraps | Bridge rows
+SI_FURYSCOMMANDCENTER_OPENS_NAME	tooltip on an addon card Open link and a strip tile, <<1>> = addon or tile name | tooltip, wraps | opening an addon
+SI_FURYSCOMMANDCENTER_NEEDS_YOU	section header in the Bridge tab | ~25 chars, header font | items that need you
+SI_FURYSCOMMANDCENTER_ALL_CLEAR_NOTHING_NEEDS_YOU_RIGHT	one line in the Bridge tab when the list is empty | ~50 chars | items that need you
+SI_FURYSCOMMANDCENTER_GOOD_TO_KNOW	section header in the Bridge tab | ~25 chars, header font | low priority notes
+SI_FURYSCOMMANDCENTER_COMING_UP	section header in the Bridge tab | ~25 chars, header font | upcoming timers and resets
+SI_FURYSCOMMANDCENTER_NEXT_7_DAYS	small note beside the Coming up header | ~15 chars, small font | upcoming timers
+SI_FURYSCOMMANDCENTER_NOTHING_ON_THE_CLOCK_IN_THE	one line in the Bridge tab when the timeline is empty | ~50 chars | upcoming timers
+SI_FURYSCOMMANDCENTER_N1_THING	count beside the Needs you header | ~30 chars, small font | items that need you
+SI_FURYSCOMMANDCENTER_N_THINGS_MOST_URGENT_FIRST	count beside the Needs you header, <<1>> = number (2 or more) | ~30 chars, small font | items that need you
+SI_FURYSCOMMANDCENTER_AND_N_MORE_ON_THE_ADDONS_TAB	overflow line under a Bridge list, <<1>> = number | ~40 chars, small font | overflow line in Bridge lists
+SI_FURYSCOMMANDCENTER_N_MORE_ON_THE_ADDONS_TAB	overflow note beside the Good to know header when no row fits, <<1>> = number | ~40 chars, small font | overflow line in Bridge lists
+SI_FURYSCOMMANDCENTER_STRIP_AND_TILE_SETTINGS	right-click menu entry on the strip | ~40 chars, menu widens | strip settings
+SI_FURYSCOMMANDCENTER_UNLOCK_THE_STRIP	right-click menu entry on the strip | ~40 chars, menu widens | moving the strip
+SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE	LAM checkbox label, also in the guide | ~45 chars, wraps | strip position
+SI_FURYSCOMMANDCENTER_ONE_ICON_PER_TILE	right-click menu entry on the strip (toggle) | ~40 chars, menu widens | strip layout
+SI_FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON	LAM checkbox label, also in the guide | ~45 chars, wraps | strip layout
+SI_FURYSCOMMANDCENTER_MAKE_IT_A_COLUMN	right-click menu entry on the strip (toggle, vertical layout) | ~40 chars | strip layout
+SI_FURYSCOMMANDCENTER_MAKE_IT_A_ROW	right-click menu entry on the strip (toggle, horizontal layout) | ~40 chars | strip layout
+SI_FURYSCOMMANDCENTER_HIDE_THE_STRIP_FURY_STRIP_BRINGS	right-click menu entry on the strip | ~45 chars, menu widens | hiding the strip, slash command
+SI_FURYSCOMMANDCENTER_OPEN_ADDON	right-click menu entry on the strip, <<1>> = addon name | ~40 chars | opening an addon
+SI_FURYSCOMMANDCENTER_ADDON_SETTINGS	right-click menu entry on the strip, <<1>> = addon name | ~40 chars | addon settings
+SI_FURYSCOMMANDCENTER_TAKE_THIS_BUTTON_OFF_THE_STRIP	right-click menu entry on a strip button | ~40 chars, menu widens | strip buttons
+SI_FURYSCOMMANDCENTER_OPEN_TILE	right-click menu entry on a strip tile, <<1>> = tile name | ~40 chars | opening a tile
+SI_FURYSCOMMANDCENTER_TAKE_THIS_TILE_OFF_THE_STRIP	right-click menu entry on a strip tile | ~40 chars, menu widens | strip tiles
+SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER	tooltip title on the strip icon, ends a color code | one line | addon name, do not translate
+SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_IT_RIGHT_CLICK	tooltip line on the Command Center strip icon | wraps | strip mouse actions
+SI_FURYSCOMMANDCENTER_DRAG_THE_VIOLET_LINE_TO_MOVE	tooltip line on the Command Center strip icon | wraps | moving the strip
+SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGE_IN_THE_INBOX	tooltip line on the Command Center strip icon, one message: %d count (1) | wraps | unread inbox messages
+SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGES_IN_THE_INBOX	tooltip line on the Command Center strip icon, several messages: %d count | wraps | unread inbox messages
+SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_2	hint line at the foot of a strip pop-out and tooltip | ~45 chars, wraps | strip mouse actions
+SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_3	hint line at the foot of a strip pop-out and tooltip | wraps | strip mouse actions
+SI_FURYSCOMMANDCENTER_ON	value inserted into a status sentence (on/off) | short | settings state
+SI_FURYSCOMMANDCENTER_STEALTH_MODE_IS_ON	tooltip title on the Stealth button of the strip | one line | Stealth mode
+SI_FURYSCOMMANDCENTER_STEALTH_MODE	LAM submenu and checkbox label | ~40 chars | Stealth mode (hide private info)
+SI_FURYSCOMMANDCENTER_HIDDEN_ACCOUNTS_GOLD_AMOUNTS_AND_YOUR	tooltip text on the Stealth button, mode on | wraps | Stealth mode
+SI_FURYSCOMMANDCENTER_LEFT_CLICK_TO_HIDE_HIDDEN_ACCOUNTS	tooltip text on the Stealth button, mode off | wraps | Stealth mode for classes and screen sharing
+SI_FURYSCOMMANDCENTER_RIGHT_CLICK_FOR_THE_STRIP_S	tooltip text on the Stealth button, starts with a line break | wraps | Stealth mode keybind, slash command
+SI_FURYSCOMMANDCENTER_N1_NEEDS_YOU	state label top right of addon card and pop-out | ~15 chars | count of things that need attention
+SI_FURYSCOMMANDCENTER_N_NEED_YOU	state label top right of addon card and pop-out, <<1>> = number (2 or more) | ~15 chars | count of things that need attention
+SI_FURYSCOMMANDCENTER_ALL_CLEAR	state label top right of addon card and pop-out, nothing needs you | ~15 chars | tile status
+SI_FURYSCOMMANDCENTER_AND_N_MORE_IN_THE_COMMAND_CENTER_WINDOW	footer of a strip pop-out, <<1>> = number, <<2>> = the click hint line | footer, wraps | strip pop-out
+SI_FURYSCOMMANDCENTER_STRIP_ON_FURY_STRIP_HIDES_IT	chat line | no limit | showing the strip, slash command
+SI_FURYSCOMMANDCENTER_STRIP_OFF_FURY_STRIP_OR_THE	chat line | no limit | hiding the strip, slash command
+SI_FURYSCOMMANDCENTER_TEST_TILES	addon name of the demo tiles, card title and tooltip | ~25 chars | demo tiles
+SI_FURYSCOMMANDCENTER_THE_TEST_TILES_ARE_ALREADY_ON	chat line | no limit | demo tiles
+SI_FURYSCOMMANDCENTER_MADE_UP_TILES_TO_TRY_THE	addon card description for the demo tiles | wraps | demo tiles
+SI_FURYSCOMMANDCENTER_SOMETHING_URGENT	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, red level
+SI_FURYSCOMMANDCENTER_SOMETHING_TO_LOOK_AT	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, yellow level
+SI_FURYSCOMMANDCENTER_NOTHING_TO_DO_DIM	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, dimmed tile
+SI_FURYSCOMMANDCENTER_GOOD_NEWS	demo tile name, shown in strip pop-out row and tooltip | ~25 chars | demo tiles, green level
+SI_FURYSCOMMANDCENTER_A_TEST_TILE_LEFT_CLICK_ADDS	tooltip on a demo tile | wraps | demo tiles
+SI_FURYSCOMMANDCENTER_FOUR_TEST_TILES_ARE_ON_THE	chat line | no limit | demo tiles
+SI_FURYSCOMMANDCENTER_NOTHING_TO_REPORT_FROM_THIS_ADDON	text on an addon card | wraps, card width | addon cards
+SI_FURYSCOMMANDCENTER_OPENS_THE_SETTINGS_OF_ADDON	tooltip on the Settings link of an addon card, <<1>> = addon name | wraps | addon settings
+SI_FURYSCOMMANDCENTER_GET_IT	small button on a card for a Fury addon you do not have | tight, ~8 chars | downloading addons
+SI_FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF_ADDON	tooltip on the Get it button, <<1>> = addon name (twice) | wraps | downloading addons, Minion
+SI_FURYSCOMMANDCENTER_NO_FURY_ADDON_HAS_PUT_ITSELF	text in the Addons tab when the list is empty | wraps | addon cards
+SI_FURYSCOMMANDCENTER_FURY_OPENS_THIS_WINDOW_FURY_STRIP	help text at the bottom of the Addons tab | wraps | slash commands, keybinds
+SI_FURYSCOMMANDCENTER_MARK_ALL_READ	small button in the Inbox tab | tight, ~14 chars (font shrinks) | inbox of addon messages
+SI_FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE	tooltip of the Mark all read button | wraps | inbox of addon messages
+SI_FURYSCOMMANDCENTER_CLEAR_ALL	small button in the Inbox tab | tight, ~12 chars (font shrinks) | inbox of addon messages
+SI_FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX	tooltip of the Clear all button | wraps | inbox of addon messages
+SI_FURYSCOMMANDCENTER_CLEAR_THE_INBOX	confirm dialog title | one line, ~30 chars | inbox of addon messages
+SI_FURYSCOMMANDCENTER_REMOVE_EVERY_MESSAGE_FROM_THE_INBOX	confirm dialog question | wraps | inbox of addon messages
+SI_FURYSCOMMANDCENTER_CLEAR	confirm dialog button | tight, ~10 chars | inbox of addon messages
+SI_FURYSCOMMANDCENTER_ALL_ADDONS	drop-down choice in the Inbox tab filter | ~20 chars | inbox filter by addon
+SI_FURYSCOMMANDCENTER_ADDON	fragment: drop-down label prefix, joined as X .. chosen addon | tight | inbox filter by addon
+SI_FURYSCOMMANDCENTER_WHICH_ADDONS_MESSAGES_TO_SHOW	drop-down tooltip | wraps | inbox filter by addon
+SI_FURYSCOMMANDCENTER_TYPE_PART_OF_A_MESSAGE_OR	search box tooltip | wraps | inbox search
+SI_FURYSCOMMANDCENTER_THE_INBOX_IS_TURNED_OFF_TURN	intro text in the Inbox tab | long, wraps | inbox off, settings path
+SI_FURYSCOMMANDCENTER_NO_MESSAGES_YET_YOUR_FURY_ADDONS	intro text in the Inbox tab | wraps | empty inbox
+SI_FURYSCOMMANDCENTER_NO_MESSAGE_FITS_THE_ADDON_PICK	intro text in the Inbox tab | wraps | inbox filter and search
+SI_FURYSCOMMANDCENTER_WHAT_HAPPENED_NEWEST_FIRST_CLICK_A	intro text in the Inbox tab | wraps | inbox of addon messages
+SI_FURYSCOMMANDCENTER_ON_ACCOUNT	tooltip line of an inbox row, starts with a line break; %s = @account or character the message came from | wraps | which account a message came from
+SI_FURYSCOMMANDCENTER_INBOX	window tab label with unread count (110 px) | tight, ~14 chars (font may shrink) | inbox tab
+SI_FURYSCOMMANDCENTER_INBOX_2	window tab label (110 px), also used elsewhere | tight, ~12 chars | inbox tab
+SI_FURYSCOMMANDCENTER_OPENS_SETTINGS_ADDONS_FURY_S_COMMAND	tooltip of the gear button in the window title bar | wraps | Command Center settings
+SI_FURYSCOMMANDCENTER_NEW_HERE_A_SHORT_GUIDE_THROUGH	tooltip of the Start here button in the window title bar | wraps | first setup guide
+SI_FURYSCOMMANDCENTER_BRIDGE	window tab label (110 px), as in a ship command bridge | tight, ~12 chars | overview of what needs you
+SI_FURYSCOMMANDCENTER_WHAT_NEEDS_YOU_ACROSS_ALL_YOUR	tooltip of the Bridge tab | wraps | overview of what needs you
+SI_FURYSCOMMANDCENTER_ADDONS	window tab label (110 px) | tight, ~12 chars | addon cards
+SI_FURYSCOMMANDCENTER_YOUR_FURY_ADDONS_WHAT_EACH_ONE	tooltip of the Addons tab | wraps | addon cards
+SI_FURYSCOMMANDCENTER_MESSAGES_FROM_YOUR_FURY_ADDONS_WHAT	tooltip of the Inbox tab | wraps | inbox of addon messages, settings path
+SI_FURYSCOMMANDCENTER_TILE_NAME	LAM checkbox label, <<1>> = tile name | ~45 chars total | tiles on the strip
+SI_FURYSCOMMANDCENTER_ON_FROM_THE_START	last line of a tile checkbox tooltip | long, wraps | default state
+SI_FURYSCOMMANDCENTER_STARTS_TURNED_OFF	last line of a tile checkbox tooltip | long, wraps | default state
+SI_FURYSCOMMANDCENTER_ONE_PLACE_FOR_ALL_OF_FURY_S_ADDONS	LAM description at the top of the settings | long, wraps | addon overview
+SI_FURYSCOMMANDCENTER_A_SHORT_GUIDE_THROUGH_THE_FIRST	LAM button tooltip | long, wraps | setup guide
+SI_FURYSCOMMANDCENTER_OPEN_THE_COMMAND_CENTER	LAM button, half width (English is already 23 chars) | ~14-23 chars, cut off | opens the window
+SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_FURY	LAM button tooltip | long, wraps | Command Center window
+SI_FURYSCOMMANDCENTER_THE_STRIP	LAM submenu name, also guide step title | ~40 chars | the strip (small icon bar on screen)
+SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE	LAM submenu tooltip | long, wraps | strip settings
+SI_FURYSCOMMANDCENTER_WHAT_IT_SHOWS	LAM header | ~40 chars | strip contents
+SI_FURYSCOMMANDCENTER_THE_STRIP_ITSELF_AND_WHAT_SITS	LAM header tooltip | long, wraps | strip contents
+SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP	LAM checkbox label, also in the guide | ~45 chars, wraps | strip visibility
+SI_FURYSCOMMANDCENTER_THE_SMALL_BAR_WITH_YOUR_FURY	LAM checkbox tooltip | long, wraps | strip visibility, slash command
+SI_FURYSCOMMANDCENTER_A_BUTTON_FOR_ADDONS_WITH_NO	LAM checkbox label, also quoted in another tooltip | ~45 chars, wraps | launcher buttons on the strip
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS	LAM checkbox tooltip | long, wraps | grouped icons on the strip
+SI_FURYSCOMMANDCENTER_NAME_THE_TOP_ITEM_IN_WORDS	LAM checkbox label, also in the guide | ~45 chars, wraps | strip text
+SI_FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON	LAM checkbox tooltip | long, wraps | strip text
+SI_FURYSCOMMANDCENTER_HIDE_TILES_WITH_NOTHING_TO_SHOW	LAM checkbox label, also in the guide | ~45 chars, wraps | empty tiles
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_TILE_WHOSE	LAM checkbox tooltip | long, wraps | empty tiles
+SI_FURYSCOMMANDCENTER_WHEN_IT_SHOWS	LAM header | ~40 chars | strip visibility
+SI_FURYSCOMMANDCENTER_WHEN_THE_STRIP_IS_ON_SCREEN	LAM header tooltip | long, wraps | strip visibility
+SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP_WITHOUT_THE_CURSOR	LAM checkbox label, also in the guide | ~45 chars, wraps | strip visibility, mouse cursor
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_STAYS	LAM checkbox tooltip | long, wraps | strip visibility, mouse cursor
+SI_FURYSCOMMANDCENTER_HIDE_THE_STRIP_IN_COMBAT	LAM checkbox label, also in the guide | ~45 chars, wraps | strip visibility in combat
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_IS	LAM checkbox tooltip | long, wraps | strip visibility in combat
+SI_FURYSCOMMANDCENTER_HOW_THE_STRIP_LOOKS_AND_WHERE	LAM header tooltip | long, wraps | strip appearance
+SI_FURYSCOMMANDCENTER_A_ROW_OF_ICONS_OFF_A	LAM checkbox label, also in the guide | ~45 chars, wraps | strip layout
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_ICONS_SIT	LAM checkbox tooltip | long, wraps | strip layout
+SI_FURYSCOMMANDCENTER_BIGGER_ICONS	LAM checkbox label, also in the guide | ~45 chars, wraps | strip icon size
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_S	LAM checkbox tooltip | long, wraps | strip icon size
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_CAN	LAM checkbox tooltip | long, wraps | strip position
+SI_FURYSCOMMANDCENTER_RESET_PLACE	LAM button, half width | ~14-20 chars, cut off | reset the strip position
+SI_FURYSCOMMANDCENTER_PUTS_THE_STRIP_BACK_AT_THE	LAM button tooltip | long, wraps | strip position
+SI_FURYSCOMMANDCENTER_DATES_AND_TIMES	LAM submenu name | ~40 chars | clock format
+SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_HOW	LAM submenu tooltip | long, wraps | clock format
+SI_FURYSCOMMANDCENTER_ONE_SETTING_FOR_ALL_OF_FURY	LAM description | long, wraps | clock format
+SI_FURYSCOMMANDCENTER_N24_HOUR_CLOCK	LAM checkbox label | ~45 chars, wraps | clock format
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_EVERY_FURY_ADDON	LAM checkbox tooltip | long, wraps | clock format
+SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_2	LAM submenu tooltip | long, wraps | inbox settings
+SI_FURYSCOMMANDCENTER_TILES_COUNT_WHAT_NEEDS_YOU_NOW_THE_INBOX_KEEPS	LAM description in the Inbox box | long, wraps | inbox (addon message log)
+SI_FURYSCOMMANDCENTER_KEEP_MESSAGES_FROM_YOUR_FURY_ADDONS	LAM checkbox label, also in the guide | ~45 chars, wraps | inbox
+SI_FURYSCOMMANDCENTER_OPEN_THE_INBOX	LAM button, half width | ~14-20 chars, cut off | opens the inbox
+SI_FURYSCOMMANDCENTER_OPENS_THE_INBOX_TAB_OF_THE	LAM button tooltip | long, wraps | inbox
+SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_3	LAM submenu tooltip | long, wraps | Stealth mode for streaming
+SI_FURYSCOMMANDCENTER_FOR_CLASSES_STREAMS_AND_SCREEN_SHARING	LAM description | long, wraps | Stealth mode for streaming
+SI_FURYSCOMMANDCENTER_WHAT_IT_HIDES	LAM header | ~40 chars | Stealth mode
+SI_FURYSCOMMANDCENTER_WHAT_READS_DIFFERENTLY_WHILE_STEALTH_MODE	LAM header tooltip | long, wraps | Stealth mode
+SI_FURYSCOMMANDCENTER_HIDDEN_ACCOUNTS_AND_CHARACTERS	LAM editbox label (multiline) | ~45 chars, wraps | Stealth mode, hidden names
+SI_FURYSCOMMANDCENTER_ONE_PER_LINE_AN_ACCOUNT_OR	LAM editbox tooltip | long, wraps | Stealth mode, hidden names
+SI_FURYSCOMMANDCENTER_HIDE_GOLD_AMOUNTS	LAM checkbox label, also in the guide | ~45 chars, wraps | Stealth mode, gold
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_FURY_S_ADDONS	LAM checkbox tooltip | long, wraps | Stealth mode, gold, trader bids
+SI_FURYSCOMMANDCENTER_HOW_YOU_SWITCH_IT	LAM header | ~40 chars | Stealth mode switch
+SI_FURYSCOMMANDCENTER_WHERE_THE_SWITCH_IS_BESIDES_ITS	LAM header tooltip | long, wraps | Stealth mode switch
+SI_FURYSCOMMANDCENTER_STEALTH_BUTTON_ON_THE_STRIP	LAM checkbox label, also in the guide | ~45 chars, wraps | Stealth mode button on the strip
+SI_FURYSCOMMANDCENTER_A_BUTTON_RIGHT_AFTER_THE_COMMAND	LAM checkbox tooltip | long, wraps | Stealth mode button on the strip
+SI_FURYSCOMMANDCENTER_WHAT_IT_CAN_T_HIDE	LAM header | ~40 chars | Stealth mode limits
+SI_FURYSCOMMANDCENTER_CHECK_THESE_YOURSELF_BEFORE_YOU_SHARE	LAM header tooltip | long, wraps | Stealth mode limits
+SI_FURYSCOMMANDCENTER_THE_GAME_S_OWN_SCREENS_GUILD	LAM description | long, wraps | Stealth mode limits, game screens
+SI_FURYSCOMMANDCENTER_TILES	LAM header | ~40 chars | tiles on the strip
+SI_FURYSCOMMANDCENTER_USEFUL_WITH_NO_OTHER_ADDON_BAG_SPACE_IS_LEFT_OUT	LAM description in the built-in tiles box | long, wraps | built in tiles, other Fury addons
+SI_FURYSCOMMANDCENTER_ITS_BUTTON_WHEN_NO_TILE_SHOWS	LAM checkbox label inside each addon submenu | ~45 chars, wraps | launcher buttons on the strip
+SI_FURYSCOMMANDCENTER_SHOWS_A_PLAIN_BUTTON_FOR_ADDON	LAM checkbox tooltip, <<1>> = addon name; the quoted text is another checkbox label | long, wraps | launcher buttons
+SI_FURYSCOMMANDCENTER_BUILT_IN_TILES_NO_OTHER_ADDON	LAM submenu name | ~40 chars | built in tiles
+SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_BUTTONS_AND_TILES_OF	LAM submenu tooltip, <<1>> = addon name | long, wraps | tiles per addon
+SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_BUTTONS_AND_TILES_OF_THE_COMMAND_CENTER	LAM submenu tooltip of the built-in tiles box | long, wraps | tiles per addon
+SI_FURYSCOMMANDCENTER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES	note line on the first step of the Start here guide | long, wraps | setup guide
+SI_FURYSCOMMANDCENTER_HALFWAY_THERE_THE_STRIP_ALREADY_WORKS	note line on the middle step of the Start here guide | long, wraps | setup guide
+SI_FURYSCOMMANDCENTER_THAT_S_THE_WHOLE_TOUR_EVERYTHING	note line on the last step of the Start here guide | long, wraps | setup guide
+SI_FURYSCOMMANDCENTER_WELCOME_TO_FURY_S_COMMAND_CENTER_2	title of a Start here guide step | ~40 chars, title font | setup guide
+SI_FURYSCOMMANDCENTER_THE_COMMAND_CENTER_IS_THE_HOME	intro text of a guide step | long, wraps | setup guide, strip and window
+SI_FURYSCOMMANDCENTER_HERE_IS_THE_WHOLE_IDEA	guide step text line, numbered list follows | long, wraps | setup guide
+SI_FURYSCOMMANDCENTER_N1_THE_STRIP_SHOWS_A_SMALL	numbered guide step line | long, wraps | setup guide, tiles
+SI_FURYSCOMMANDCENTER_N2_CLICK_AN_ICON_AND_THE	numbered guide step line | long, wraps | setup guide, tiles
+SI_FURYSCOMMANDCENTER_N3_TYPE_FURY_TO_OPEN_THE	numbered guide step line | long, wraps | setup guide, slash command
+SI_FURYSCOMMANDCENTER_EACH_ICON_ON_THE_STRIP_IS	intro text of a guide step | long, wraps | setup guide, tiles
+SI_FURYSCOMMANDCENTER_A_TILE_WITH_NOTHING_TO_DO	guide step text line | long, wraps | tiles
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS_2	checkbox tooltip in the guide | long, wraps | grouped icons on the strip
+SI_FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON_2	checkbox tooltip in the guide | long, wraps | strip text
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_FURY_ADDON	checkbox tooltip in the guide | long, wraps | launcher buttons on the strip
+SI_FURYSCOMMANDCENTER_PUT_THE_STRIP_WHERE_YOU_LIKE	intro text of a guide step | long, wraps | strip position
+SI_FURYSCOMMANDCENTER_THE_BIG_WINDOW	title of a Start here guide step | ~40 chars, title font | Command Center window
+SI_FURYSCOMMANDCENTER_TYPE_FURY_TO_OPEN_IT_OR	intro text of a guide step | long, wraps | Command Center window
+SI_FURYSCOMMANDCENTER_ADDONS_A_CARD_FOR_EACH_FURY	numbered guide step line about the Addons tab | long, wraps | Command Center window
+SI_FURYSCOMMANDCENTER_INBOX_THINGS_THAT_HAPPENED_WHILE_YOU	numbered guide step line about the Inbox tab | long, wraps | Command Center window
+SI_FURYSCOMMANDCENTER_TRY_IT_CLICK_THE_BUTTON_THE	first-time guide (walkthrough) step text, description | long, wraps | Command Center window
+SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_ALSO	LAM button tooltip | long, wraps | Command Center window, slash command
+SI_FURYSCOMMANDCENTER_THE_INBOX_OPTIONAL	first-time guide (walkthrough) step title | one line, ~40 chars | inbox of addon messages
+SI_FURYSCOMMANDCENTER_TILES_COUNT_WHAT_NEEDS_YOU_RIGHT	first-time guide (walkthrough) step intro | long, wraps | strip tiles and inbox of addon messages
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_YOUR_FURY_ADDONS_2	LAM checkbox tooltip | long, wraps | inbox of addon messages
+SI_FURYSCOMMANDCENTER_OPENS_THE_INBOX_TAB_OF_THE_2	LAM button tooltip | long, wraps | inbox tab, slash command
+SI_FURYSCOMMANDCENTER_STEALTH_MODE_OPTIONAL	first-time guide (walkthrough) step title | one line, ~40 chars | Stealth mode (hide names and gold)
+SI_FURYSCOMMANDCENTER_SHARING_YOUR_SCREEN_TEACHING_A_CLASS	first-time guide (walkthrough) step intro | long, wraps | Stealth mode for streaming and screen sharing
+SI_FURYSCOMMANDCENTER_HIDE_YOUR_PRIVATE_THINGS_RIGHT_NOW	LAM checkbox tooltip (checkbox Stealth mode) | long, wraps | Stealth mode, keybind, slash commands
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_FURY_S_ADDONS_2	LAM checkbox tooltip | long, wraps | Stealth mode, hiding gold amounts
+SI_FURYSCOMMANDCENTER_A_BUTTON_RIGHT_AFTER_THE_COMMAND_2	LAM checkbox tooltip | long, wraps | Stealth button on the strip
+SI_FURYSCOMMANDCENTER_TYPE_THE_NAMES_TO_HIDE_IN	first-time guide (walkthrough) LAM description | long, wraps | Stealth mode, list of names to hide
+SI_FURYSCOMMANDCENTER_WITH_THIS_ON_EVERY_FURY_ADDON_2	LAM checkbox tooltip | long, wraps | 24-hour clock
+SI_FURYSCOMMANDCENTER_OFF	fragment: fills %s in The strip is %s (state word) | short | on/off state
+SI_FURYSCOMMANDCENTER_NEXT_PLAY_AS_USUAL_WHEN_A	first-time guide (walkthrough) LAM description | long, wraps | strip tiles
+SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_WHAT	LAM button tooltip | long, wraps | Command Center window, slash command
+SI_FURYSCOMMANDCENTER_OPENS_COMMAND_CENTER_SETTINGS_WHERE_THE	LAM button tooltip | long, wraps | Command Center settings, slash command
+SI_FURYSCOMMANDCENTER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK	first-time guide (walkthrough) LAM description | long, wraps | Start here button, slash command
+SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER_START_HERE	first-time guide (walkthrough) window title | one line, ~45 chars | first setup
+SI_FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES	right-click menu item on a tile | ~30 chars | hide a tile until its number changes
+SI_FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES	right-click menu item; <<1>> count | ~35 chars | tiles hidden until they change
+SI_FURYSCOMMANDCENTER_RIGHT_CLICK_HIDE_UNTIL_IT_CHANGES	last line of a hover text | one line | Needs you list
+SI_FURYSCOMMANDCENTER_CAP_NAME	tile name | ~25 chars | currencies with a cap (transmute crystals, trade bars)
+SI_FURYSCOMMANDCENTER_CAP_LINE	status line part; <<1>> currency name, <<2>> amount, <<3>> cap | short | currency cap
+SI_FURYSCOMMANDCENTER_CAP_NONE	card line | one line | currency cap
+SI_FURYSCOMMANDCENTER_CAP_TIP	tile hover text | wraps | currency cap
+SI_FURYSCOMMANDCENTER_G_WELCOME_ON	Start here guide, step 1, last line | long, wraps | what is on at install
+SI_FURYSCOMMANDCENTER_G_TRY_TITLE	Start here guide, step 2 title | one line, ~40 chars | trying a tile
+SI_FURYSCOMMANDCENTER_G_TRY_1	Start here guide, step 2, numbered line above the button | long, wraps | test tiles
+SI_FURYSCOMMANDCENTER_G_TRY_2	Start here guide, step 2, numbered line | long, wraps | hover a tile
+SI_FURYSCOMMANDCENTER_G_TRY_3	Start here guide, step 2, numbered line | long, wraps | left-click a tile
+SI_FURYSCOMMANDCENTER_G_TRY_4	Start here guide, step 2, numbered line | long, wraps | Shift+click menu
+SI_FURYSCOMMANDCENTER_G_TRY_5	Start here guide, step 2 line | long, wraps | right-click a tile
+SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES	Start here guide button | ~28 chars | puts the /fury demo tiles on the strip
+SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES_TIP	button tooltip, keep the line break and /fury demo | long, wraps | test tiles
+SI_FURYSCOMMANDCENTER_G_WHEN_TITLE	Start here guide, step 3 title | one line, ~40 chars | when the strip is visible
+SI_FURYSCOMMANDCENTER_G_WHEN_INTRO	Start here guide, step 3 intro | long, wraps | strip visibility defaults
+SI_FURYSCOMMANDCENTER_G_WHEN_TIP	Start here guide, step 3 last line | long, wraps | the first switch is Show the strip
+SI_FURYSCOMMANDCENTER_G_PLACE_TITLE	Start here guide, step 4 title | one line, ~40 chars | moving the strip
+SI_FURYSCOMMANDCENTER_G_PLACE_MENU	Start here guide, step 4 last line | long, wraps | right-click menu of the first strip icon
+SI_FURYSCOMMANDCENTER_G_PICK_TITLE	Start here guide, step 5 title | one line, ~40 chars | choosing tiles
+SI_FURYSCOMMANDCENTER_G_PICK_INTRO	Start here guide, step 5 intro | long, wraps | tiles, some on at install
+SI_FURYSCOMMANDCENTER_G_PICK_BUILTIN	Start here guide, step 5 small heading above the built-in tile boxes | ~40 chars | built-in tiles
+SI_FURYSCOMMANDCENTER_G_PICK_MORE	Start here guide, step 5 last line; use the Tiles heading word of the settings page | long, wraps | where the tile boxes are
+SI_FURYSCOMMANDCENTER_G_LESS_TITLE	Start here guide, step 6 title | one line, ~40 chars | a shorter strip
+SI_FURYSCOMMANDCENTER_G_LESS_INTRO	Start here guide, step 6 intro | long, wraps | a shorter strip
+SI_FURYSCOMMANDCENTER_G_LESS_HIDE	Start here guide, step 6 line; quotes the menu item HIDE_UNTIL_IT_CHANGES exactly | long, wraps | hide a tile until its number changes
+SI_FURYSCOMMANDCENTER_G_LESS_BACK	Start here guide, step 6 line; quotes the menu item SHOW_HIDDEN_TILES (without the number) exactly | long, wraps | show hidden tiles again
+SI_FURYSCOMMANDCENTER_G_BRIDGE_LINE	Start here guide, step 7 line; Bridge, Urgent, To do as on the window | long, wraps | Bridge tab
+SI_FURYSCOMMANDCENTER_G_COMING_LINE	Start here guide, step 7 line; Coming up as on the window | long, wraps | Coming up list
+SI_FURYSCOMMANDCENTER_G_ALL_TITLE	Start here guide, step 10 title | one line, ~40 chars | settings shared by all Fury addons
+SI_FURYSCOMMANDCENTER_G_ALL_INTRO	Start here guide, step 10 intro | long, wraps | clock, theme, chat messages
+SI_FURYSCOMMANDCENTER_G_ALL_THEME	dropdown name in the guide | ~45 chars | theme for all Fury addons
+SI_FURYSCOMMANDCENTER_G_ALL_THEME_NOTE	Start here guide line under the theme list | long, wraps | a theme change reloads the UI after asking
+SI_FURYSCOMMANDCENTER_G_ALL_CHAT	dropdown name in the guide | ~45 chars | chat message level for all Fury addons
+SI_FURYSCOMMANDCENTER_G_DONE_SUMMARY	Start here guide, last step; %s on/off, %d number of tiles, %s, %s; keep this order | long, wraps | setup summary
+SI_FURYSCOMMANDCENTER_G_DONE_KEYS	Start here guide, last step; Controls as the game menu names it | long, wraps | where the keybinds are
