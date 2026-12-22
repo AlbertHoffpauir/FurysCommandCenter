@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.12
+- Stealth mode: the Inbox and Bridge no longer show a hidden account's character names, and the Inbox hover tip reads "Hidden" like the row. Needs LibFury 2026.12.21.32.
+
 ## 2026.12.21.11
 - Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
 

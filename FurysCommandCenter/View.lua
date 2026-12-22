@@ -359,7 +359,8 @@ local function InboxRow(i, child)
         local item = self.furyItem
         if not item then return end
         local who = item.who and item.who ~= GetDisplayName() and string.format(GetString(SI_FURYSCOMMANDCENTER_ON_ACCOUNT), item.who) or ""
-        T.ShowTip(self, item.addon .. "\n" .. item.text .. who .. GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN))
+        -- 2026.12.21.12: the tip reads "Hidden" in Stealth mode too, like the row
+        T.ShowTip(self, T.Scrub(item.addon .. "\n" .. item.text .. who) .. GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN))
     end)
     row:SetHandler("OnMouseExit", T.HideTip)
     inboxRows[i] = row

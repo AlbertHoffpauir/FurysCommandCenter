@@ -180,7 +180,7 @@ local function Research(now)
                     local traitType = GetSmithingResearchLineTraitInfo(craft, line, trait)
                     list[#list + 1] = { at = now + remaining,
                         text = zo_strformat(GetString(SI_FURYSCOMMANDCENTER_RESEARCH_DONE_LINE), lineName),
-                        sub = zo_strformat("<<C:1>>", GetString("SI_ITEMTRAITTYPE", traitType)) .. ", " .. zo_strformat("<<1>>", GetUnitName("player")) }
+                        sub = T.Scrub(zo_strformat("<<C:1>>", GetString("SI_ITEMTRAITTYPE", traitType)) .. ", " .. zo_strformat("<<1>>", GetUnitName("player"))) }
                 end
             end
         end
@@ -201,7 +201,7 @@ local function BuiltinTimeline(now)
     if not FurysCharacterTracker then
         local riding = GetTimeUntilCanBeTrained()
         if riding > 0 then
-            list[#list + 1] = { at = now + zo_floor(riding / 1000), text = GetString(SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY), sub = zo_strformat("<<1>>", GetUnitName("player")) }
+            list[#list + 1] = { at = now + zo_floor(riding / 1000), text = GetString(SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY), sub = T.Scrub(zo_strformat("<<1>>", GetUnitName("player"))) }
         end
         for _, item in ipairs(Research(now)) do list[#list + 1] = item end
     end
