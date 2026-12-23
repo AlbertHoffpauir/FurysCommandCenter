@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.01
+- No more short freeze when the world shows after a login: each tile's hover text in the settings is worked out when you hover it, not for every tile up front.
+
 ## 2026.12.21.12
 - Stealth mode: the Inbox and Bridge no longer show a hidden account's character names, and the Inbox hover tip reads "Hidden" like the row. Needs LibFury 2026.12.21.32.
 
