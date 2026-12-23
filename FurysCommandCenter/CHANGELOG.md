@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.03
+- The strip also counts one icon at a time when it is laid out again, for example when another addon adds its tiles as the world shows. Those later layouts still counted every icon at once.
+
 ## 2026.12.22.02
 - Shorter freeze when the world shows after a login: the strip's numbers are worked out one icon at a time right after it appears, instead of all at once.
 

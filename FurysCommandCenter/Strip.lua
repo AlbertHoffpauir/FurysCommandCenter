@@ -687,14 +687,21 @@ end
 -- 2026.12.22.02 (Albert Q243 A2, the freeze at login): the strip's first counts are worked out one
 -- icon per step after it is built, not all in the frame the world shows. While that runs, the
 -- regular counting waits.
-local stepping, firstCounts = false, false
+-- 2026.12.22.03: every layout counts in steps, not only the first. Each addon that registers a
+-- tile when the world shows lays the strip out again, and those layouts counted every icon at
+-- once (1.3 s in the frame the world shows). A newer layout ends the older run (run number).
+local stepping = false
 local stepTask
+local stepRun = 0
 
 local function PaintInSteps()
     local list, i = shownList, 0
+    stepRun = stepRun + 1
+    local run = stepRun
     stepping = true
     stepTask = stepTask or LibAsync:Create("FurysCommandCenterFirstCounts")
     stepTask:Call(function()
+        if run ~= stepRun then return false end
         i = i + 1
         local button = list[i]
         if list ~= shownList or not button then
@@ -877,17 +884,8 @@ Layout = function()
         grip:SetAnchor(BOTTOMRIGHT, strip, TOPRIGHT, -size.pad - 2, size.pad + (size.grip + 3) / 2)
     end
 
-    -- counts, without laying out again (the very first time: in steps, see PaintInSteps)
-    if firstCounts then
-        firstCounts = false
-        PaintInSteps()
-    else
-        for _, button in ipairs(shownList) do
-            if button.furyTile then PaintTile(button) elseif button.furyGroup then PaintGroup(button)
-            elseif button.furyStealth then PaintStealth(button) end
-        end
-        PaintWords()
-    end
+    -- counts, without laying out again (in steps, see PaintInSteps)
+    PaintInSteps()
     HideFlyout()
     PaintHome(shownList[1])
 end
@@ -980,7 +978,6 @@ local function Build()
     end)
     HUD_UI_SCENE:AddFragment(fragment)
     EVENT_MANAGER:RegisterForEvent("FurysCommandCenterStrip", EVENT_PLAYER_COMBAT_STATE, CC.ApplyStrip)
-    firstCounts = true
     Layout()
     CC.ApplyStrip()
 end
