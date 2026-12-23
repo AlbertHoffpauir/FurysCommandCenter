@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.02
+- /fury and part of a Fury addon's name now opens that addon, the same as it does without the Command Center. A word nothing matches says so in chat; it used to open or close the Command Center window.
+
 ## 2026.12.23.01
 - Faster first minute after a login or /reloadui: the Command Center window is made ahead of time only when this character opened it in the last 7 days (needs LibFury 2026.12.23.03), and its tiles are then counted one per step instead of all in one frame.
 
