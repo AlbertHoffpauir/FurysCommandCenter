@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.02
+- Shorter freeze when the world shows after a login: the strip's numbers are worked out one icon at a time right after it appears, instead of all at once.
+
 ## 2026.12.22.01
 - No more short freeze when the world shows after a login: each tile's hover text in the settings is worked out when you hover it, not for every tile up front.
 

@@ -684,10 +684,34 @@ local function PaintTile(button)
     return n > 0
 end
 
+-- 2026.12.22.02 (Albert Q243 A2, the freeze at login): the strip's first counts are worked out one
+-- icon per step after it is built, not all in the frame the world shows. While that runs, the
+-- regular counting waits.
+local stepping, firstCounts = false, false
+local stepTask
+
+local function PaintInSteps()
+    local list, i = shownList, 0
+    stepping = true
+    stepTask = stepTask or LibAsync:Create("FurysCommandCenterFirstCounts")
+    stepTask:Call(function()
+        i = i + 1
+        local button = list[i]
+        if list ~= shownList or not button then
+            stepping = false
+            PaintWords()
+            return false
+        end
+        if button.furyTile then PaintTile(button) elseif button.furyGroup then PaintGroup(button)
+        elseif button.furyStealth then PaintStealth(button) end
+        return true
+    end)
+end
+
 -- Counts the tiles on the strip. Returns true when a tile went from something to nothing (or
 -- back) while quiet tiles are hidden, so the strip has to be laid out again.
 local function CountAll(onlyId)
-    if not strip then return end
+    if not strip or stepping then return end
     if buttons.home then PaintHome(buttons.home) end
     local relayout = false
     for _, button in ipairs(shownList) do
@@ -853,12 +877,17 @@ Layout = function()
         grip:SetAnchor(BOTTOMRIGHT, strip, TOPRIGHT, -size.pad - 2, size.pad + (size.grip + 3) / 2)
     end
 
-    -- counts, without laying out again
-    for _, button in ipairs(shownList) do
-        if button.furyTile then PaintTile(button) elseif button.furyGroup then PaintGroup(button)
-        elseif button.furyStealth then PaintStealth(button) end
+    -- counts, without laying out again (the very first time: in steps, see PaintInSteps)
+    if firstCounts then
+        firstCounts = false
+        PaintInSteps()
+    else
+        for _, button in ipairs(shownList) do
+            if button.furyTile then PaintTile(button) elseif button.furyGroup then PaintGroup(button)
+            elseif button.furyStealth then PaintStealth(button) end
+        end
+        PaintWords()
     end
-    PaintWords()
     HideFlyout()
     PaintHome(shownList[1])
 end
@@ -951,6 +980,7 @@ local function Build()
     end)
     HUD_UI_SCENE:AddFragment(fragment)
     EVENT_MANAGER:RegisterForEvent("FurysCommandCenterStrip", EVENT_PLAYER_COMBAT_STATE, CC.ApplyStrip)
+    firstCounts = true
     Layout()
     CC.ApplyStrip()
 end
