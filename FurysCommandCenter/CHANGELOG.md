@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.01
+- Faster first minute after a login or /reloadui: the Command Center window is made ahead of time only when this character opened it in the last 7 days (needs LibFury 2026.12.23.03), and its tiles are then counted one per step instead of all in one frame.
+
 ## 2026.12.22.03
 - The strip also counts one icon at a time when it is laid out again, for example when another addon adds its tiles as the world shows. Those later layouts still counted every icon at once.
 
