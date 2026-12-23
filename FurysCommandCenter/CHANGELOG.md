@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.03
+- The strip no longer counts every tile in one frame every 3 seconds and each time it comes back on screen. A pass starts every 3 seconds and counts three tiles each quarter second. A count you ask for (a click, a setting) is still done at once.
+
 ## 2026.12.23.02
 - /fury and part of a Fury addon's name now opens that addon, the same as it does without the Command Center. A word nothing matches says so in chat; it used to open or close the Command Center window.
 
