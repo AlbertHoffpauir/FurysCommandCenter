@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.24.01
+- Code tidy only: a function nothing used any more is gone. Nothing changes in game.
+
 ## 2026.12.23.07
 - Code tidy: seventeen checks for functions that are always there removed. README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
 

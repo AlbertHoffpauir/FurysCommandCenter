@@ -5,7 +5,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.23.07"
+CC.version = "2026.12.24.01"
 
 -- What is registered
 local addons = {}      -- name -> { name, glyph, open, settings, about, order }
@@ -222,15 +222,6 @@ end
 function CC.TileLine(tile)
     if tile.line then return T_Scrub(tile.line()) end
     return tile.name
-end
-
--- What an addon does, in one line: its own `about`, else its line in "More from Fury".
-function CC.AboutOf(entry)
-    if entry.about then return entry.about end
-    for _, more in ipairs(CC.Theme.More()) do
-        if more.name == entry.name then return (more.about:gsub("^%l", string.upper)) end
-    end
-    return nil
 end
 
 -- The tile's hover text: its name, then its own tip.
