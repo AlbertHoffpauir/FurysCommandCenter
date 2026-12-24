@@ -1,21 +1,7 @@
--- The Bridge (1.0.17): the first tab of the Command Center window. One screen for "what needs
+-- The Bridge: the first tab of the Command Center window. One screen for "what needs
 -- me, what is coming".
 --   Vitals       gold, bag, bank, and the time left to the daily reset, the weekly reset and the
 --                guild trader change, in words.
---   Needs you    every tile of every Fury addon that has something, most urgent first (Urgent,
---                To do: a word and an icon of its own each, never color alone), with a button
---                that does the next step. Under it, "Good to know": the tiles that only report.
---   Coming up    everything on a clock in the next 7 days, soonest first.
---   Since you last looked   one line at the bottom, from the inbox.
--- Nothing here is worked out while the window is closed. While it is open the numbers follow the
--- strip's count (every few seconds); research timers are read at most once a minute.
---
--- For Fury addons:
---   a tile may carry   action = { name = "Review", run = function() end, tip = "..." }
---                      the button on its Needs you row (default: "Open", the tile's own open;
---                      name may be a function returning the words; without run, the tile's open)
---   FurysCommandCenter:RegisterTimeline({ id, addon, list = function() return {
---       { at = <timestamp>, text = "Raffle ends", sub = "nUber", open = function() end }, ... } end })
 
 local CC = FurysCommandCenter
 local T = CC.Theme
@@ -24,7 +10,7 @@ local WEEK = 7 * 86400
 local NEED_ROW, UP_ROW = 46, 44
 local VITAL_H = 50
 local LEVEL = {
-    -- 1.0.19: ranked by weight, not by time (was Now, Soon, Note).
+    -- Ranked by weight, not by time (was Now, Soon, Note).
     bad  = { rank = 3, word = GetString(SI_FURYSCOMMANDCENTER_URGENT), color = T.BAD,  icon = "EsoUI/Art/Miscellaneous/ESO_Icon_Warning.dds",
              tip = GetString(SI_FURYSCOMMANDCENTER_URGENT_SOMETHING_IS_WRONG_OR_SOMEONE) },
     warn = { rank = 2, word = GetString(SI_FURYSCOMMANDCENTER_TO_DO),  color = T.WARN, icon = "EsoUI/Art/Miscellaneous/timer_32.dds",
@@ -35,9 +21,7 @@ local LEVEL = {
 
 CC.LEVEL = LEVEL   -- the strip's hover list uses the same words and icons
 
-------------------------------------------------------------------------------
 -- Words for a length of time and for a moment
-------------------------------------------------------------------------------
 -- "12m", "3h 12m", "2d 4h"
 function CC.Span(seconds)
     seconds = zo_max(0, zo_floor(seconds or 0))
@@ -57,9 +41,7 @@ local function WhenText(at, now)
     return T.OsDate("%a ", at) .. T.Time(at)
 end
 
-------------------------------------------------------------------------------
 -- Vitals
-------------------------------------------------------------------------------
 -- The daily reset is 10:00 UTC on the NA megaserver and 03:00 UTC on the EU one.
 local function NextDailyReset(now)
     local hour = 10
@@ -74,8 +56,8 @@ local function NextTraderChange()
     return endTime
 end
 
--- Seconds until the weekly endeavors start over (0: not known). 1.0.18: the game gives the
--- moment of the reset; a small number is taken as seconds left.
+-- Seconds until the weekly endeavors start over (0: not known). The game gives the moment of the
+-- reset; a small number is taken as seconds left.
 local function WeeklyLeft()
     local reset = GetTimedActivityTypeResetTimeS(TIMED_ACTIVITY_TYPE_WEEKLY)
     if reset > 1000000000 then reset = reset - GetTimeStamp() end
@@ -100,7 +82,7 @@ function CC.BridgeVitals()
     local weekly = WeeklyLeft()
     local trader = NextTraderChange()
     return {
-        -- 1.0.30: ••• in Stealth mode (LibFury)
+        -- ••• in Stealth mode (LibFury)
         { GetString(SI_GAMEPAD_INVENTORY_AVAILABLE_FUNDS), T.Secret(T.Num(carried + banked)),
           zo_strformat(GetString(SI_FURYSCOMMANDCENTER_GOLD_ON_THIS_CHARACTER_AND_IN_YOUR_BANK), T.Secret(T.Num(carried)), T.Secret(T.Num(banked))) },
         { GetString(SI_FURYSCOMMANDCENTER_BAG), zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_OF_N), tostring(bagUsed), tostring(bagSize)), GetString(SI_FURYSCOMMANDCENTER_BAG_SLOTS_USED_ON_THIS_CHARACTER) },
@@ -111,9 +93,7 @@ function CC.BridgeVitals()
     }
 end
 
-------------------------------------------------------------------------------
 -- Needs you
-------------------------------------------------------------------------------
 -- Every tile with something on it, most urgent first, then by addon name, then the tile's order.
 -- { { tile, entry, n, level, text }, ... }
 function CC.BridgeNeeds()
@@ -152,9 +132,7 @@ function CC.RunTile(tile)
     end
 end
 
-------------------------------------------------------------------------------
 -- Coming up
-------------------------------------------------------------------------------
 local timelines = {}   -- id -> { id, addon, list }
 CC.timelines = timelines
 
@@ -196,8 +174,8 @@ local function BuiltinTimeline(now)
     if weekly > 0 then list[#list + 1] = { at = now + weekly, text = GetString(SI_FURYSCOMMANDCENTER_WEEKLY_RESET), sub = GetString(SI_FURYSCOMMANDCENTER_WEEKLY_ENDEAVORS) } end
     local trader = NextTraderChange()
     if trader > now then list[#list + 1] = { at = trader, text = GetString(SI_FURYSCOMMANDCENTER_GUILD_TRADERS_CHANGE) } end
-    -- 1.0.20: Fury's Character Toolset (was Character Tracker) lists research and riding for every character; without
-    -- it, the character you are on.
+    -- Fury's Character Toolset (was Character Tracker) lists research and riding for every character;
+    -- without it, the character you are on.
     if not FurysCharacterTracker then
         local riding = GetTimeUntilCanBeTrained()
         if riding > 0 then
@@ -213,7 +191,7 @@ function CC.BridgeTimeline()
     local now = GetTimeStamp()
     local list = BuiltinTimeline(now)
     for _, source in pairs(timelines) do
-        -- 1.0.30: not the addons that hide in Stealth mode
+        -- Not the addons that hide in Stealth mode
         local items = not CC.Hidden(source.addon) and source.list()
         if type(items) == "table" then
             for _, item in ipairs(items) do
@@ -235,9 +213,7 @@ function CC.BridgeTimeline()
     return soon, now
 end
 
-------------------------------------------------------------------------------
 -- Since you last looked
-------------------------------------------------------------------------------
 local lastLooked   -- when the window was last closed before this opening (nil: never)
 
 function CC.BridgeOpened()
@@ -271,9 +247,7 @@ function CC.BridgeSince()
     return zo_strformat(GetString(urgent > 0 and SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES_N_URGENT or SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES), ago, tostring(new), tostring(urgent))
 end
 
-------------------------------------------------------------------------------
 -- The tab
-------------------------------------------------------------------------------
 local body
 local vitals, needRows, upRows = {}, {}, {}
 local needHead, needCount, needNone, needMore, noteHead, noteMore, upHead, upNote, upNone, since, rule
@@ -340,7 +314,7 @@ local function NeedOpened(self)
     CC.OpenTile(self.furyTile)
 end
 
--- 2026.12.21.02 (C1): right-click on a Needs you line hides it until its number changes.
+-- Right-click on a Needs you line hides it until its number changes.
 local function NeedMouseUp(self, button, upInside)
     if button ~= MOUSE_BUTTON_INDEX_RIGHT or not upInside then return end
     local tile = self.furyTile
@@ -373,7 +347,7 @@ local function NeedRow(i)
     local word = Label("$(parent)Word", row, T.FONT_SMALL, T.SUB)
     word:SetAnchor(LEFT, icon, RIGHT, 4, 0)
     local button = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("$(parent)Do", row, "ZO_DefaultButton"))
-    button:SetDimensions(72, 28)   -- 1.0.19: narrower, the room goes to the words
+    button:SetDimensions(72, 28)   -- narrower, the room goes to the words
     button:SetAnchor(RIGHT, row, RIGHT, 0, -4)
     button:SetHandler("OnClicked", NeedClicked)
     button:SetHandler("OnMouseEnter", ButtonEntered)
@@ -472,8 +446,8 @@ local function Paint()
     needHead:SetAnchor(TOPLEFT, body, TOPLEFT, 0, top)
     needCount:ClearAnchors()
     needCount:SetAnchor(BOTTOMRIGHT, body, TOPLEFT, leftW, top + 26)
-    -- 1.0.19: the lines that only report (level "good") get a block of their own, "Good to know",
-    -- under the list; "Needs you" holds what is urgent or to do.
+    -- The lines that only report (level "good") get a block of their own, "Good to know", under the
+    -- list; "Needs you" holds what is urgent or to do.
     local needs, notes = {}, {}
     for _, need in ipairs(CC.BridgeNeeds()) do
         if need.level == "good" then notes[#notes + 1] = need else needs[#needs + 1] = need end

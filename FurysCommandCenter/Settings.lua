@@ -29,8 +29,8 @@ end
 local function TileBox(tile)
     return {
         type = "checkbox", name = zo_strformat(GetString(SI_FURYSCOMMANDCENTER_TILE_NAME), tile.name),
-        -- 2026.12.22.01 (Q222): the tile's hover text is worked out when you hover, not for every tile
-        -- when the settings are set up at login (a tile's tip can count guild members or bids).
+        -- The tile's hover text is worked out when you hover, not for every tile when the settings are
+        -- set up at login (a tile's tip can count guild members or bids).
         tooltip = function()
             local tip = CC.TileTip(tile)
             return ((tip and tip ~= "") and (tip .. "\n") or "") .. (tile.essential and (GetString(SI_FURYSCOMMANDCENTER_ON_FROM_THE_START)) or GetString(SI_FURYSCOMMANDCENTER_STARTS_TURNED_OFF))
@@ -45,8 +45,8 @@ local function Options()
     local options = {
         { type = "description",
           text = GetString(SI_FURYSCOMMANDCENTER_ONE_PLACE_FOR_ALL_OF_FURY_S_ADDONS) },
-        -- 1.0.32: the same two buttons, in the same order, as every Fury addon. Open the inbox
-        -- moved into the Inbox box.
+        -- The same two buttons, in the same order, as every Fury addon. Open the inbox moved into the
+        -- Inbox box.
         { type = "button", name = GetString(SI_LIBFURY_START_HERE), width = "half",
           tooltip = GetString(SI_FURYSCOMMANDCENTER_A_SHORT_GUIDE_THROUGH_THE_FIRST),
           func = function() CC.ShowWalkthrough() end },
@@ -102,7 +102,7 @@ local function Options()
               func = function() CC.OpenView("inbox") end },
           } },
 
-        -- 1.0.30: Stealth mode (kept by LibFury, for every Fury addon)
+        -- Stealth mode (kept by LibFury, for every Fury addon)
         { type = "submenu", name = GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE), fixed = true, state = function() return LibFury:IsStealth() == true end,
           tooltip = GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_3),
           controls = {
@@ -136,10 +136,10 @@ local function Options()
           } },
     }
 
-    for _, o in ipairs(T.ChatOptions()) do options[#options + 1] = o end   -- 2026.12.11: Chat messages
-    for _, o in ipairs(T.ThemeOptions()) do options[#options + 1] = o end   -- 2026.12.19.05: Theme
+    for _, o in ipairs(T.ChatOptions()) do options[#options + 1] = o end   -- Chat messages
+    for _, o in ipairs(T.ThemeOptions()) do options[#options + 1] = o end   -- Theme
 
-    -- 1.0.32: the tile boxes read as one group.
+    -- The tile boxes read as one group.
     options[#options + 1] = { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_TILES), group = true }
     for _, entry in ipairs(CC.AddonList()) do
         local controls = {}
@@ -160,8 +160,8 @@ local function Options()
                 or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_BUTTONS_AND_TILES_OF), entry.name) }
     end
 
-    -- 1.0.12: the addons' boxes are sorted A to Z. The Command Center's own three boxes stay on
-    -- top, in their order.
+    -- The addons' boxes are sorted A to Z. The Command Center's own three boxes stay on top, in their
+    -- order.
     options = T.Boxes(options)
     T.MoreOptions(options)
     return options
@@ -182,7 +182,7 @@ function CC.InitSettings()
         registerForDefaults = true,
     })
     LAM:RegisterOptionControls(PANEL, Options())
-    T.StylePanel(panel)   -- 1.0.12: glyph and Prose Antique title
+    T.StylePanel(panel)   -- glyph and Prose Antique title
     -- the strip's menu (lock, column...) may have changed something since: show it as it is now
     CALLBACK_MANAGER:RegisterCallback("LAM-PanelOpened", function(opened)
         if opened == panel then CALLBACK_MANAGER:FireCallbacks("LAM-RefreshPanel", panel) end
@@ -195,18 +195,9 @@ function CC.OpenSettings()
     LibAddonMenu2:OpenToPanel(panel)
 end
 
-------------------------------------------------------------------------------
--- Start here (1.0.31): a first-time walkthrough with the real switches in it (LibFury, LIB 35).
--- It opens with the window the first time on a new install; the Start here button on the window,
--- the settings page and /fury start bring it back. Built when first shown, so every Fury addon
--- and its tiles are known.
--- 2026.12.18.01: rewritten in plain words, one idea per step, every feature covered; the real
--- switches and buttons stay in the steps so you try things while you read.
--- 2026.12.21.05: 11 steps, one subject each. New: test tiles to try (the /fury demo code), every
--- installed addon's tiles, Hide until it changes, the strip's quick menu, Theme and Chat messages
--- for all Fury addons. The strip and each addon's essential tiles stay on at install (Albert's
--- exception to "nothing turns on by itself"); the texts now say exactly that.
-------------------------------------------------------------------------------
+-- Start here: a first-time walkthrough with the real switches in it (LibFury). It opens with the
+-- window the first time on a new install; the Start here button on the window, the settings page and
+-- /fury start bring it back.
 local NOTE_FIRST = GetString(SI_FURYSCOMMANDCENTER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES)
 local NOTE_MIDDLE = GetString(SI_FURYSCOMMANDCENTER_HALFWAY_THERE_THE_STRIP_ALREADY_WORKS)
 local NOTE_LAST = GetString(SI_FURYSCOMMANDCENTER_THAT_S_THE_WHOLE_TOUR_EVERYTHING)

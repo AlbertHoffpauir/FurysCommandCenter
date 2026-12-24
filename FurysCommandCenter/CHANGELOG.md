@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.04
+- Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
+
 ## 2026.12.23.03
 - The strip no longer counts every tile in one frame every 3 seconds and each time it comes back on screen. A pass starts every 3 seconds and counts three tiles each quarter second. A count you ask for (a click, a setting) is still done at once.
 

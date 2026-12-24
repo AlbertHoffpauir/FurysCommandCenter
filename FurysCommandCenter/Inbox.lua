@@ -1,18 +1,7 @@
--- The inbox (1.0.8): one-off messages from Fury's addons, the things that happened while you
--- weren't looking ("Auto-demoted @Someone in Guild", "Research done on Vexating"). Tiles count
--- what needs you now; the inbox keeps what happened. Starts turned off: until you turn it on in
--- Settings > Addons > Fury's Command Center, messages are not kept at all.
---
---   FurysCommandCenter:Post({ addon, text, level, open })
---     addon  the name the addon registered with (its icon and name show with the message)
---     text   one line, plain words (color codes are taken out)
---     level  "bad", "warn" (default) or "good": the color of the message
---     open   function run when the message is clicked (this session only; after a reload a
---            click opens the addon)
---
--- Messages are kept on this PC (saved with the strip's settings), newest first, at most
--- MAX_KEPT and for KEEP_DAYS days. The same text from the same addon within SAME_GAP seconds is
--- kept once. The unread number shows on the strip's Command Center icon and on the Inbox tab.
+-- The inbox: one-off messages from Fury's addons, the things that happened while you weren't looking
+-- ("Auto-demoted @Someone in Guild", "Research done on Vexating"). Tiles count what needs you now; the
+-- inbox keeps what happened. Starts turned off: until you turn it on in Settings > Addons > Fury's
+-- Command Center, messages are not kept at all.
 
 local CC = FurysCommandCenter
 
@@ -65,7 +54,7 @@ function CC:Post(message)
     if CC.Recount then CC.Recount() end
 end
 
--- 1.0.30: in Stealth mode (LibFury), without the messages of the addons that hide in it.
+-- In Stealth mode (LibFury), without the messages of the addons that hide in it.
 function CC.InboxList()
     if not CC.saved then return {} end
     if not LibFury:IsStealth() then return Saved().list end
@@ -115,5 +104,5 @@ function CC.WhenText(at)
     if ago < 60 then return GetString(SI_FURYSCOMMANDCENTER_NOW) end
     if ago < 3600 then return zo_strformat(GetString(SI_FURYSCOMMANDCENTER_MINUTES_AGO), tostring(math.floor(ago / 60))) end
     if ago < 86400 then return zo_strformat(GetString(SI_FURYSCOMMANDCENTER_HOURS_AGO), tostring(math.floor(ago / 3600))) end
-    return CC.Theme.OsDate("%a ", at) .. CC.Theme.Time(at)   -- 1.0.12: 12 or 24 hour clock
+    return CC.Theme.OsDate("%a ", at) .. CC.Theme.Time(at)   -- 12 or 24 hour clock
 end

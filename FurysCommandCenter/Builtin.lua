@@ -1,10 +1,6 @@
--- Built-in tiles (1.0.8): things worth knowing that need no other addon. They sit on the
--- Command Center's own card and all start turned off: pick the ones you want in Settings >
--- Addons > Fury's Command Center. Each reads the game directly, for the character you are on, and is cheap to count.
---
--- A built-in tile that another Fury addon already covers is left out while that addon is
--- installed (bag space: Inventory Toolset; riding and skill points: Character Toolset), so the
--- same thing never shows twice.
+-- Built-in tiles: things worth knowing that need no other addon. They sit on the Command Center's own
+-- card and all start turned off: pick the ones you want in Settings > Addons > Fury's Command Center.
+-- Each reads the game directly, for the character you are on, and is cheap to count.
 
 local CC = FurysCommandCenter
 local NAME = CC.title
@@ -23,9 +19,7 @@ local function OpenScene(name)
     return function() MAIN_MENU_KEYBOARD:ShowScene(name) end
 end
 
-------------------------------------------------------------------------------
 -- What each tile reads
-------------------------------------------------------------------------------
 local function BagFree()
     return GetNumBagFreeSlots(BAG_BACKPACK), GetBagSize(BAG_BACKPACK)
 end
@@ -45,9 +39,9 @@ local function NeedRepair()
     return list
 end
 
--- 1.0.11: the same two answers as plain numbers, for the tile's count and line (asked every few
--- seconds). The lists with names above and below are only built for the hover text.
--- How many worn pieces need repair, and the lowest condition among them.
+-- The same two answers as plain numbers, for the tile's count and line (asked every few seconds). The
+-- lists with names above and below are only built for the hover text. How many worn pieces need
+-- repair, and the lowest condition among them.
 local function RepairCount()
     local n, lowest = 0, 100
     for i = 1, #WORN_ARMOR do
@@ -107,8 +101,8 @@ local function RidingReady()
     return GetTimeUntilCanBeTrained() == 0
 end
 
--- 2026.12.21.02 (Albert, B2): currencies with a cap. Past the cap new ones are lost, so the tile
--- lights at NEAR_CAP of what you can hold (red at the cap). Event tickets became trade bars.
+-- Currencies with a cap. Past the cap new ones are lost, so the tile lights at NEAR_CAP of what you
+-- can hold (red at the cap). Event tickets became trade bars.
 local CAPPED = { CURT_TRANSMUTE_CRYSTALS, CURT_TRADE_BARS }
 local NEAR_CAP = 0.9
 
@@ -130,9 +124,7 @@ local function CapLine(item)
     return zo_strformat(GetString(SI_FURYSCOMMANDCENTER_CAP_LINE), item.name, LibFury.Num(item.have), LibFury.Num(item.most))
 end
 
-------------------------------------------------------------------------------
 -- The tiles
-------------------------------------------------------------------------------
 local function Tiles()
     local list = {}
 
@@ -271,8 +263,8 @@ function CC.RegisterBuiltin()
     CC:RegisterAddon({
         name = NAME, glyph = CC.Theme.GLYPH, builtin = true,
         about = GetString(SI_FURYSCOMMANDCENTER_BUILT_IN_TILES_THAT_NEED_NO),
-        -- 1.0.27: "open" is the Command Center window (the Bridge), as every other addon's open is
-        -- its window; the settings stay behind the gear and right-click
+        -- "open" is the Command Center window (the Bridge), as every other addon's open is its window;
+        -- the settings stay behind the gear and right-click
         open = function() CC.OpenView("bridge") end,
         settings = function() CC.OpenSettings() end,
     })
