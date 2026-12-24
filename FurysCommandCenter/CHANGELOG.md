@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.24.02
+- Tidier code, nothing you see changes: long lines are wrapped and a crammed line is split.
+
 ## 2026.12.24.01
 - Code tidy only: a function nothing used any more is gone. Nothing changes in game.
 

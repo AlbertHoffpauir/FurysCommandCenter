@@ -11,7 +11,8 @@ local NEED_ROW, UP_ROW = 46, 44
 local VITAL_H = 50
 local LEVEL = {
     -- Ranked by weight, not by time (was Now, Soon, Note).
-    bad  = { rank = 3, word = GetString(SI_FURYSCOMMANDCENTER_URGENT), color = T.BAD,  icon = "EsoUI/Art/Miscellaneous/ESO_Icon_Warning.dds",
+    bad  = { rank = 3, word = GetString(SI_FURYSCOMMANDCENTER_URGENT), color = T.BAD,
+        icon = "EsoUI/Art/Miscellaneous/ESO_Icon_Warning.dds",
              tip = GetString(SI_FURYSCOMMANDCENTER_URGENT_SOMETHING_IS_WRONG_OR_SOMEONE) },
     warn = { rank = 2, word = GetString(SI_FURYSCOMMANDCENTER_TO_DO),  color = T.WARN, icon = "EsoUI/Art/Miscellaneous/timer_32.dds",
              tip = GetString(SI_FURYSCOMMANDCENTER_TO_DO_YOURS_TO_DO_WHEN) },

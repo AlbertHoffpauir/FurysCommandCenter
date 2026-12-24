@@ -53,7 +53,8 @@ end
 local function StripItems()
     Item("Fury's Command Center", function() CC.OpenView("addons") end)
     Item(GetString(SI_FURYSCOMMANDCENTER_STRIP_AND_TILE_SETTINGS), function() CC.OpenSettings() end)
-    Item(CC.saved.locked and (GetString(SI_FURYSCOMMANDCENTER_UNLOCK_THE_STRIP)) or GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE),
+    Item(CC.saved.locked and (GetString(SI_FURYSCOMMANDCENTER_UNLOCK_THE_STRIP))
+        or GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE),
         function()
         CC.saved.locked = not CC.saved.locked
         CC.ApplyStrip()
@@ -105,7 +106,8 @@ local function TileMenu(control, tile)
     if entry and entry.settings then
         Item(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_ADDON_SETTINGS), entry.name), entry.settings)
     end
-    if (CC.CountOf(tile)) > 0 then Item(GetString(SI_FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES), function() CC.HideUntilChanged(tile) end) end
+    if (CC.CountOf(tile)) > 0 then Item(GetString(SI_FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES), function() CC.HideUntilChanged(
+        tile) end) end
     Item(GetString(SI_FURYSCOMMANDCENTER_TAKE_THIS_TILE_OFF_THE_STRIP), function() CC.SetTileOn(tile, false) end)
     StripItems()
     ShowMenu(control)
@@ -188,7 +190,8 @@ local function HomeButton()
     end)
     button:SetHandler("OnMouseEnter", function(self)
         local lines = { VIOLET .. GetString(SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER),
-            GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_IT_RIGHT_CLICK), GetString(SI_FURYSCOMMANDCENTER_DRAG_THE_VIOLET_LINE_TO_MOVE) }
+            GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_IT_RIGHT_CLICK),
+                GetString(SI_FURYSCOMMANDCENTER_DRAG_THE_VIOLET_LINE_TO_MOVE) }
         -- The Command Center's own lines that need you (grouped strip), in words
         local builtin = BuiltinEntry()
         for _, line in ipairs(builtin and GroupLines(builtin) or {}) do
@@ -498,7 +501,8 @@ end
 local function FlyButtonEntered(self)
     local tile = self:GetParent().furyTile
     local tip = tile.action and tile.action.tip or CC.TileTip(tile)
-    T.ShowTipAt(self, (tip and tip ~= "") and tip or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_NAME), tile.name), LEFT, self, RIGHT,
+    T.ShowTipAt(self, (tip and tip ~= "") and tip or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_NAME), tile.name), LEFT, self,
+        RIGHT,
         8, 0)
 end
 
@@ -701,8 +705,13 @@ local function PaintInSteps()
             PaintWords()
             return false
         end
-        if button.furyTile then PaintTile(button) elseif button.furyGroup then PaintGroup(button)
-        elseif button.furyStealth then PaintStealth(button) end
+        if button.furyTile then
+            PaintTile(button)
+        elseif button.furyGroup then
+            PaintGroup(button)
+        elseif button.furyStealth then
+            PaintStealth(button)
+        end
         return true
     end)
 end

@@ -378,7 +378,8 @@ local function LayoutInbox()
     local clear = WINDOW_MANAGER:GetControlByName("FurysCommandCenterInboxClear")
         or SmallButton("FurysCommandCenterInboxClear", child, GetString(SI_FURYSCOMMANDCENTER_CLEAR_ALL),
             GetString(SI_FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX), function()
-            T.Confirm(GetString(SI_FURYSCOMMANDCENTER_CLEAR_THE_INBOX), GetString(SI_FURYSCOMMANDCENTER_REMOVE_EVERY_MESSAGE_FROM_THE_INBOX),
+            T.Confirm(GetString(SI_FURYSCOMMANDCENTER_CLEAR_THE_INBOX),
+                GetString(SI_FURYSCOMMANDCENTER_REMOVE_EVERY_MESSAGE_FROM_THE_INBOX),
                 GetString(SI_FURYSCOMMANDCENTER_CLEAR), function()
                 CC.ClearInbox()
                 CC.RefreshView()
