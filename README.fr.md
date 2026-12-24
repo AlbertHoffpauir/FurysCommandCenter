@@ -176,3 +176,7 @@ Tous gratuits sur ESOUI et dans Minion.
 Libre d'utilisation et de partage à des fins non commerciales sous la PolyForm Noncommercial License 1.0.0 (voir [LICENSE](LICENSE)). La vente, ou tout autre usage commercial, nécessite une licence séparée de l'auteur.
 
 Les rapports de bugs et les idées sont les bienvenus dans les issues ici.
+
+## Disclaimer
+
+This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates. The Elder Scrolls® and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries. All rights reserved.

@@ -176,3 +176,7 @@
 在 PolyForm Noncommercial License 1.0.0 下，可免费用于非商业目的并分享（见 [LICENSE](LICENSE)）。出售或任何其他商业用途需要作者另行授权。
 
 欢迎在这里的 Issues 中提交错误报告和想法。
+
+## Disclaimer
+
+This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates. The Elder Scrolls® and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries. All rights reserved.

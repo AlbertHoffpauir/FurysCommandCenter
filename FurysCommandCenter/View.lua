@@ -478,7 +478,7 @@ local function ShowTab(which)
     if which == "inbox" then
         LayoutInbox()   -- unread lines show in color this time, then count as read
         for _, item in ipairs(CC.InboxList()) do item.unread = nil end
-        if CC.RepaintHome then CC.RepaintHome() end
+        CC.RepaintHome()
     elseif which == "addons" then
         LayoutAddons()
     else

@@ -746,7 +746,7 @@ end
 
 function CC.Recount(id)
     CountAll(id)
-    if CC.RefreshView then CC.RefreshView() end
+    CC.RefreshView()
 end
 
 local StopCounting
@@ -964,13 +964,13 @@ function CC.Rebuild()
     if not strip then return end
     Layout()
     CC.ApplyStrip()
-    if CC.RefreshView then CC.RefreshView() end
+    CC.RefreshView()
 end
 
 function CC.SetStripShown(on)
     CC.saved.shown = on
     CC.ApplyStrip()
-    if CC.RefreshView then CC.RefreshView() end
+    CC.RefreshView()
     if on then
         CC.Chat(GetString(SI_FURYSCOMMANDCENTER_STRIP_ON_FURY_STRIP_HIDES_IT))
     else

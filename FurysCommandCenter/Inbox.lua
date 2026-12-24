@@ -51,7 +51,7 @@ function CC:Post(message)
     table.insert(box.list, 1, item)
     if message.open then opens[item.id] = message.open end
     Prune()
-    if CC.Recount then CC.Recount() end
+    CC.Recount()
 end
 
 -- In Stealth mode (LibFury), without the messages of the addons that hide in it.
@@ -76,14 +76,14 @@ end
 
 function CC.MarkAllRead()
     for _, item in ipairs(Saved().list) do item.unread = nil end
-    if CC.Recount then CC.Recount() end
+    CC.Recount()
 end
 
 function CC.ClearInbox()
     local box = Saved()
     box.list = {}
     opens = {}
-    if CC.Recount then CC.Recount() end
+    CC.Recount()
 end
 
 -- A click on a message: its own open function this session, else its addon's window.

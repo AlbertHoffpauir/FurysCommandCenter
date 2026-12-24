@@ -144,7 +144,7 @@ CC.timelines = timelines
 
 function CC:RegisterTimeline(source)
     timelines[source.id] = source
-    if CC.RefreshView then CC.RefreshView() end
+    CC.RefreshView()
 end
 
 -- Research on this character: read at most once a minute (a few hundred game calls).

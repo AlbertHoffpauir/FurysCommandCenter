@@ -5,7 +5,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.23.06"
+CC.version = "2026.12.23.07"
 
 -- What is registered
 local addons = {}      -- name -> { name, glyph, open, settings, about, order }
@@ -100,7 +100,7 @@ function CC:RegisterAddon(entry)
     addons[entry.name] = entry
     if old and old.fromMenu then entry.fromMenu = nil end
     ListsChanged()
-    if CC.Rebuild then CC.Rebuild() end
+    CC.Rebuild()
 end
 
 -- An addon can ask to sit below the others on the Addons tab (a helper or companion tool, say). Those
@@ -109,7 +109,7 @@ end
 local lastNames = {}
 function CC:AddonLast(name)
     lastNames[name] = true
-    if CC.RefreshView then CC.RefreshView() end
+    CC.RefreshView()
 end
 
 -- The addons in the Addons tab's order: A to Z, then the ones that asked to be last, A to Z.
@@ -132,7 +132,7 @@ end
 function CC:RegisterTile(tile)
     tiles[tile.id] = tile
     ListsChanged()
-    if CC.Rebuild then CC.Rebuild() end
+    CC.Rebuild()
 end
 
 -- An addon calls this when a tile's number changed, so it shows at once instead of at the next
@@ -144,7 +144,7 @@ function CC:Changed(id)
     elseif tiles[id] then
         counted[tiles[id]] = nil
     end
-    if CC.Recount then CC.Recount(id) end
+    CC.Recount(id)
 end
 
 -- The tiles on an addon's card: all of them, except on the Command Center's own card, which
@@ -193,7 +193,7 @@ function CC.HideUntilChanged(tile)
     CC.saved.snooze = CC.saved.snooze or {}
     CC.saved.snooze[tile.id] = n
     counted[tile] = nil
-    if CC.Recount then CC.Recount() end
+    CC.Recount()
 end
 
 -- How many tiles are hidden until they change.
@@ -206,7 +206,7 @@ end
 function CC.ShowHiddenTiles()
     CC.saved.snooze = nil
     counted = {}
-    if CC.Recount then CC.Recount() end
+    CC.Recount()
 end
 
 function CC.OpenTile(tile)
@@ -275,7 +275,7 @@ end
 
 function CC.SetTileOn(tile, on)
     CC.saved.tiles[tile.id] = on
-    if CC.Rebuild then CC.Rebuild() end
+    CC.Rebuild()
 end
 
 -- May this addon have a plain button on the strip? (All of them may, unless the player turned one
@@ -286,7 +286,7 @@ end
 
 function CC.SetLauncherOn(entry, on)
     CC.saved.hiddenAddons[entry.name] = (not on) or nil
-    if CC.Rebuild then CC.Rebuild() end
+    CC.Rebuild()
 end
 
 -- The other Fury addons in a window's title bar, the same call and options as Fury's Addons Menu's
@@ -468,7 +468,7 @@ local function OnActivated()
         ListsChanged()
         CC.LayoutTitleIcons()
         CC.Rebuild()
-        if CC.RefreshView then CC.RefreshView() end
+        CC.RefreshView()
     end)
     CC.StartStrip()
     -- On a new install the Start here walkthrough opens with the window the first time.
