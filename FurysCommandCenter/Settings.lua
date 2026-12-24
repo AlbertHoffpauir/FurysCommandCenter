@@ -300,14 +300,11 @@ end
 local function StepPick()
     local controls, builtin = {}, nil
     for _, entry in ipairs(CC.AddonList()) do
-        if entry.builtin then
-            builtin = entry
-        elseif not IsTest(entry.name) then
-            local list = CC.TileList(entry.name)
-            if #list > 0 then
-                controls[#controls + 1] = { type = "header", name = entry.name, sub = true }
-                for _, tile in ipairs(list) do controls[#controls + 1] = TileBox(tile) end
-            end
+        if entry.builtin then builtin = entry end
+        local list = not entry.builtin and not IsTest(entry.name) and CC.TileList(entry.name) or {}
+        if #list > 0 then
+            controls[#controls + 1] = { type = "header", name = entry.name, sub = true }
+            for _, tile in ipairs(list) do controls[#controls + 1] = TileBox(tile) end
         end
     end
     if builtin then

@@ -181,23 +181,21 @@ local function HomeButton()
         local lines = { VIOLET .. GetString(SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER), GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_IT_RIGHT_CLICK), GetString(SI_FURYSCOMMANDCENTER_DRAG_THE_VIOLET_LINE_TO_MOVE) }
         -- The Command Center's own lines that need you (grouped strip), in words
         local builtin = BuiltinEntry()
-        if builtin then
-            for _, line in ipairs(GroupLines(builtin)) do
-                if line.level ~= "good" then
-                    lines[#lines + 1] = CC.LEVEL[line.level].word .. ": " .. CC.TileLine(line.tile)
-                end
+        for _, line in ipairs(builtin and GroupLines(builtin) or {}) do
+            if line.level ~= "good" then
+                lines[#lines + 1] = CC.LEVEL[line.level].word .. ": " .. CC.TileLine(line.tile)
             end
         end
         local n = CC.UnreadCount()
         if n > 0 then
             lines[#lines + 1] = string.format(n == 1 and GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGE_IN_THE_INBOX) or GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGES_IN_THE_INBOX), n)
-            local shown = 0
-            for _, item in ipairs(CC.InboxList()) do
-                if item.unread then
-                    shown = shown + 1
-                    if shown > 5 then lines[#lines + 1] = "..."; break end
-                    lines[#lines + 1] = item.text
-                end
+        end
+        local shown = 0
+        for _, item in ipairs(n > 0 and CC.InboxList() or {}) do
+            if item.unread then
+                shown = shown + 1
+                if shown > 5 then lines[#lines + 1] = "..."; break end
+                lines[#lines + 1] = item.text
             end
         end
         ShowTip(self, table.concat(lines, "\n"))
@@ -343,12 +341,10 @@ GroupCount = function(entry)
     local list = CC.CardTiles(entry)
     for i = 1, #list do
         local n, level = CC.CountOf(list[i])
-        if n > 0 then
-            level = CC.LEVEL[level] and level or "warn"
-            if level ~= "good" then
-                count = count + 1
-                if not worst or CC.LEVEL[level].rank > CC.LEVEL[worst].rank then worst = level end
-            end
+        level = CC.LEVEL[level] and level or "warn"
+        if n > 0 and level ~= "good" then
+            count = count + 1
+            if not worst or CC.LEVEL[level].rank > CC.LEVEL[worst].rank then worst = level end
         end
     end
     return count, worst
@@ -691,6 +687,12 @@ end
 
 -- Counts the tiles on the strip. Returns true when a tile went from something to nothing (or
 -- back) while quiet tiles are hidden, so the strip has to be laid out again.
+-- A tile with no visible button on the strip (quiet tiles hide while they have nothing).
+local function OffStrip(tile)
+    local button = buttons[TileKey(tile.id)]
+    return not (button and not button:IsHidden())
+end
+
 local function CountAll(onlyId)
     if not strip or stepping then return end
     if buttons.home then PaintHome(buttons.home) end
@@ -708,10 +710,8 @@ local function CountAll(onlyId)
     if CC.saved.quiet and not CC.saved.grouped and not relayout then   -- one icon per addon has no tile buttons to bring back
         -- a hidden quiet tile may have something now
         for _, tile in ipairs(CC.TileList()) do
-            if CC.TileOn(tile) and (onlyId == nil or tile.id == onlyId) then
-                local button = buttons[TileKey(tile.id)]
-                if not (button and not button:IsHidden()) and CC.CountOf(tile) > 0 then relayout = true end
-            end
+            local mine = CC.TileOn(tile) and (onlyId == nil or tile.id == onlyId)
+            if mine and OffStrip(tile) and CC.CountOf(tile) > 0 then relayout = true end
         end
     end
     if relayout then Layout() end
@@ -769,12 +769,10 @@ local function PassStep()
         while done < PASS_STEP and h.i < #h.tiles do
             h.i = h.i + 1
             local tile = h.tiles[h.i]
-            if CC.TileOn(tile) then
-                local button = buttons[TileKey(tile.id)]
-                if not (button and not button:IsHidden()) then
-                    if CC.CountOf(tile) > 0 then pass.relayout = true end
-                    done = done + 1
-                end
+            if CC.TileOn(tile) and OffStrip(tile) then
+                local has = CC.CountOf(tile) > 0
+                pass.relayout = pass.relayout or has
+                done = done + 1
             end
         end
         if h.i < #h.tiles and not pass.relayout then return end

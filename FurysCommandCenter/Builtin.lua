@@ -46,12 +46,10 @@ local function RepairCount()
     local n, lowest = 0, 100
     for i = 1, #WORN_ARMOR do
         local slot = WORN_ARMOR[i]
-        if DoesItemHaveDurability(BAG_WORN, slot) then
-            local condition = GetItemCondition(BAG_WORN, slot)
-            if condition <= LOW_REPAIR then
-                n = n + 1
-                if condition < lowest then lowest = condition end
-            end
+        local condition = DoesItemHaveDurability(BAG_WORN, slot) and GetItemCondition(BAG_WORN, slot)
+        if condition and condition <= LOW_REPAIR then
+            n = n + 1
+            if condition < lowest then lowest = condition end
         end
     end
     return n, lowest
@@ -83,11 +81,9 @@ local function LowCharge()
     for _, slot in ipairs(WEAPONS) do
         if IsItemChargeable(BAG_WORN, slot) then
             local charges, most = GetChargeInfoForItem(BAG_WORN, slot)
-            if most and most > 0 then
-                local percent = math.floor(charges * 100 / most)
-                if percent <= LOW_CHARGE then
-                    list[#list + 1] = { name = zo_strformat("<<1>>", GetItemName(BAG_WORN, slot)), percent = percent }
-                end
+            local percent = most and most > 0 and math.floor(charges * 100 / most)
+            if percent and percent <= LOW_CHARGE then
+                list[#list + 1] = { name = zo_strformat("<<1>>", GetItemName(BAG_WORN, slot)), percent = percent }
             end
         end
     end

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.05
+- Nothing changes in game. Nine functions that nested four or five levels deep were untangled so the code is easier to read.
+
 ## 2026.12.23.04
 - Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
 

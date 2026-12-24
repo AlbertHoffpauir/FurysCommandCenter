@@ -146,21 +146,25 @@ local RESEARCH_EVERY = 60
 local CRAFTS = { CRAFTING_TYPE_BLACKSMITHING, CRAFTING_TYPE_CLOTHIER, CRAFTING_TYPE_WOODWORKING, CRAFTING_TYPE_JEWELRYCRAFTING }
 local research = { at = 0, list = {} }
 
+local function ResearchLine(list, craft, line, now)
+    local lineName, _, numTraits = GetSmithingResearchLineInfo(craft, line)
+    for trait = 1, numTraits do
+        local _, remaining = GetSmithingResearchLineTraitTimes(craft, line, trait)
+        if remaining and remaining > 0 then
+            local traitType = GetSmithingResearchLineTraitInfo(craft, line, trait)
+            list[#list + 1] = { at = now + remaining,
+                text = zo_strformat(GetString(SI_FURYSCOMMANDCENTER_RESEARCH_DONE_LINE), lineName),
+                sub = T.Scrub(zo_strformat("<<C:1>>", GetString("SI_ITEMTRAITTYPE", traitType)) .. ", " .. zo_strformat("<<1>>", GetUnitName("player"))) }
+        end
+    end
+end
+
 local function Research(now)
     if now - research.at < RESEARCH_EVERY then return research.list end
     local list = {}
     for _, craft in ipairs(CRAFTS) do
         for line = 1, GetNumSmithingResearchLines(craft) do
-            local lineName, _, numTraits = GetSmithingResearchLineInfo(craft, line)
-            for trait = 1, numTraits do
-                local _, remaining = GetSmithingResearchLineTraitTimes(craft, line, trait)
-                if remaining and remaining > 0 then
-                    local traitType = GetSmithingResearchLineTraitInfo(craft, line, trait)
-                    list[#list + 1] = { at = now + remaining,
-                        text = zo_strformat(GetString(SI_FURYSCOMMANDCENTER_RESEARCH_DONE_LINE), lineName),
-                        sub = T.Scrub(zo_strformat("<<C:1>>", GetString("SI_ITEMTRAITTYPE", traitType)) .. ", " .. zo_strformat("<<1>>", GetUnitName("player"))) }
-                end
-            end
+            ResearchLine(list, craft, line, now)
         end
     end
     research.at, research.list = now, list
@@ -193,12 +197,10 @@ function CC.BridgeTimeline()
     for _, source in pairs(timelines) do
         -- Not the addons that hide in Stealth mode
         local items = not CC.Hidden(source.addon) and source.list()
-        if type(items) == "table" then
-            for _, item in ipairs(items) do
-                if type(item) == "table" and type(item.at) == "number" and item.text then
-                    list[#list + 1] = { at = item.at, text = T.Scrub(item.text), open = item.open,
-                        sub = T.Scrub(item.sub and (source.addon .. ", " .. item.sub) or source.addon) }
-                end
+        for _, item in ipairs(type(items) == "table" and items or {}) do
+            if type(item) == "table" and type(item.at) == "number" and item.text then
+                list[#list + 1] = { at = item.at, text = T.Scrub(item.text), open = item.open,
+                    sub = T.Scrub(item.sub and (source.addon .. ", " .. item.sub) or source.addon) }
             end
         end
     end
