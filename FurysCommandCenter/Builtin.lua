@@ -110,7 +110,8 @@ local function NearCap()
         local most = GetMaxPossibleCurrency(currency, where)
         local have = GetCurrencyAmount(currency, where)
         if most > 0 and have >= most * NEAR_CAP then
-            list[#list + 1] = { name = zo_strformat("<<C:1>>", GetCurrencyName(currency, false, false)), have = have, most = most, full = have >= most }
+            list[#list + 1] = { name = zo_strformat("<<C:1>>", GetCurrencyName(currency, false, false)), have = have, most = most,
+                full = have >= most }
         end
     end
     return list
@@ -156,11 +157,15 @@ local function Tiles()
         line = function()
             local n = RepairCount()
             if n == 0 then return GetString(SI_FURYSCOMMANDCENTER_GEAR_IN_GOOD_REPAIR) end
-            return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_PIECE_AT_OR_LESS), GetString(SI_FURYSCOMMANDCENTER_N_PIECES_AT_OR_LESS)), n, LOW_REPAIR)
+            return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_PIECE_AT_OR_LESS),
+                    GetString(SI_FURYSCOMMANDCENTER_N_PIECES_AT_OR_LESS)),
+                n, LOW_REPAIR)
         end,
         tip = function()
             local worn = NeedRepair()
-            if #worn == 0 then return string.format(GetString(SI_FURYSCOMMANDCENTER_WORN_ARMOR_AT_CONDITION_OR_LESS), LOW_REPAIR) end
+            if #worn == 0 then
+                return string.format(GetString(SI_FURYSCOMMANDCENTER_WORN_ARMOR_AT_CONDITION_OR_LESS), LOW_REPAIR)
+            end
             local lines = { GetString(SI_FURYSCOMMANDCENTER_NEEDS_REPAIR) }
             for _, item in ipairs(worn) do lines[#lines + 1] = string.format("%s: %d%%", item.name, item.condition) end
             return table.concat(lines, "\n")
@@ -179,11 +184,15 @@ local function Tiles()
         line = function()
             local n = ChargeCount()
             if n == 0 then return GetString(SI_FURYSCOMMANDCENTER_WEAPONS_CHARGED) end
-            return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_WEAPON_AT_CHARGE_OR_LESS), GetString(SI_FURYSCOMMANDCENTER_N_WEAPONS_AT_CHARGE_OR_LESS)), n, LOW_CHARGE)
+            return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_WEAPON_AT_CHARGE_OR_LESS),
+                    GetString(SI_FURYSCOMMANDCENTER_N_WEAPONS_AT_CHARGE_OR_LESS)),
+                n, LOW_CHARGE)
         end,
         tip = function()
             local low = LowCharge()
-            if #low == 0 then return string.format(GetString(SI_FURYSCOMMANDCENTER_WEAPON_ENCHANTMENTS_AT_CHARGE_OR_LESS), LOW_CHARGE) end
+            if #low == 0 then
+                return string.format(GetString(SI_FURYSCOMMANDCENTER_WEAPON_ENCHANTMENTS_AT_CHARGE_OR_LESS), LOW_CHARGE)
+            end
             local lines = { GetString(SI_FURYSCOMMANDCENTER_CHARGE_LOW) }
             for _, item in ipairs(low) do lines[#lines + 1] = string.format("%s: %d%%", item.name, item.percent) end
             lines[#lines + 1] = GetString(SI_FURYSCOMMANDCENTER_RECHARGE_WITH_A_SOUL_GEM_FROM)
@@ -199,7 +208,8 @@ local function Tiles()
         line = function()
             local n = GetNumUnreadMail()
             if n == 0 then return GetString(SI_FURYSCOMMANDCENTER_NO_UNREAD_MAIL) end
-            return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MAIL), GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MAILS)), n)
+            return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MAIL), GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MAILS)),
+                n)
         end,
         tip = GetString(SI_FURYSCOMMANDCENTER_MAIL_YOU_HAVEN_T_OPENED_YET),
         open = OpenScene("mailInbox"),
@@ -223,7 +233,8 @@ local function Tiles()
             return table.concat(parts, "; ")
         end,
         tip = function()
-            return zo_strformat(GetString(SI_FURYSCOMMANDCENTER_CAP_TIP), GetCurrencyName(CAPPED[1], false, true), GetCurrencyName(CAPPED[2], false, true))
+            return zo_strformat(GetString(SI_FURYSCOMMANDCENTER_CAP_TIP), GetCurrencyName(CAPPED[1], false, true),
+                GetCurrencyName(CAPPED[2], false, true))
         end,
         open = OpenScene("inventory"),
     }
@@ -233,7 +244,8 @@ local function Tiles()
             id = "FurysCommandCenter.riding", name = GetString(SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY), order = 60,
             glyph = "EsoUI/Art/Collections/Random_AnyMount.dds",
             count = function() return RidingReady() and 1 or 0, "warn" end,
-            line = function() return RidingReady() and (GetString(SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY)) or GetString(SI_FURYSCOMMANDCENTER_NO_RIDING_LESSON_YET) end,
+            line = function() return RidingReady() and (GetString(SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY))
+                or GetString(SI_FURYSCOMMANDCENTER_NO_RIDING_LESSON_YET) end,
             tip = GetString(SI_FURYSCOMMANDCENTER_THIS_CHARACTER_CAN_TAKE_ITS_NEXT),
         }
         list[#list + 1] = {
@@ -243,7 +255,9 @@ local function Tiles()
             line = function()
                 local n = GetAvailableSkillPoints()
                 if n == 0 then return GetString(SI_FURYSCOMMANDCENTER_EVERY_SKILL_POINT_SPENT) end
-                return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_SKILL_POINT_TO_SPEND), GetString(SI_FURYSCOMMANDCENTER_N_SKILL_POINTS_TO_SPEND)), n)
+                return string.format(Plural(n, GetString(SI_FURYSCOMMANDCENTER_N_SKILL_POINT_TO_SPEND),
+                        GetString(SI_FURYSCOMMANDCENTER_N_SKILL_POINTS_TO_SPEND)),
+                    n)
             end,
             tip = GetString(SI_FURYSCOMMANDCENTER_SKILL_POINTS_THIS_CHARACTER_HASN_T),
             open = OpenScene("skills"),

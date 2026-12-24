@@ -84,12 +84,18 @@ function CC.BridgeVitals()
     return {
         -- ••• in Stealth mode (LibFury)
         { GetString(SI_GAMEPAD_INVENTORY_AVAILABLE_FUNDS), T.Secret(T.Num(carried + banked)),
-          zo_strformat(GetString(SI_FURYSCOMMANDCENTER_GOLD_ON_THIS_CHARACTER_AND_IN_YOUR_BANK), T.Secret(T.Num(carried)), T.Secret(T.Num(banked))) },
-        { GetString(SI_FURYSCOMMANDCENTER_BAG), zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_OF_N), tostring(bagUsed), tostring(bagSize)), GetString(SI_FURYSCOMMANDCENTER_BAG_SLOTS_USED_ON_THIS_CHARACTER) },
-        { GetString(SI_BAG2), zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_OF_N), tostring(bankUsed), tostring(bankSize)), GetString(SI_FURYSCOMMANDCENTER_BANK_SLOTS_USED_ON_THIS_ACCOUNT) },
-        { GetString(SI_FURYSCOMMANDCENTER_DAILY_RESET_IN), CC.Span(NextDailyReset(now) - now), GetString(SI_FURYSCOMMANDCENTER_TIME_UNTIL_WRITS_DAILY_QUESTS_AND) },
-        { GetString(SI_FURYSCOMMANDCENTER_WEEKLY_RESET_IN), weekly > 0 and CC.Span(weekly) or "-", GetString(SI_FURYSCOMMANDCENTER_TIME_UNTIL_THE_WEEKLY_ENDEAVORS_START) },
-        { GetString(SI_FURYSCOMMANDCENTER_TRADER_CHANGE_IN), trader > now and CC.Span(trader - now) or "-", GetString(SI_FURYSCOMMANDCENTER_TIME_UNTIL_THE_GUILD_TRADERS_CHANGE) },
+          zo_strformat(GetString(SI_FURYSCOMMANDCENTER_GOLD_ON_THIS_CHARACTER_AND_IN_YOUR_BANK), T.Secret(T.Num(carried)),
+              T.Secret(T.Num(banked))) },
+        { GetString(SI_FURYSCOMMANDCENTER_BAG), zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_OF_N), tostring(bagUsed), tostring(bagSize)),
+            GetString(SI_FURYSCOMMANDCENTER_BAG_SLOTS_USED_ON_THIS_CHARACTER) },
+        { GetString(SI_BAG2), zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_OF_N), tostring(bankUsed), tostring(bankSize)),
+            GetString(SI_FURYSCOMMANDCENTER_BANK_SLOTS_USED_ON_THIS_ACCOUNT) },
+        { GetString(SI_FURYSCOMMANDCENTER_DAILY_RESET_IN), CC.Span(NextDailyReset(now) - now),
+            GetString(SI_FURYSCOMMANDCENTER_TIME_UNTIL_WRITS_DAILY_QUESTS_AND) },
+        { GetString(SI_FURYSCOMMANDCENTER_WEEKLY_RESET_IN), weekly > 0 and CC.Span(weekly) or "-",
+            GetString(SI_FURYSCOMMANDCENTER_TIME_UNTIL_THE_WEEKLY_ENDEAVORS_START) },
+        { GetString(SI_FURYSCOMMANDCENTER_TRADER_CHANGE_IN), trader > now and CC.Span(trader - now) or "-",
+            GetString(SI_FURYSCOMMANDCENTER_TIME_UNTIL_THE_GUILD_TRADERS_CHANGE) },
     }
 end
 
@@ -154,7 +160,8 @@ local function ResearchLine(list, craft, line, now)
             local traitType = GetSmithingResearchLineTraitInfo(craft, line, trait)
             list[#list + 1] = { at = now + remaining,
                 text = zo_strformat(GetString(SI_FURYSCOMMANDCENTER_RESEARCH_DONE_LINE), lineName),
-                sub = T.Scrub(zo_strformat("<<C:1>>", GetString("SI_ITEMTRAITTYPE", traitType)) .. ", " .. zo_strformat("<<1>>", GetUnitName("player"))) }
+                sub = T.Scrub(zo_strformat("<<C:1>>", GetString("SI_ITEMTRAITTYPE", traitType)) .. ", "
+                    .. zo_strformat("<<1>>", GetUnitName("player"))) }
         end
     end
 end
@@ -173,17 +180,24 @@ end
 
 local function BuiltinTimeline(now)
     local list = {}
-    list[#list + 1] = { at = NextDailyReset(now), text = GetString(SI_FURYSCOMMANDCENTER_DAILY_RESET), sub = GetString(SI_FURYSCOMMANDCENTER_WRITS_DAILY_QUESTS_DAILY_ENDEAVORS) }
+    list[#list + 1] = { at = NextDailyReset(now), text = GetString(SI_FURYSCOMMANDCENTER_DAILY_RESET),
+        sub = GetString(SI_FURYSCOMMANDCENTER_WRITS_DAILY_QUESTS_DAILY_ENDEAVORS) }
     local weekly = WeeklyLeft()
-    if weekly > 0 then list[#list + 1] = { at = now + weekly, text = GetString(SI_FURYSCOMMANDCENTER_WEEKLY_RESET), sub = GetString(SI_FURYSCOMMANDCENTER_WEEKLY_ENDEAVORS) } end
+    if weekly > 0 then
+        list[#list + 1] = { at = now + weekly, text = GetString(SI_FURYSCOMMANDCENTER_WEEKLY_RESET),
+            sub = GetString(SI_FURYSCOMMANDCENTER_WEEKLY_ENDEAVORS) }
+    end
     local trader = NextTraderChange()
-    if trader > now then list[#list + 1] = { at = trader, text = GetString(SI_FURYSCOMMANDCENTER_GUILD_TRADERS_CHANGE) } end
+    if trader > now then
+        list[#list + 1] = { at = trader, text = GetString(SI_FURYSCOMMANDCENTER_GUILD_TRADERS_CHANGE) }
+    end
     -- Fury's Character Toolset (was Character Tracker) lists research and riding for every character;
     -- without it, the character you are on.
     if not FurysCharacterTracker then
         local riding = GetTimeUntilCanBeTrained()
         if riding > 0 then
-            list[#list + 1] = { at = now + zo_floor(riding / 1000), text = GetString(SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY), sub = T.Scrub(zo_strformat("<<1>>", GetUnitName("player"))) }
+            list[#list + 1] = { at = now + zo_floor(riding / 1000), text = GetString(SI_FURYSCOMMANDCENTER_RIDING_LESSON_READY),
+                sub = T.Scrub(zo_strformat("<<1>>", GetUnitName("player"))) }
         end
         for _, item in ipairs(Research(now)) do list[#list + 1] = item end
     end
@@ -241,12 +255,18 @@ function CC.BridgeSince()
             if item.level == "bad" then urgent = urgent + 1 end
         end
     end
-    if new == 0 then return zo_strformat(GetString(SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_NOTHING_NEW), ago) end
+    if new == 0 then
+        return zo_strformat(GetString(SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_NOTHING_NEW), ago)
+    end
     -- one whole sentence for each case, so translators see it all (urgent is never more than new)
     if new == 1 then
-        return zo_strformat(GetString(urgent > 0 and SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE_1_URGENT or SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE), ago)
+        return zo_strformat(GetString(urgent > 0 and SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE_1_URGENT
+                or SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_1_NEW_MESSAGE),
+            ago)
     end
-    return zo_strformat(GetString(urgent > 0 and SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES_N_URGENT or SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES), ago, tostring(new), tostring(urgent))
+    return zo_strformat(GetString(urgent > 0 and SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES_N_URGENT
+            or SI_FURYSCOMMANDCENTER_SINCE_YOU_LAST_LOOKED_N_NEW_MESSAGES),
+        ago, tostring(new), tostring(urgent))
 end
 
 -- The tab
@@ -323,14 +343,17 @@ local function NeedMouseUp(self, button, upInside)
     ClearMenu()
     AddMenuItem(GetString(SI_FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES), function() CC.HideUntilChanged(tile) end)
     local hidden = CC.HiddenCount()
-    if hidden > 0 then AddMenuItem(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES), hidden), CC.ShowHiddenTiles) end
+    if hidden > 0 then
+        AddMenuItem(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES), hidden), CC.ShowHiddenTiles)
+    end
     ShowMenu(self)
 end
 
 local function NeedEntered(self)
     local tile = self.furyTile
     local tip = CC.TileTip(tile)
-    T.ShowTip(self, tile.addon .. "\n" .. self.furyLine .. (tip and tip ~= "" and ("\n" .. tip) or "") .. "\n" .. LEVEL[self.furyLevel].tip .. GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN) .. "\n" .. GetString(SI_FURYSCOMMANDCENTER_RIGHT_CLICK_HIDE_UNTIL_IT_CHANGES))
+    T.ShowTip(self, tile.addon .. "\n" .. self.furyLine .. (tip and tip ~= "" and ("\n" .. tip) or "") .. "\n" .. LEVEL[self.furyLevel].tip
+        .. GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN) .. "\n" .. GetString(SI_FURYSCOMMANDCENTER_RIGHT_CLICK_HIDE_UNTIL_IT_CHANGES))
 end
 
 local function ButtonEntered(self)
@@ -376,7 +399,8 @@ local function UpClicked(self)
 end
 
 local function UpEntered(self)
-    T.ShowTip(self, self.furyLine .. "\n" .. T.DateTime(self.furyAt) .. (self.furyOpen and (GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN)) or ""))
+    T.ShowTip(self, self.furyLine .. "\n" .. T.DateTime(self.furyAt)
+        .. (self.furyOpen and (GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN)) or ""))
 end
 
 local function UpRow(i)
@@ -461,7 +485,9 @@ local function Paint()
     local used = #needs > shown and (shown + 1) or zo_max(shown, 1)   -- lines taken by the list (or by "All clear")
     local noteShown = zo_min(#notes, zo_max(0, fits - used))
     if #notes > noteShown and noteShown > 0 then noteShown = noteShown - 1 end
-    Set(needCount, #needs == 0 and "" or (#needs == 1 and (GetString(SI_FURYSCOMMANDCENTER_N1_THING)) or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_THINGS_MOST_URGENT_FIRST), tostring(#needs))))
+    Set(needCount, #needs == 0 and ""
+        or (#needs == 1 and (GetString(SI_FURYSCOMMANDCENTER_N1_THING))
+            or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_THINGS_MOST_URGENT_FIRST), tostring(#needs))))
     needNone:SetHidden(#needs > 0)
     needNone:ClearAnchors()
     needNone:SetAnchor(TOPLEFT, body, TOPLEFT, 0, listTop + 4)
@@ -507,7 +533,10 @@ local function Paint()
         else
             noteMore:SetAnchor(TOPLEFT, body, TOPLEFT, 76, noteTop + NOTE_HEAD - 6 + noteShown * NEED_ROW + 4)
         end
-        Set(noteMore, zo_strformat(GetString(noteShown == 0 and SI_FURYSCOMMANDCENTER_N_MORE_ON_THE_ADDONS_TAB or SI_FURYSCOMMANDCENTER_AND_N_MORE_ON_THE_ADDONS_TAB), tostring(#notes - noteShown)))
+        Set(noteMore,
+            zo_strformat(GetString(noteShown == 0 and SI_FURYSCOMMANDCENTER_N_MORE_ON_THE_ADDONS_TAB
+                    or SI_FURYSCOMMANDCENTER_AND_N_MORE_ON_THE_ADDONS_TAB),
+                tostring(#notes - noteShown)))
     end
     for i = shown + noteShown + 1, #needRows do needRows[i]:SetHidden(true) end
 

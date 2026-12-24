@@ -5,7 +5,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.23.05"
+CC.version = "2026.12.23.06"
 
 -- What is registered
 local addons = {}      -- name -> { name, glyph, open, settings, about, order }
@@ -66,7 +66,9 @@ end
 local function BuildTileList(addonName)
     local list = {}
     for _, tile in pairs(tiles) do
-        if (addonName == nil or tile.addon == addonName) and not CC.Hidden(tile.addon) then list[#list + 1] = tile end
+        if (addonName == nil or tile.addon == addonName) and not CC.Hidden(tile.addon) then
+            list[#list + 1] = tile
+        end
     end
     if addonName ~= nil then return SortByOrder(list) end
     -- every tile: grouped by addon, the addons by name

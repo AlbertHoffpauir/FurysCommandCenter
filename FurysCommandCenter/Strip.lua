@@ -53,22 +53,27 @@ end
 local function StripItems()
     Item("Fury's Command Center", function() CC.OpenView("addons") end)
     Item(GetString(SI_FURYSCOMMANDCENTER_STRIP_AND_TILE_SETTINGS), function() CC.OpenSettings() end)
-    Item(CC.saved.locked and (GetString(SI_FURYSCOMMANDCENTER_UNLOCK_THE_STRIP)) or GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE), function()
+    Item(CC.saved.locked and (GetString(SI_FURYSCOMMANDCENTER_UNLOCK_THE_STRIP)) or GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE),
+        function()
         CC.saved.locked = not CC.saved.locked
         CC.ApplyStrip()
     end)
-    Item(CC.saved.grouped and (GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_TILE)) or GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON), function()
+    Item(CC.saved.grouped and (GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_TILE)) or GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON),
+        function()
         CC.saved.grouped = not CC.saved.grouped
         CC.Rebuild()
     end)
-    Item(CC.saved.across and (GetString(SI_FURYSCOMMANDCENTER_MAKE_IT_A_COLUMN)) or GetString(SI_FURYSCOMMANDCENTER_MAKE_IT_A_ROW), function()
+    Item(CC.saved.across and (GetString(SI_FURYSCOMMANDCENTER_MAKE_IT_A_COLUMN)) or GetString(SI_FURYSCOMMANDCENTER_MAKE_IT_A_ROW),
+        function()
         CC.saved.across = not CC.saved.across
         CC.Rebuild()
     end)
     Item(GetString(SI_FURYSCOMMANDCENTER_HIDE_THE_STRIP_FURY_STRIP_BRINGS), function() CC.SetStripShown(false) end)
     -- The tiles hidden until they change come back from here
     local hidden = CC.HiddenCount()
-    if hidden > 0 then Item(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES), hidden), CC.ShowHiddenTiles) end
+    if hidden > 0 then
+        Item(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES), hidden), CC.ShowHiddenTiles)
+    end
 end
 
 local function AddonMenu(control, entry)
@@ -78,7 +83,9 @@ local function AddonMenu(control, entry)
     if entry.menu then
         for _, item in ipairs(entry.menu()) do Item(item[1], item[2]) end
     end
-    if entry.settings then Item(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_ADDON_SETTINGS), entry.name), entry.settings) end
+    if entry.settings then
+        Item(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_ADDON_SETTINGS), entry.name), entry.settings)
+    end
     Item(GetString(SI_FURYSCOMMANDCENTER_TAKE_THIS_BUTTON_OFF_THE_STRIP), function() CC.SetLauncherOn(entry, false) end)
     StripItems()
     ShowMenu(control)
@@ -95,7 +102,9 @@ local function TileMenu(control, tile)
     if entry and entry.menu and entry.menu ~= tile.menu then
         for _, item in ipairs(entry.menu()) do Item(item[1], item[2]) end
     end
-    if entry and entry.settings then Item(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_ADDON_SETTINGS), entry.name), entry.settings) end
+    if entry and entry.settings then
+        Item(zo_strformat(GetString(SI_FURYSCOMMANDCENTER_ADDON_SETTINGS), entry.name), entry.settings)
+    end
     if (CC.CountOf(tile)) > 0 then Item(GetString(SI_FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES), function() CC.HideUntilChanged(tile) end) end
     Item(GetString(SI_FURYSCOMMANDCENTER_TAKE_THIS_TILE_OFF_THE_STRIP), function() CC.SetTileOn(tile, false) end)
     StripItems()
@@ -178,7 +187,8 @@ local function HomeButton()
         end
     end)
     button:SetHandler("OnMouseEnter", function(self)
-        local lines = { VIOLET .. GetString(SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER), GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_IT_RIGHT_CLICK), GetString(SI_FURYSCOMMANDCENTER_DRAG_THE_VIOLET_LINE_TO_MOVE) }
+        local lines = { VIOLET .. GetString(SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER),
+            GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_IT_RIGHT_CLICK), GetString(SI_FURYSCOMMANDCENTER_DRAG_THE_VIOLET_LINE_TO_MOVE) }
         -- The Command Center's own lines that need you (grouped strip), in words
         local builtin = BuiltinEntry()
         for _, line in ipairs(builtin and GroupLines(builtin) or {}) do
@@ -188,7 +198,8 @@ local function HomeButton()
         end
         local n = CC.UnreadCount()
         if n > 0 then
-            lines[#lines + 1] = string.format(n == 1 and GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGE_IN_THE_INBOX) or GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGES_IN_THE_INBOX), n)
+            lines[#lines + 1] = string.format(n == 1 and GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGE_IN_THE_INBOX)
+                or GetString(SI_FURYSCOMMANDCENTER_N_UNREAD_MESSAGES_IN_THE_INBOX), n)
         end
         local shown = 0
         for _, item in ipairs(n > 0 and CC.InboxList() or {}) do
@@ -210,8 +221,12 @@ end
 local function ClickHint(entry)
     -- An addon with its own menu choices gets the menu on right-click (settings are in it) Shorter
     -- words
-    if entry and entry.menu then return GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_2) end
-    if entry and entry.settings then return GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_3) end
+    if entry and entry.menu then
+        return GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_2)
+    end
+    if entry and entry.settings then
+        return GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_3)
+    end
     return GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_OPENS_RIGHT_CLICK_FOR_2)
 end
 
@@ -255,7 +270,8 @@ end
 
 local function StealthTip(self)
     local on = LibFury:IsStealth()
-    ShowTip(self, VIOLET .. (on and (GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE_IS_ON)) or GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE)) .. "|r\n" ..
+    ShowTip(self, VIOLET .. (on and (GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE_IS_ON)) or GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE))
+        .. "|r\n" ..
         (on and (GetString(SI_FURYSCOMMANDCENTER_HIDDEN_ACCOUNTS_GOLD_AMOUNTS_AND_YOUR))
              or GetString(SI_FURYSCOMMANDCENTER_LEFT_CLICK_TO_HIDE_HIDDEN_ACCOUNTS)) ..
         GetString(SI_FURYSCOMMANDCENTER_RIGHT_CLICK_FOR_THE_STRIP_S))
@@ -482,7 +498,8 @@ end
 local function FlyButtonEntered(self)
     local tile = self:GetParent().furyTile
     local tip = tile.action and tile.action.tip or CC.TileTip(tile)
-    T.ShowTipAt(self, (tip and tip ~= "") and tip or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_NAME), tile.name), LEFT, self, RIGHT, 8, 0)
+    T.ShowTipAt(self, (tip and tip ~= "") and tip or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_NAME), tile.name), LEFT, self, RIGHT,
+        8, 0)
 end
 
 local function FlyRow(i)
@@ -547,7 +564,8 @@ local function FillFlyout(entry)
     local needs, worst = GroupCount(entry)
     fly.furyName:SetText(entry.name)
     if needs > 0 then
-        fly.furyState:SetText(needs == 1 and (GetString(SI_FURYSCOMMANDCENTER_N1_NEEDS_YOU)) or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_NEED_YOU), tostring(needs)))
+        fly.furyState:SetText(needs == 1 and (GetString(SI_FURYSCOMMANDCENTER_N1_NEEDS_YOU))
+            or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_NEED_YOU), tostring(needs)))
         T.Paint(fly.furyState, LEVEL_COLOR[worst] or T.WARN)
     else
         fly.furyState:SetText(#CC.CardTiles(entry) > 0 and (GetString(SI_FURYSCOMMANDCENTER_ALL_CLEAR)) or "")
@@ -572,7 +590,9 @@ local function FillFlyout(entry)
         end
     end
     local hint = ClickHint(entry)
-    if #lines > shown then hint = zo_strformat(GetString(SI_FURYSCOMMANDCENTER_AND_N_MORE_IN_THE_COMMAND_CENTER_WINDOW), tostring(#lines - shown), hint) end
+    if #lines > shown then
+        hint = zo_strformat(GetString(SI_FURYSCOMMANDCENTER_AND_N_MORE_IN_THE_COMMAND_CENTER_WINDOW), tostring(#lines - shown), hint)
+    end
     fly.furyFoot:SetText(hint)
     fly:SetHeight(40 + shown * FLY_ROW + 10 + fly.furyFoot:GetTextHeight() + 8)
 end
@@ -591,7 +611,9 @@ local function ShowFlyout(button)
     fly:SetHidden(false)
     -- it stays while the cursor is on the icon or on the list (the small gap between them counts)
     EVENT_MANAGER:RegisterForUpdate("FurysCommandCenterFly", 150, function()
-        if not flyOwner or strip:IsHidden() or flyOwner:IsHidden() or not (Over(flyOwner, 8) or Over(fly, 8)) then HideFlyout() end
+        if not flyOwner or strip:IsHidden() or flyOwner:IsHidden() or not (Over(flyOwner, 8) or Over(fly, 8)) then
+            HideFlyout()
+        end
     end)
 end
 
@@ -832,7 +854,9 @@ Layout = function()
         local has = #CC.CardTiles(entry) > 0
         -- Not the Command Center's own card: its lines count on the home icon instead, so the Command
         -- Center has one icon on the strip, the first one
-        if not entry.builtin and (has or CC.LauncherOn(entry)) then shownList[#shownList + 1] = GroupButton(entry) end
+        if not entry.builtin and (has or CC.LauncherOn(entry)) then
+            shownList[#shownList + 1] = GroupButton(entry)
+        end
     end
     -- each addon by name: its tiles on the strip, which are its way in, or else its plain button
     for _, entry in ipairs(grouped and {} or CC.AddonList()) do
@@ -844,7 +868,9 @@ Layout = function()
             end
         end
         -- (the Command Center's own card has the home icon already, so no plain button)
-        if not any and CC.LauncherOn(entry) and not entry.builtin then shownList[#shownList + 1] = AddonButton(entry) end
+        if not any and CC.LauncherOn(entry) and not entry.builtin then
+            shownList[#shownList + 1] = AddonButton(entry)
+        end
     end
     local hasTiles = #shownList >= firstTile
 

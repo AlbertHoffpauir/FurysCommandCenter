@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.06
+- Code tidy only: long lines wrapped and crammed lines opened up. Line breaks only; the compiled code is the same. Nothing changes in game.
+
 ## 2026.12.23.05
 - Nothing changes in game. Nine functions that nested four or five levels deep were untangled so the code is easier to read.
 

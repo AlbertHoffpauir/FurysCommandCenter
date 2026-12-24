@@ -138,7 +138,8 @@ local function PaintCard(card, entry, list)
     if #list > 0 and busy == 0 then
         stateText = GetString(SI_FURYSCOMMANDCENTER_ALL_CLEAR)
     elseif #list > 0 then
-        stateText = busy == 1 and (GetString(SI_FURYSCOMMANDCENTER_N1_NEEDS_YOU)) or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_NEED_YOU), tostring(busy))
+        stateText = busy == 1 and (GetString(SI_FURYSCOMMANDCENTER_N1_NEEDS_YOU))
+            or zo_strformat(GetString(SI_FURYSCOMMANDCENTER_N_NEED_YOU), tostring(busy))
         stateColor = LEVEL_COLOR[worst] or T.WARN
     end
     if card.furyStateText ~= stateText or card.furyStateColor ~= stateColor then
@@ -193,10 +194,12 @@ local function AddonCard(entry, list)
         card.furyState:SetAnchor(TOPRIGHT, card, TOPRIGHT, -12, 18)
         card.furyNone = Label(name .. "None", card, T.FONT_BODY, T.MUTED,
             GetString(SI_FURYSCOMMANDCENTER_NOTHING_TO_REPORT_FROM_THIS_ADDON), CARD_W - 24)
-        card.furyOpen = Link(name .. "Open", card, GetString(SI_URL_DIALOG_OPEN), 48, zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_NAME), entry.name), function()
+        card.furyOpen = Link(name .. "Open", card, GetString(SI_URL_DIALOG_OPEN), 48,
+            zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_NAME), entry.name), function()
             entry.open()
         end)
-        card.furySettings = Link(name .. "Settings", card, GetString(SI_GAME_MENU_SETTINGS), 72, zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_SETTINGS_OF_ADDON), entry.name), function()
+        card.furySettings = Link(name .. "Settings", card, GetString(SI_GAME_MENU_SETTINGS), 72,
+            zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_SETTINGS_OF_ADDON), entry.name), function()
             if entry.settings then entry.settings() end
         end)
         card.furySettings:SetAnchor(LEFT, card.furyOpen, RIGHT, 16, 0)
@@ -242,7 +245,8 @@ local function MoreCard(more)
         card.furyName:SetAnchor(LEFT, card.furyIcon, RIGHT, 8, 0)
         card.furyAbout = Label(name .. "About", card, T.FONT_BODY, T.MUTED, "", CARD_W - 24)
         card.furyAbout:SetAnchor(TOPLEFT, card, TOPLEFT, 12, 50)
-        card.furyGet = SmallButton(name .. "Get", card, GetString(SI_FURYSCOMMANDCENTER_GET_IT), zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF_ADDON), more.name), function()
+        card.furyGet = SmallButton(name .. "Get", card, GetString(SI_FURYSCOMMANDCENTER_GET_IT),
+            zo_strformat(GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_ESOUI_PAGE_OF_ADDON), more.name), function()
             RequestOpenUnsafeURL(more.url)
         end)
     end
@@ -366,13 +370,16 @@ local function LayoutInbox()
     intro:ClearAnchors()
     intro:SetAnchor(TOPLEFT, child, TOPLEFT, 0, 0)
     local markRead = WINDOW_MANAGER:GetControlByName("FurysCommandCenterInboxRead")
-        or SmallButton("FurysCommandCenterInboxRead", child, GetString(SI_FURYSCOMMANDCENTER_MARK_ALL_READ), GetString(SI_FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE), function()
+        or SmallButton("FurysCommandCenterInboxRead", child, GetString(SI_FURYSCOMMANDCENTER_MARK_ALL_READ),
+            GetString(SI_FURYSCOMMANDCENTER_TAKES_THE_UNREAD_NUMBER_OFF_THE), function()
             CC.MarkAllRead()
             CC.RefreshView()
         end)
     local clear = WINDOW_MANAGER:GetControlByName("FurysCommandCenterInboxClear")
-        or SmallButton("FurysCommandCenterInboxClear", child, GetString(SI_FURYSCOMMANDCENTER_CLEAR_ALL), GetString(SI_FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX), function()
-            T.Confirm(GetString(SI_FURYSCOMMANDCENTER_CLEAR_THE_INBOX), GetString(SI_FURYSCOMMANDCENTER_REMOVE_EVERY_MESSAGE_FROM_THE_INBOX), GetString(SI_FURYSCOMMANDCENTER_CLEAR), function()
+        or SmallButton("FurysCommandCenterInboxClear", child, GetString(SI_FURYSCOMMANDCENTER_CLEAR_ALL),
+            GetString(SI_FURYSCOMMANDCENTER_REMOVES_EVERY_MESSAGE_FROM_THE_INBOX), function()
+            T.Confirm(GetString(SI_FURYSCOMMANDCENTER_CLEAR_THE_INBOX), GetString(SI_FURYSCOMMANDCENTER_REMOVE_EVERY_MESSAGE_FROM_THE_INBOX),
+                GetString(SI_FURYSCOMMANDCENTER_CLEAR), function()
                 CC.ClearInbox()
                 CC.RefreshView()
             end)
@@ -397,14 +404,17 @@ local function LayoutInbox()
         bar:SetDimensions(2 * CARD_W + GAP, 30)
     end
     local drop = WINDOW_MANAGER:GetControlByName("FurysCommandCenterInboxAddon") or T.DropDown("FurysCommandCenterInboxAddon", child)
-    T.SetDrop(drop, { prefix = GetString(SI_FURYSCOMMANDCENTER_ADDON), choices = choices, value = CC.saved and CC.saved.inboxAddon or "", multi = true, allId = "",
+    T.SetDrop(drop,
+        { prefix = GetString(SI_FURYSCOMMANDCENTER_ADDON), choices = choices, value = CC.saved and CC.saved.inboxAddon or "", multi = true,
+            allId = "",
         tip = GetString(SI_FURYSCOMMANDCENTER_WHICH_ADDONS_MESSAGES_TO_SHOW),
         onPick = function(value)
             CC.saved.inboxAddon = value
             CC.RefreshView()
         end })
     local search = WINDOW_MANAGER:GetControlByName("FurysCommandCenterInboxSearch")
-        or T.SearchBox("FurysCommandCenterInboxSearch", child, 220, GetString(SI_COLLECTIONS_BOOK_SEARCH_EDIT_DEFAULT), function() CC.RefreshView() end,
+        or T.SearchBox("FurysCommandCenterInboxSearch", child, 220, GetString(SI_COLLECTIONS_BOOK_SEARCH_EDIT_DEFAULT),
+            function() CC.RefreshView() end,
             GetString(SI_FURYSCOMMANDCENTER_TYPE_PART_OF_A_MESSAGE_OR))
     if total > 0 then
         local picked, shown = drop.furyDrop.value, {}

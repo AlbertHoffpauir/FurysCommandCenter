@@ -33,7 +33,9 @@ local function TileBox(tile)
         -- set up at login (a tile's tip can count guild members or bids).
         tooltip = function()
             local tip = CC.TileTip(tile)
-            return ((tip and tip ~= "") and (tip .. "\n") or "") .. (tile.essential and (GetString(SI_FURYSCOMMANDCENTER_ON_FROM_THE_START)) or GetString(SI_FURYSCOMMANDCENTER_STARTS_TURNED_OFF))
+            return ((tip and tip ~= "") and (tip .. "\n") or "")
+                .. (tile.essential and (GetString(SI_FURYSCOMMANDCENTER_ON_FROM_THE_START))
+                    or GetString(SI_FURYSCOMMANDCENTER_STARTS_TURNED_OFF))
         end,
         getFunc = function() return CC.TileOn(tile) end,
         setFunc = function(on) CC.SetTileOn(tile, on) end,
@@ -54,22 +56,34 @@ local function Options()
           tooltip = GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_FURY),
           func = function() CC.OpenView("addons") end },
 
-        { type = "submenu", name = GetString(SI_FURYSCOMMANDCENTER_THE_STRIP), fixed = true, state = function() return CC.saved.shown == true end,
+        { type = "submenu", name = GetString(SI_FURYSCOMMANDCENTER_THE_STRIP), fixed = true,
+            state = function() return CC.saved.shown == true end,
           tooltip = GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE),
           controls = {
-            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHAT_IT_SHOWS), tooltip = GetString(SI_FURYSCOMMANDCENTER_THE_STRIP_ITSELF_AND_WHAT_SITS) },
+            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHAT_IT_SHOWS),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_THE_STRIP_ITSELF_AND_WHAT_SITS) },
             Option("shown", GetString(SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP), GetString(SI_FURYSCOMMANDCENTER_THE_SMALL_BAR_WITH_YOUR_FURY)),
-            Option("launchers", GetString(SI_FURYSCOMMANDCENTER_A_BUTTON_FOR_ADDONS_WITH_NO), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_FURY_ADDON)),
-            Option("grouped", GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS)),
-            Option("stripWords", GetString(SI_FURYSCOMMANDCENTER_NAME_THE_TOP_ITEM_IN_WORDS), GetString(SI_FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON)),
-            Option("quiet", GetString(SI_FURYSCOMMANDCENTER_HIDE_TILES_WITH_NOTHING_TO_SHOW), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_TILE_WHOSE)),
-            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHEN_IT_SHOWS), tooltip = GetString(SI_FURYSCOMMANDCENTER_WHEN_THE_STRIP_IS_ON_SCREEN) },
-            Option("always", GetString(SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP_WITHOUT_THE_CURSOR), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_STAYS)),
-            Option("combat", GetString(SI_FURYSCOMMANDCENTER_HIDE_THE_STRIP_IN_COMBAT), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_IS)),
-            { type = "header", name = GetString(SI_LIBFURY_W_LOOK), tooltip = GetString(SI_FURYSCOMMANDCENTER_HOW_THE_STRIP_LOOKS_AND_WHERE) },
-            Option("across", GetString(SI_FURYSCOMMANDCENTER_A_ROW_OF_ICONS_OFF_A), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_ICONS_SIT)),
+            Option("launchers", GetString(SI_FURYSCOMMANDCENTER_A_BUTTON_FOR_ADDONS_WITH_NO),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_FURY_ADDON)),
+            Option("grouped", GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS)),
+            Option("stripWords", GetString(SI_FURYSCOMMANDCENTER_NAME_THE_TOP_ITEM_IN_WORDS),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON)),
+            Option("quiet", GetString(SI_FURYSCOMMANDCENTER_HIDE_TILES_WITH_NOTHING_TO_SHOW),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_TILE_WHOSE)),
+            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHEN_IT_SHOWS),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_WHEN_THE_STRIP_IS_ON_SCREEN) },
+            Option("always", GetString(SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP_WITHOUT_THE_CURSOR),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_STAYS)),
+            Option("combat", GetString(SI_FURYSCOMMANDCENTER_HIDE_THE_STRIP_IN_COMBAT),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_IS)),
+            { type = "header", name = GetString(SI_LIBFURY_W_LOOK),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_HOW_THE_STRIP_LOOKS_AND_WHERE) },
+            Option("across", GetString(SI_FURYSCOMMANDCENTER_A_ROW_OF_ICONS_OFF_A),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_ICONS_SIT)),
             Option("big", GetString(SI_FURYSCOMMANDCENTER_BIGGER_ICONS), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_S)),
-            Option("locked", GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_CAN)),
+            Option("locked", GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_CAN)),
             { type = "button", name = GetString(SI_FURYSCOMMANDCENTER_RESET_PLACE), width = "half",
               tooltip = GetString(SI_FURYSCOMMANDCENTER_PUTS_THE_STRIP_BACK_AT_THE),
               func = CC.ResetStripPlace },
@@ -87,7 +101,8 @@ local function Options()
               default = false },
           } },
 
-        { type = "submenu", name = GetString(SI_FURYSCOMMANDCENTER_INBOX_2), fixed = true, state = function() return CC.saved.inboxOn == true end,
+        { type = "submenu", name = GetString(SI_FURYSCOMMANDCENTER_INBOX_2), fixed = true,
+            state = function() return CC.saved.inboxOn == true end,
           tooltip = GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_2),
           controls = {
             { type = "description",
@@ -103,18 +118,21 @@ local function Options()
           } },
 
         -- Stealth mode (kept by LibFury, for every Fury addon)
-        { type = "submenu", name = GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE), fixed = true, state = function() return LibFury:IsStealth() == true end,
+        { type = "submenu", name = GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE), fixed = true,
+            state = function() return LibFury:IsStealth() == true end,
           tooltip = GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_3),
           controls = {
             { type = "description",
               text = GetString(SI_FURYSCOMMANDCENTER_FOR_CLASSES_STREAMS_AND_SCREEN_SHARING) },
-            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHAT_IT_HIDES), tooltip = GetString(SI_FURYSCOMMANDCENTER_WHAT_READS_DIFFERENTLY_WHILE_STEALTH_MODE) },
+            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHAT_IT_HIDES),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_WHAT_READS_DIFFERENTLY_WHILE_STEALTH_MODE) },
             { type = "checkbox", name = GetString(SI_FURYSCOMMANDCENTER_STEALTH_MODE),
               tooltip = GetString(SI_FURYSCOMMANDCENTER_HIDE_YOUR_PRIVATE_THINGS_RIGHT_NOW),
               getFunc = function() return LibFury:IsStealth() end,
               setFunc = function(on) LibFury:SetStealth(on) end,
               default = false },
-            { type = "editbox", name = GetString(SI_FURYSCOMMANDCENTER_HIDDEN_ACCOUNTS_AND_CHARACTERS), isMultiline = true, isExtraWide = true,
+            { type = "editbox", name = GetString(SI_FURYSCOMMANDCENTER_HIDDEN_ACCOUNTS_AND_CHARACTERS), isMultiline = true,
+                isExtraWide = true,
               tooltip = GetString(SI_FURYSCOMMANDCENTER_ONE_PER_LINE_AN_ACCOUNT_OR),
               getFunc = function() return LibFury:GetHiddenText() end,
               setFunc = function(text) LibFury:SetHiddenText(text) end,
@@ -124,13 +142,15 @@ local function Options()
               getFunc = function() return not LibFury:ShowsGold() end,
               setFunc = function(on) LibFury:SetShowGold(not on) end,
               default = true },
-            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_HOW_YOU_SWITCH_IT), tooltip = GetString(SI_FURYSCOMMANDCENTER_WHERE_THE_SWITCH_IS_BESIDES_ITS) },
+            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_HOW_YOU_SWITCH_IT),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_WHERE_THE_SWITCH_IS_BESIDES_ITS) },
             { type = "checkbox", name = GetString(SI_FURYSCOMMANDCENTER_STEALTH_BUTTON_ON_THE_STRIP),
               tooltip = GetString(SI_FURYSCOMMANDCENTER_A_BUTTON_RIGHT_AFTER_THE_COMMAND),
               getFunc = function() return CC.saved.stealthButton == true end,
               setFunc = function(on) CC.saved.stealthButton = on; CC.Rebuild() end,
               default = false },
-            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHAT_IT_CAN_T_HIDE), tooltip = GetString(SI_FURYSCOMMANDCENTER_CHECK_THESE_YOURSELF_BEFORE_YOU_SHARE) },
+            { type = "header", name = GetString(SI_FURYSCOMMANDCENTER_WHAT_IT_CAN_T_HIDE),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_CHECK_THESE_YOURSELF_BEFORE_YOU_SHARE) },
             { type = "description",
               text = GetString(SI_FURYSCOMMANDCENTER_THE_GAME_S_OWN_SCREENS_GUILD) },
           } },
@@ -261,7 +281,8 @@ local function StepTry()
         controls = Lines({
             GetString(SI_FURYSCOMMANDCENTER_G_TRY_1),
         }, {
-            { type = "button", name = GetString(SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES), tooltip = GetString(SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES_TIP),
+            { type = "button", name = GetString(SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES_TIP),
               func = function() CC.Demo() end },
             { type = "description", text = GetString(SI_FURYSCOMMANDCENTER_G_TRY_2) },
             { type = "description", text = GetString(SI_FURYSCOMMANDCENTER_G_TRY_3) },
@@ -276,8 +297,10 @@ local function StepWhen()
         intro = GetString(SI_FURYSCOMMANDCENTER_G_WHEN_INTRO),
         controls = {
             Option("shown", GetString(SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP), GetString(SI_FURYSCOMMANDCENTER_THE_SMALL_BAR_WITH_YOUR_FURY)),
-            Option("always", GetString(SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP_WITHOUT_THE_CURSOR), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_STAYS)),
-            Option("combat", GetString(SI_FURYSCOMMANDCENTER_HIDE_THE_STRIP_IN_COMBAT), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_IS)),
+            Option("always", GetString(SI_FURYSCOMMANDCENTER_SHOW_THE_STRIP_WITHOUT_THE_CURSOR),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_STAYS)),
+            Option("combat", GetString(SI_FURYSCOMMANDCENTER_HIDE_THE_STRIP_IN_COMBAT),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_IS)),
             { type = "description", text = GetString(SI_FURYSCOMMANDCENTER_G_WHEN_TIP) },
         } }
 end
@@ -286,10 +309,13 @@ local function StepPlace()
     return { title = GetString(SI_FURYSCOMMANDCENTER_G_PLACE_TITLE),
         intro = GetString(SI_FURYSCOMMANDCENTER_PUT_THE_STRIP_WHERE_YOU_LIKE),
         controls = {
-            Option("across", GetString(SI_FURYSCOMMANDCENTER_A_ROW_OF_ICONS_OFF_A), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_ICONS_SIT)),
+            Option("across", GetString(SI_FURYSCOMMANDCENTER_A_ROW_OF_ICONS_OFF_A),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_ICONS_SIT)),
             Option("big", GetString(SI_FURYSCOMMANDCENTER_BIGGER_ICONS), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_S)),
-            Option("locked", GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_CAN)),
-            { type = "button", name = GetString(SI_FURYSCOMMANDCENTER_RESET_PLACE), tooltip = GetString(SI_FURYSCOMMANDCENTER_PUTS_THE_STRIP_BACK_AT_THE),
+            Option("locked", GetString(SI_FURYSCOMMANDCENTER_LOCK_THE_STRIP_IN_PLACE),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_CAN)),
+            { type = "button", name = GetString(SI_FURYSCOMMANDCENTER_RESET_PLACE),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_PUTS_THE_STRIP_BACK_AT_THE),
               func = CC.ResetStripPlace },
             { type = "description", text = GetString(SI_FURYSCOMMANDCENTER_G_PLACE_MENU) },
         } }
@@ -325,10 +351,14 @@ local function StepLess()
     return { title = GetString(SI_FURYSCOMMANDCENTER_G_LESS_TITLE), note = NOTE_MIDDLE,
         intro = GetString(SI_FURYSCOMMANDCENTER_G_LESS_INTRO),
         controls = {
-            Option("quiet", GetString(SI_FURYSCOMMANDCENTER_HIDE_TILES_WITH_NOTHING_TO_SHOW), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_TILE_WHOSE)),
-            Option("grouped", GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS_2)),
-            Option("stripWords", GetString(SI_FURYSCOMMANDCENTER_NAME_THE_TOP_ITEM_IN_WORDS), GetString(SI_FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON_2)),
-            Option("launchers", GetString(SI_FURYSCOMMANDCENTER_A_BUTTON_FOR_ADDONS_WITH_NO), GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_FURY_ADDON)),
+            Option("quiet", GetString(SI_FURYSCOMMANDCENTER_HIDE_TILES_WITH_NOTHING_TO_SHOW),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_TILE_WHOSE)),
+            Option("grouped", GetString(SI_FURYSCOMMANDCENTER_ONE_ICON_PER_ADDON),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS_2)),
+            Option("stripWords", GetString(SI_FURYSCOMMANDCENTER_NAME_THE_TOP_ITEM_IN_WORDS),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON_2)),
+            Option("launchers", GetString(SI_FURYSCOMMANDCENTER_A_BUTTON_FOR_ADDONS_WITH_NO),
+                GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_FURY_ADDON)),
             { type = "description", text = GetString(SI_FURYSCOMMANDCENTER_G_LESS_HIDE) },
             { type = "description", text = GetString(SI_FURYSCOMMANDCENTER_G_LESS_BACK) },
         } }
@@ -344,7 +374,8 @@ local function StepWindow()
             GetString(SI_FURYSCOMMANDCENTER_INBOX_THINGS_THAT_HAPPENED_WHILE_YOU),
             GetString(SI_FURYSCOMMANDCENTER_TRY_IT_CLICK_THE_BUTTON_THE),
         }, {
-            { type = "button", name = GetString(SI_LIBFURY_W_OPEN_THE_WINDOW), tooltip = GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_ALSO),
+            { type = "button", name = GetString(SI_LIBFURY_W_OPEN_THE_WINDOW),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_ALSO),
               func = function() CC.OpenView("bridge") end },
         }) }
 end
@@ -357,7 +388,8 @@ local function StepInbox()
               tooltip = GetString(SI_FURYSCOMMANDCENTER_WITH_THIS_ON_YOUR_FURY_ADDONS_2),
               getFunc = function() return CC.saved.inboxOn == true end,
               setFunc = function(on) CC.saved.inboxOn = on; CC.Rebuild() end },
-            { type = "button", name = GetString(SI_FURYSCOMMANDCENTER_OPEN_THE_INBOX), tooltip = GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_INBOX_TAB_OF_THE_2),
+            { type = "button", name = GetString(SI_FURYSCOMMANDCENTER_OPEN_THE_INBOX),
+                tooltip = GetString(SI_FURYSCOMMANDCENTER_OPENS_THE_INBOX_TAB_OF_THE_2),
               func = function() CC.OpenView("inbox") end },
         } }
 end
