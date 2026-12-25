@@ -62,7 +62,7 @@ end
 
 -- A small text link at the bottom of a card ("Open", "Settings"): violet, white on hover.
 local function Link(name, parent, text, width, tip, onClick)
-    local link = WINDOW_MANAGER:CreateControl(name, parent, CT_BUTTON)
+    local link = LibFury.Make(name, parent, "Button", { OnClicked = onClick })
     link:SetFont(T.Font(LibFury.FONT_14))
     link:SetNormalFontColor(T.VIOLET:UnpackRGBA())
     link:SetMouseOverFontColor(T.TEXT:UnpackRGBA())
@@ -71,7 +71,6 @@ local function Link(name, parent, text, width, tip, onClick)
     -- As wide as its words need (longer in other languages), never narrower than before
     local need = link:GetLabelControl():GetStringWidth(text) / GetUIGlobalScale() + 6
     link:SetDimensions(math.max(width, need), 22)
-    link:SetHandler("OnClicked", onClick)
     T.Tip(link, tip)
     return link
 end
@@ -105,11 +104,13 @@ local function RowEntered(self)
     T.ShowTip(self, tile.name .. (tip and tip ~= "" and ("\n" .. tip) or "") .. GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN))
 end
 
+local ROW_OWN = { OnClicked = RowClicked, OnMouseEnter = RowEntered, OnMouseExit = T.HideTip }
+
 local function TileRow(card, i)
     local row = card.furyTiles[i]
     if row then return row end
     local rowName = card:GetName() .. "Tile" .. i
-    row = WINDOW_MANAGER:CreateControl(rowName, card, CT_BUTTON)
+    row = LibFury.Make(rowName, card, "Button", ROW_OWN)
     row:SetDimensions(CARD_W - 24, TILE_ROW)
     local icon = WINDOW_MANAGER:CreateControl("$(parent)Icon", row, CT_TEXTURE)
     icon:SetDimensions(22, 22)
@@ -123,9 +124,6 @@ local function TileRow(card, i)
     text:SetAnchor(RIGHT, count, LEFT, -8, 0)
     text:SetMaxLineCount(1)
     row.furyIcon, row.furyText, row.furyCount = icon, text, count
-    row:SetHandler("OnClicked", RowClicked)
-    row:SetHandler("OnMouseEnter", RowEntered)
-    row:SetHandler("OnMouseExit", T.HideTip)
     card.furyTiles[i] = row
     return row
 end
@@ -324,10 +322,28 @@ end
 -- Inbox tab
 local INBOX_ROW = 28
 
+-- Click and hover are shared by all rows and read the row's message (row.furyItem).
+local function InboxClicked(self)
+    local item = self.furyItem
+    if not item then return end
+    SCENE_MANAGER:HideTopLevel(win)
+    CC.OpenMessage(item)
+end
+
+local function InboxEntered(self)
+    local item = self.furyItem
+    if not item then return end
+    local who = item.who and item.who ~= GetDisplayName() and string.format(GetString(SI_FURYSCOMMANDCENTER_ON_ACCOUNT), item.who) or ""
+    -- The tip reads "Hidden" in Stealth mode too, like the row
+    T.ShowTip(self, T.Scrub(item.addon .. "\n" .. item.text .. who) .. GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN))
+end
+
+local INBOX_OWN = { OnClicked = InboxClicked, OnMouseEnter = InboxEntered, OnMouseExit = T.HideTip }
+
 local function InboxRow(i, child)
     local row = inboxRows[i]
     if row then return row end
-    row = WINDOW_MANAGER:CreateControl("FurysCommandCenterInboxRow" .. i, child, CT_BUTTON)
+    row = LibFury.Make("FurysCommandCenterInboxRow" .. i, child, "Button", INBOX_OWN)
     row:SetDimensions(2 * CARD_W + GAP, INBOX_ROW)
     local stripe = T.Rect("$(parent)Stripe", row, T.STRIPE, DL_BACKGROUND, 0)
     stripe:SetAnchorFill(row)
@@ -343,22 +359,6 @@ local function InboxRow(i, child)
     text:SetAnchor(RIGHT, row, RIGHT, -110, 0)
     text:SetMaxLineCount(1)
     row.furyStripe, row.furyIcon, row.furyWhen, row.furyText = stripe, icon, when, text
-    -- Click and hover are set once and read the row's message (row.furyItem); before, every layout
-    -- gave every row two new handlers.
-    row:SetHandler("OnClicked", function(self)
-        local item = self.furyItem
-        if not item then return end
-        SCENE_MANAGER:HideTopLevel(win)
-        CC.OpenMessage(item)
-    end)
-    row:SetHandler("OnMouseEnter", function(self)
-        local item = self.furyItem
-        if not item then return end
-        local who = item.who and item.who ~= GetDisplayName() and string.format(GetString(SI_FURYSCOMMANDCENTER_ON_ACCOUNT), item.who) or ""
-        -- The tip reads "Hidden" in Stealth mode too, like the row
-        T.ShowTip(self, T.Scrub(item.addon .. "\n" .. item.text .. who) .. GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN))
-    end)
-    row:SetHandler("OnMouseExit", T.HideTip)
     inboxRows[i] = row
     return row
 end
@@ -571,9 +571,9 @@ local function Build()
     SCENE_MANAGER:RegisterTopLevel(win, false)
 end
 
--- The window, the Bridge, the inbox rows and the addon cards are made ahead of time, a step at a time,
--- once you stand idle after login (LibFury.Prebuild). The window stays hidden; opening it lays the tab
--- out with what is new then.
+-- The window and the Bridge are made ahead of time, a step at a time, once you stand idle after login
+-- (LibFury.Prebuild). The other two tabs follow the first time the window opens, so a login does not pay
+-- for them. Opening a tab lays it out with what is new then, and makes what is still missing.
 local INBOX_PREWARM = 30
 local noteOpen = LibFury.Prebuild({ function() if not win then Build() end end }, "FurysCommandCenter.view")
 local warmTile = 0
@@ -590,8 +590,9 @@ local prebuild = {
         CC.LayoutBridge(win:GetWidth() - 2 * MARGIN, win:GetHeight() - TOP - 16)
     end,
 }
+local otherTabs = {}
 for step = 1, INBOX_PREWARM / 10 do
-    prebuild[#prebuild + 1] = function()
+    otherTabs[#otherTabs + 1] = function()
         local child = bodyInbox:GetNamedChild("ScrollChild")
         for i = step * 10 - 9, zo_min(#CC.InboxList(), step * 10) do
             if not inboxRows[i] then InboxRow(i, child):SetHidden(true) end
@@ -601,7 +602,7 @@ end
 -- one addon card a step, made and filled now; LayoutAddons places them when the tab opens
 local looked = {}
 for _ = 1, 16 do
-    prebuild[#prebuild + 1] = function()
+    otherTabs[#otherTabs + 1] = function()
         for _, entry in ipairs(CC.AddonTabList()) do
             local key = "addon:" .. entry.name
             if not looked[key] then
@@ -619,6 +620,7 @@ LibFury.Prebuild(prebuild, "FurysCommandCenter.view")
 
 -- Opens the view on a tab ("bridge", "addons" or "inbox"; default: the one last shown). "settings" opens
 -- the settings page in Settings > Addons.
+local otherTabsAsked = false
 function CC.OpenView(which)
     if which == "settings" then
         CC.OpenSettings()
@@ -626,6 +628,10 @@ function CC.OpenView(which)
     end
     noteOpen()
     if not win then Build() end
+    if not otherTabsAsked then
+        otherTabsAsked = true
+        LibFury.Prebuild(otherTabs)
+    end
     if win:IsHidden() then
         CC.BridgeOpened()
         resize:Fit()

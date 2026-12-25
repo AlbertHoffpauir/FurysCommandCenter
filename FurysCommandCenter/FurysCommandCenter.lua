@@ -5,7 +5,7 @@ local CC = FurysCommandCenter
 
 CC.name = "FurysCommandCenter"
 CC.title = "Fury's Command Center"
-CC.version = "2026.12.24.02"
+CC.version = "2026.12.25.01"
 
 -- What is registered
 local addons = {}      -- name -> { name, glyph, open, settings, about, order }

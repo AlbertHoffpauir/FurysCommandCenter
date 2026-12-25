@@ -372,10 +372,9 @@ local function NeedRow(i)
     icon:SetAnchor(TOPLEFT, row, TOPLEFT, 0, 4)
     local word = Label("$(parent)Word", row, T.FONT_SMALL, T.SUB)
     word:SetAnchor(LEFT, icon, RIGHT, 4, 0)
-    local button = T.SkinButton(WINDOW_MANAGER:CreateControlFromVirtual("$(parent)Do", row, "ZO_DefaultButton"))
+    local button = T.Button("$(parent)Do", row, "", NeedClicked)
     button:SetDimensions(72, 28)   -- narrower, the room goes to the words
     button:SetAnchor(RIGHT, row, RIGHT, 0, -4)
-    button:SetHandler("OnClicked", NeedClicked)
     button:SetHandler("OnMouseEnter", ButtonEntered)
     button:SetHandler("OnMouseExit", T.HideTip)
     local text, sub = TextAndSub(row, 76, -80)   -- 80: the button and a gap

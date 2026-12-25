@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.25.01
+- Less work after login: the Addons and Inbox tabs are made the first time you open the window, no longer after every login.
+
 ## 2026.12.24.02
 - Tidier code, nothing you see changes: long lines are wrapped and a crammed line is split.
 
