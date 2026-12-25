@@ -48,15 +48,19 @@ Guild applications waiting, bank alerts, writs still open, a bag that is almost 
 [*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fury start[/B][/FONT].
 [/LIST]
-The 6 steps:
-[LIST=1]
-[*][B]Welcome to Fury's Command Center[/B]: One small strip of icons shows what needs you. Click an icon and you are there.
-[*][B]Try a tile[/B]: A tile counts one thing that needs you, like mail or a full bag.
-[*][B]Your strip, your way[/B]: Choose when the strip shows and where it sits.
-[*][B]Pick your tiles[/B]: Turn on the tiles you care about. Some are already on.
-[*][B]The big window[/B]: Type /fury to see all that needs you, in one list.
-[*][B]You're set[/B]: Good work. Here is how it stands.
-[/LIST]
+The 6 steps. The pictures are examples, with the suggested switches clicked on.
+[B]1. Welcome to Fury's Command Center[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/start-1.jpg[/IMG]
+[B]2. Try a tile[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/start-2.jpg[/IMG]
+[B]3. Your strip, your way[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/start-3.jpg[/IMG]
+[B]4. Pick your tiles[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/start-4.jpg[/IMG]
+[B]5. The big window[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/start-5.jpg[/IMG]
+[B]6. You're set[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/start-6.jpg[/IMG]
 The strip is on from the start, and so are the most important tiles of the other Fury addons you have. The Command Center's own tiles, every other tile and the inbox start turned off.[/SPOILER]
 [B]Every feature[/B]
 [SPOILER][B]The strip.[/B] A small bar of icons you can put anywhere, as a row or a column. Each icon is a [B]tile[/B] that counts one thing that needs you. It stays on screen while you play and hides in combat; you can change both.
