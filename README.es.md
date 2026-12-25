@@ -35,27 +35,22 @@ La barra está activada desde el principio. Instalar el Command Center es elegir
 
 ## La guía «Empieza aquí»
 
-«Empieza aquí» es un recorrido corto que te enseña el addon paso a paso. Cada paso tiene una idea y unas pocas líneas que leer. La mayoría tienen interruptores y botones reales, para probar sobre la marcha. Lo que ajustas en la guía queda ajustado de verdad.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 6 pasos y lleva unos 2 minutos.
 
 - Se abre sola la primera vez que abres la ventana.
-- Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Los interruptores marcados **(recomendado)** son solo una sugerencia. Siguen desactivados hasta que haces clic en ellos.
-- El último paso te dice qué está activado y qué está desactivado.
+- El último paso muestra qué está activado y qué no.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana, o escribe `/fury start`.
 
-Los 11 pasos:
+Los 6 pasos:
 
-1. **Bienvenido a Fury's Command Center.** Qué hace el Command Center y qué está activado desde el principio.
-2. **Prueba una ficha.** El botón **Mostrar fichas de prueba** pone cuatro fichas inventadas en la barra. Pasa el ratón por una, haz clic en una, haz Mayús+clic en una.
-3. **Cuándo se muestra la barra.** Mostrarla, mostrarla también sin el cursor, ocultarla en combate.
-4. **Ponla donde quieras.** Fila o columna, iconos más grandes, fijarla, restablecer su sitio y el menú rápido de la barra.
-5. **Elige tus fichas.** Las fichas de cada addon de Fury que tienes y luego las integradas.
-6. **Menos desorden.** Ocultar fichas vacías, un icono por addon y «Ocultar hasta que cambie».
-7. **La ventana grande.** Puente, Próximamente, Addons y Bandeja de entrada, con un botón para abrirla.
-8. **La bandeja de entrada (opcional).**
-9. **Modo sigilo (opcional).**
-10. **Para todos tus addons de Fury.** El reloj de 24 horas, el tema y cuántos mensajes del chat recibes.
-11. **Todo listo.** La barra, cuántas fichas están activadas, la bandeja de entrada y el modo sigilo, cada uno activado o desactivado.
+1. **Bienvenido a Fury's Command Center**: Una pequeña barra de iconos muestra lo que te necesita. Haz clic en un icono y ya estás allí.
+2. **Prueba una ficha**: Una ficha cuenta una cosa que te necesita, como el correo o una bolsa llena.
+3. **Tu barra, a tu manera**: Elige cuándo se ve la barra y dónde se coloca.
+4. **Elige tus fichas**: Activa las fichas que te importan. Algunas ya están activadas.
+5. **La ventana grande**: Escribe /fury para ver todo lo que te necesita, en una sola lista.
+6. **Todo listo**: Buen trabajo. Así están las cosas.
 
 ## La barra
 
@@ -85,7 +80,7 @@ Escribe `/fury`, o haz clic en el icono del Command Center en la barra. Arrastra
 
 ## Lo que muestran las fichas
 
-Cada addon añade sus propias fichas. Las marcadas «desde el principio» están activadas en cuanto instalas. Todas las demás empiezan desactivadas. Activa o desactiva fichas en los ajustes del Command Center > Fichas, en la caja con el nombre del addon, o en el paso 5 de la guía Empieza aquí.
+Cada addon añade sus propias fichas. Las marcadas «desde el principio» están activadas en cuanto instalas. Todas las demás empiezan desactivadas. Activa o desactiva fichas en los ajustes del Command Center > Fichas, en la caja con el nombre del addon, o en el paso 4 de la guía Empieza aquí.
 
 - **Integradas (sin otro addon):** bolsa casi llena, equipo por reparar, carga de arma baja, correo sin leer, moneda cerca del límite, lección de equitación lista y puntos de habilidad por gastar. Las siete empiezan desactivadas. El espacio de bolsa se omite mientras Fury's Inventory Toolset está instalado, y la equitación y los puntos de habilidad mientras lo está Fury's Character Toolset, para que nada salga dos veces.
 - **Fury's Account Sync:** cuentas desincronizadas (desde el principio), y cuándo sincronizaste por última vez.
@@ -147,7 +142,7 @@ Los ajustes se guardan una vez para todo el PC, en `SavedVariables/FurysCommandC
 
 **No veo la barra.** Comprueba que **Mostrar la barra** esté activado en ajustes del Command Center > La barra, o escribe `/fury strip`. Se oculta en combate mientras **Ocultar la barra en combate** esté activado. Si **Mostrar la barra también sin el cursor** está desactivado, solo se muestra mientras el cursor del ratón está visible (abre un menú).
 
-**No tengo ningún otro addon de Fury. ¿Sirve de algo?** Sí. Activa las fichas integradas que quieras (bolsa, reparación, carga de arma, correo, límite de moneda, equitación, puntos de habilidad) en el paso 5 de la guía Empieza aquí.
+**No tengo ningún otro addon de Fury. ¿Sirve de algo?** Sí. Activa las fichas integradas que quieras (bolsa, reparación, carga de arma, correo, límite de moneda, equitación, puntos de habilidad) en el paso 4 de la guía Empieza aquí.
 
 **Usaba Fury's Addons Menu.** El Command Center hace todo lo que hacía y más. El Addons Menu está retirado: puedes desinstalarlo.
 

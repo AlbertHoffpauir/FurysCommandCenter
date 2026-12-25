@@ -148,15 +148,13 @@ kept once. The unread number shows on the strip's Command Center icon and on the
 Above `local NOTE_FIRST = GetString(SI_FURYSCOMMANDCENTER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES)`:
 
 ```text
-Start here: a first-time walkthrough with the real switches in it (LibFury).
-It opens with the window the first time on a new install; the Start here button on the window,
-the settings page and /fury start bring it back. Built when first shown, so every Fury addon
-and its tiles are known.
-Rewritten in plain words, one idea per step, every feature covered; the real
-switches and buttons stay in the steps so you try things while you read.
-11 steps, one subject each. New: test tiles to try (the /fury demo code), every
-installed addon's tiles, Hide until it changes, the strip's quick menu, Theme and Chat messages
-for all Fury addons. The strip and each addon's essential tiles stay on at install; the texts now say exactly that.
+Start here in LibFury's guide window (opts.dots, T.Guide): short steps, one big idea each, at most six real
+switches with a plain line under each (hint), and a recap with three things to remember on the last step. It opens
+with the window the first time on a new install, with the Start here button, the settings page and /fury start.
+Every switch reads and writes the same saved setting as the settings page; nothing turns itself on, and (suggested)
+is only a word. T.Guide is made with the theme, so the file-level G is filled in when the guide is first shown.
+It is built when first shown, so every Fury addon and its tiles are known. The strip and each addon's essential
+tiles are on at install; the last step has a status line instead of the recap list.
 ```
 
 ## Strip.lua

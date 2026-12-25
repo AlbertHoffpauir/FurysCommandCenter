@@ -40,19 +40,22 @@ Guild applications waiting, bank alerts, writs still open, a bag that is almost 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysCommandCenter/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]A short tour, one subject per step, about two minutes. Most steps have the real switches and buttons in them, so what you set in the guide is really set. It opens by itself the first time you open the window. Go Back, Next or Skip at any time. Switches marked (suggested) are only a hint: they stay off until you click them. Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fury start[/B][/FONT].
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 6 steps and takes about 2 minutes.
+[LIST]
+[*]It opens by itself the first time you open the window.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
+[*]Switches marked [B](suggested)[/B] are only a hint. They stay off until you click them.
+[*]The last step shows what is on and what is off.
+[*]Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fury start[/B][/FONT].
+[/LIST]
+The 6 steps:
 [LIST=1]
-[*][B]Welcome.[/B] What the Command Center does, and what is on from the start.
-[*][B]Try a tile.[/B] A [B]Show test tiles[/B] button puts four made-up tiles on the strip. Hover one, click one, Shift+click one.
-[*][B]When the strip shows.[/B] Show it, show it without the cursor, hide it in combat.
-[*][B]Put it where you like.[/B] Row or column, bigger icons, lock it, reset its place, and the strip's quick menu.
-[*][B]Pick your tiles.[/B] The tiles of every Fury addon you have, then the built-in ones.
-[*][B]Less clutter.[/B] Hide empty tiles, one icon per addon, and Hide until it changes.
-[*][B]The big window.[/B] Bridge, Coming up, Addons and Inbox, with a button to open it.
-[*][B]The inbox (optional).[/B]
-[*][B]Stealth mode (optional).[/B]
-[*][B]For all your Fury addons.[/B] The 24-hour clock, the theme and how many chat messages you get.
-[*][B]You're all set.[/B] The strip, how many tiles are on, the inbox and Stealth mode, each on or off.
+[*][B]Welcome to Fury's Command Center[/B]: One small strip of icons shows what needs you. Click an icon and you are there.
+[*][B]Try a tile[/B]: A tile counts one thing that needs you, like mail or a full bag.
+[*][B]Your strip, your way[/B]: Choose when the strip shows and where it sits.
+[*][B]Pick your tiles[/B]: Turn on the tiles you care about. Some are already on.
+[*][B]The big window[/B]: Type /fury to see all that needs you, in one list.
+[*][B]You're set[/B]: Good work. Here is how it stands.
 [/LIST]
 The strip is on from the start, and so are the most important tiles of the other Fury addons you have. The Command Center's own tiles, every other tile and the inbox start turned off.[/SPOILER]
 [B]Every feature[/B]
@@ -111,7 +114,7 @@ The full text of every section is in the README (links at the top).[/SPOILER]
 
 [B]I don't see the strip.[/B] Check that [B]Show the strip[/B] is on in Command Center settings > The strip, or type [FONT="Courier New"][B]/fury strip[/B][/FONT]. It hides in combat while [B]Hide the strip in combat[/B] is on. If [B]Show the strip without the cursor too[/B] is off, it shows only while your mouse cursor is out (open a menu).
 
-[B]I have no other Fury addon. Is it useful?[/B] Yes. Turn on the built-in tiles you want in step 5 of the Start here guide.
+[B]I have no other Fury addon. Is it useful?[/B] Yes. Turn on the built-in tiles you want in step 4 of the Start here guide.
 
 [B]I used Fury's Addons Menu.[/B] The Command Center does everything it did and more. The Addons Menu is retired: you can uninstall it.[/SPOILER]
 [B]Saved data and gamepad[/B]

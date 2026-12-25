@@ -35,27 +35,22 @@ Die Leiste ist von Anfang an an. Wer das Command Center installiert, will es hab
 
 ## Die Anleitung „Hier starten“
 
-„Hier starten“ ist eine kurze Tour, die dich Schritt für Schritt durch das Addon führt. Jeder Schritt hat eine Idee und ein paar Zeilen zum Lesen. Die meisten Schritte haben echte Schalter und Knöpfe, damit du unterwegs ausprobieren kannst. Was du in der Anleitung einstellst, ist wirklich eingestellt.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 6 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du das Fenster zum ersten Mal öffnest.
-- Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen**.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Schalter mit **(empfohlen)** sind nur ein Hinweis. Sie bleiben aus, bis du sie anklickst.
-- Der letzte Schritt sagt dir, was an ist und was aus ist.
+- Der letzte Schritt zeigt, was an und was aus ist.
 - Nochmal? Klicke auf **Hier starten** in der Titelleiste des Fensters, oder gib `/fury start` ein.
 
-Die 11 Schritte:
+Die 6 Schritte:
 
-1. **Willkommen im Fury's Command Center.** Was das Command Center tut und was von Anfang an an ist.
-2. **Probier eine Kachel aus.** Der Knopf **Testkacheln zeigen** setzt vier ausgedachte Kacheln auf die Leiste. Fahr mit der Maus über eine, klick eine an, Umschalt+Klick auf eine.
-3. **Wann die Leiste erscheint.** Zeigen, auch ohne Mauszeiger zeigen, im Kampf ausblenden.
-4. **Setz sie, wohin du willst.** Zeile oder Spalte, größere Symbole, sperren, Position zurücksetzen und das Schnellmenü der Leiste.
-5. **Wähle deine Kacheln.** Die Kacheln jedes Fury-Addons, das du hast, dann die eingebauten.
-6. **Weniger Gedränge.** Leere Kacheln ausblenden, ein Symbol pro Addon und „Ausblenden, bis es sich ändert“.
-7. **Das große Fenster.** Brücke, Demnächst, Addons und Posteingang, mit einem Knopf zum Öffnen.
-8. **Der Posteingang (optional).**
-9. **Tarnmodus (optional).**
-10. **Für alle deine Fury-Addons.** Die 24-Stunden-Uhr, das Design und wie viele Chatnachrichten du bekommst.
-11. **Alles bereit.** Die Leiste, wie viele Kacheln an sind, der Posteingang und der Tarnmodus, jeweils an oder aus.
+1. **Willkommen im Fury's Command Center**: Eine kleine Leiste mit Symbolen zeigt, was dich braucht. Klicke ein Symbol, und du bist da.
+2. **Probier eine Kachel aus**: Eine Kachel zählt eine Sache, die dich braucht, wie Post oder ein volles Inventar.
+3. **Deine Leiste, wie du sie willst**: Wähle, wann die Leiste zu sehen ist und wo sie sitzt.
+4. **Wähle deine Kacheln**: Schalte die Kacheln ein, die dir wichtig sind. Manche sind schon an.
+5. **Das große Fenster**: Tippe /fury, um alles, was dich braucht, in einer Liste zu sehen.
+6. **Alles bereit**: Gut gemacht. So sieht es gerade aus.
 
 ## Die Leiste
 
@@ -85,7 +80,7 @@ Gib `/fury` ein oder klicke auf das eigene Symbol des Command Centers auf der Le
 
 ## Was die Kacheln zeigen
 
-Jedes Addon fügt seine eigenen Kacheln hinzu. Kacheln mit „von Anfang an“ sind an, sobald du installierst. Alle anderen starten ausgeschaltet. Schalte Kacheln unter Einstellungen des Command Centers > Kacheln ein oder aus, in der Box mit dem Namen des Addons, oder in Schritt 5 der Anleitung „Hier starten“.
+Jedes Addon fügt seine eigenen Kacheln hinzu. Kacheln mit „von Anfang an“ sind an, sobald du installierst. Alle anderen starten ausgeschaltet. Schalte Kacheln unter Einstellungen des Command Centers > Kacheln ein oder aus, in der Box mit dem Namen des Addons, oder in Schritt 4 der Anleitung „Hier starten“.
 
 - **Eingebaut (kein anderes Addon nötig):** Inventar fast voll, Ausrüstung muss repariert werden, Waffenladung niedrig, ungelesene Nachrichten, Währung nahe am Limit, Reitlektion bereit und Fertigkeitspunkte zum Ausgeben. Alle sieben starten ausgeschaltet. Inventarplatz entfällt, solange Fury's Inventory Toolset installiert ist, und Reiten und Fertigkeitspunkte, solange Fury's Character Toolset installiert ist, damit nichts doppelt erscheint.
 - **Fury's Account Sync:** Accounts nicht synchron (von Anfang an), und wann du zuletzt synchronisiert hast.
@@ -147,7 +142,7 @@ Einstellungen werden einmal für den ganzen PC gespeichert, in `SavedVariables/F
 
 **Ich sehe die Leiste nicht.** Prüfe, ob **Leiste zeigen** unter Einstellungen des Command Centers > Die Leiste an ist, oder gib `/fury strip` ein. Im Kampf ist sie ausgeblendet, solange **Leiste im Kampf ausblenden** an ist. Wenn **Leiste auch ohne Mauszeiger zeigen** aus ist, erscheint sie nur, während dein Mauszeiger sichtbar ist (öffne ein Menü).
 
-**Ich habe kein anderes Fury-Addon. Lohnt es sich?** Ja. Schalte die eingebauten Kacheln, die du willst (Inventar, Reparatur, Waffenladung, Nachrichten, Währungslimit, Reiten, Fertigkeitspunkte), in Schritt 5 der Anleitung „Hier starten“ ein.
+**Ich habe kein anderes Fury-Addon. Lohnt es sich?** Ja. Schalte die eingebauten Kacheln, die du willst (Inventar, Reparatur, Waffenladung, Nachrichten, Währungslimit, Reiten, Fertigkeitspunkte), in Schritt 4 der Anleitung „Hier starten“ ein.
 
 **Ich habe Fury's Addons Menu benutzt.** Das Command Center kann alles, was es konnte, und mehr. Das Addons Menu ist eingestellt: Du kannst es deinstallieren.
 

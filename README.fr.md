@@ -35,27 +35,22 @@ La barre est activée dès le départ. Installer le Command Center, c'est choisi
 
 ## Le guide « Commencer ici »
 
-« Commencer ici » est une courte visite qui vous fait découvrir l'addon une étape à la fois. Chaque étape a une idée et quelques lignes à lire. La plupart des étapes ont de vrais interrupteurs et boutons, pour essayer au fur et à mesure. Ce que vous réglez dans le guide est vraiment réglé.
+Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 6 étapes et prend environ 2 minutes.
 
 - Il s'ouvre tout seul la première fois que vous ouvrez la fenêtre.
-- Vous pouvez faire **Retour**, **Suivant** ou **Passer** à tout moment.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Les interrupteurs marqués **(conseillé)** ne sont qu'une suggestion. Ils restent désactivés tant que vous ne cliquez pas dessus.
-- La dernière étape vous dit ce qui est activé et ce qui est désactivé.
+- La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - Envie de le revoir ? Cliquez sur **Commencer ici** dans la barre de titre de la fenêtre, ou tapez `/fury start`.
 
-Les 11 étapes :
+Les 6 étapes :
 
-1. **Bienvenue dans Fury's Command Center.** Ce que fait le Command Center, et ce qui est activé dès le départ.
-2. **Essayez une tuile.** Le bouton **Afficher les tuiles de test** met quatre tuiles inventées sur la barre. Survolez-en une, cliquez sur une, faites Shift+clic sur une.
-3. **Quand la barre s'affiche.** L'afficher, l'afficher aussi sans le curseur, la masquer en combat.
-4. **Placez-la où vous voulez.** Rangée ou colonne, icônes plus grandes, la verrouiller, réinitialiser sa place, et le menu rapide de la barre.
-5. **Choisissez vos tuiles.** Les tuiles de chaque addon de Fury que vous avez, puis les tuiles intégrées.
-6. **Moins d'encombrement.** Masquer les tuiles vides, une icône par addon, et « Masquer jusqu'au prochain changement ».
-7. **La grande fenêtre.** Passerelle, À venir, Addons et Boîte de réception, avec un bouton pour l'ouvrir.
-8. **La boîte de réception (facultative).**
-9. **Mode furtif (facultatif).**
-10. **Pour tous vos addons de Fury.** L'horloge 24 heures, le thème et le nombre de messages du chat que vous recevez.
-11. **Tout est prêt.** La barre, le nombre de tuiles activées, la boîte de réception et le mode furtif, chacun activé ou désactivé.
+1. **Bienvenue dans Fury's Command Center** : Une petite barre d'icônes montre ce qui vous attend. Cliquez sur une icône et vous y êtes.
+2. **Essayez une tuile** : Une tuile compte une chose qui vous attend, comme du courrier ou un sac plein.
+3. **Votre barre, à votre façon** : Choisissez quand la barre s'affiche et où elle se place.
+4. **Choisissez vos tuiles** : Activez les tuiles qui comptent pour vous. Certaines sont déjà activées.
+5. **La grande fenêtre** : Tapez /fury pour voir tout ce qui vous attend, dans une seule liste.
+6. **C'est prêt** : Bon travail. Voici où vous en êtes.
 
 ## La barre
 
@@ -85,7 +80,7 @@ Tapez `/fury`, ou cliquez sur l'icône du Command Center sur la barre. Tirez un 
 
 ## Ce que montrent les tuiles
 
-Chaque addon ajoute ses propres tuiles. Les tuiles marquées « dès le départ » sont activées dès l'installation. Toutes les autres démarrent désactivées. Activez ou désactivez les tuiles dans les réglages du Command Center > Tuiles, dans la boîte au nom de l'addon, ou à l'étape 5 du guide Commencer ici.
+Chaque addon ajoute ses propres tuiles. Les tuiles marquées « dès le départ » sont activées dès l'installation. Toutes les autres démarrent désactivées. Activez ou désactivez les tuiles dans les réglages du Command Center > Tuiles, dans la boîte au nom de l'addon, ou à l'étape 4 du guide Commencer ici.
 
 - **Intégrées (aucun autre addon nécessaire) :** sac presque plein, équipement à réparer, charge d'arme faible, courrier non lu, monnaie proche du plafond, leçon d'équitation prête et points de compétence à dépenser. Les sept démarrent désactivées. La place dans le sac est retirée tant que Fury's Inventory Toolset est installé, et l'équitation et les points de compétence tant que Fury's Character Toolset l'est, pour que rien ne s'affiche deux fois.
 - **Fury's Account Sync :** comptes désynchronisés (dès le départ), et date de la dernière synchronisation.
@@ -147,7 +142,7 @@ Les paramètres sont enregistrés une fois pour tout le PC, dans `SavedVariables
 
 **Je ne vois pas la barre.** Vérifiez que **Afficher la barre** est activé dans les réglages du Command Center > La barre, ou tapez `/fury strip`. Elle se cache en combat tant que **Masquer la barre en combat** est activé. Si **Afficher la barre aussi sans le curseur** est désactivé, elle ne s'affiche que quand le curseur de la souris est visible (ouvrez un menu).
 
-**Je n'ai aucun autre addon de Fury. Est-ce utile ?** Oui. Activez les tuiles intégrées que vous voulez (sac, réparation, charge d'arme, courrier, plafond de monnaie, équitation, points de compétence) à l'étape 5 du guide Commencer ici.
+**Je n'ai aucun autre addon de Fury. Est-ce utile ?** Oui. Activez les tuiles intégrées que vous voulez (sac, réparation, charge d'arme, courrier, plafond de monnaie, équitation, points de compétence) à l'étape 4 du guide Commencer ici.
 
 **J'utilisais Fury's Addons Menu.** Le Command Center fait tout ce qu'il faisait, et plus. L'Addons Menu est retiré : vous pouvez le désinstaller.
 

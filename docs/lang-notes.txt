@@ -221,43 +221,16 @@ SI_FURYSCOMMANDCENTER_SHOWS_A_PLAIN_BUTTON_FOR_ADDON	LAM checkbox tooltip, <<1>>
 SI_FURYSCOMMANDCENTER_BUILT_IN_TILES_NO_OTHER_ADDON	LAM submenu name | ~40 chars | built in tiles
 SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_BUTTONS_AND_TILES_OF	LAM submenu tooltip, <<1>> = addon name | long, wraps | tiles per addon
 SI_FURYSCOMMANDCENTER_CLICK_TO_SHOW_OR_HIDE_THE_BUTTONS_AND_TILES_OF_THE_COMMAND_CENTER	LAM submenu tooltip of the built-in tiles box | long, wraps | tiles per addon
-SI_FURYSCOMMANDCENTER_THIS_GUIDE_TAKES_ABOUT_TWO_MINUTES	note line on the first step of the Start here guide | long, wraps | setup guide
-SI_FURYSCOMMANDCENTER_HALFWAY_THERE_THE_STRIP_ALREADY_WORKS	note line on the middle step of the Start here guide | long, wraps | setup guide
-SI_FURYSCOMMANDCENTER_THAT_S_THE_WHOLE_TOUR_EVERYTHING	note line on the last step of the Start here guide | long, wraps | setup guide
 SI_FURYSCOMMANDCENTER_WELCOME_TO_FURY_S_COMMAND_CENTER_2	title of a Start here guide step | ~40 chars, title font | setup guide
-SI_FURYSCOMMANDCENTER_THE_COMMAND_CENTER_IS_THE_HOME	intro text of a guide step | long, wraps | setup guide, strip and window
-SI_FURYSCOMMANDCENTER_HERE_IS_THE_WHOLE_IDEA	guide step text line, numbered list follows | long, wraps | setup guide
-SI_FURYSCOMMANDCENTER_N1_THE_STRIP_SHOWS_A_SMALL	numbered guide step line | long, wraps | setup guide, tiles
-SI_FURYSCOMMANDCENTER_N2_CLICK_AN_ICON_AND_THE	numbered guide step line | long, wraps | setup guide, tiles
-SI_FURYSCOMMANDCENTER_N3_TYPE_FURY_TO_OPEN_THE	numbered guide step line | long, wraps | setup guide, slash command
-SI_FURYSCOMMANDCENTER_EACH_ICON_ON_THE_STRIP_IS	intro text of a guide step | long, wraps | setup guide, tiles
-SI_FURYSCOMMANDCENTER_A_TILE_WITH_NOTHING_TO_DO	guide step text line | long, wraps | tiles
 SI_FURYSCOMMANDCENTER_WITH_THIS_ON_THE_STRIP_SHOWS_2	checkbox tooltip in the guide | long, wraps | grouped icons on the strip
-SI_FURYSCOMMANDCENTER_WITH_ONE_ICON_PER_ADDON_ON_2	checkbox tooltip in the guide | long, wraps | strip text
 SI_FURYSCOMMANDCENTER_WITH_THIS_ON_A_FURY_ADDON	checkbox tooltip in the guide | long, wraps | launcher buttons on the strip
-SI_FURYSCOMMANDCENTER_PUT_THE_STRIP_WHERE_YOU_LIKE	intro text of a guide step | long, wraps | strip position
 SI_FURYSCOMMANDCENTER_THE_BIG_WINDOW	title of a Start here guide step | ~40 chars, title font | Command Center window
-SI_FURYSCOMMANDCENTER_TYPE_FURY_TO_OPEN_IT_OR	intro text of a guide step | long, wraps | Command Center window
-SI_FURYSCOMMANDCENTER_ADDONS_A_CARD_FOR_EACH_FURY	numbered guide step line about the Addons tab | long, wraps | Command Center window
-SI_FURYSCOMMANDCENTER_INBOX_THINGS_THAT_HAPPENED_WHILE_YOU	numbered guide step line about the Inbox tab | long, wraps | Command Center window
-SI_FURYSCOMMANDCENTER_TRY_IT_CLICK_THE_BUTTON_THE	first-time guide (walkthrough) step text, description | long, wraps | Command Center window
 SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_ALSO	LAM button tooltip | long, wraps | Command Center window, slash command
-SI_FURYSCOMMANDCENTER_THE_INBOX_OPTIONAL	first-time guide (walkthrough) step title | one line, ~40 chars | inbox of addon messages
-SI_FURYSCOMMANDCENTER_TILES_COUNT_WHAT_NEEDS_YOU_RIGHT	first-time guide (walkthrough) step intro | long, wraps | strip tiles and inbox of addon messages
 SI_FURYSCOMMANDCENTER_WITH_THIS_ON_YOUR_FURY_ADDONS_2	LAM checkbox tooltip | long, wraps | inbox of addon messages
-SI_FURYSCOMMANDCENTER_OPENS_THE_INBOX_TAB_OF_THE_2	LAM button tooltip | long, wraps | inbox tab, slash command
-SI_FURYSCOMMANDCENTER_STEALTH_MODE_OPTIONAL	first-time guide (walkthrough) step title | one line, ~40 chars | Stealth mode (hide names and gold)
-SI_FURYSCOMMANDCENTER_SHARING_YOUR_SCREEN_TEACHING_A_CLASS	first-time guide (walkthrough) step intro | long, wraps | Stealth mode for streaming and screen sharing
 SI_FURYSCOMMANDCENTER_HIDE_YOUR_PRIVATE_THINGS_RIGHT_NOW	LAM checkbox tooltip (checkbox Stealth mode) | long, wraps | Stealth mode, keybind, slash commands
-SI_FURYSCOMMANDCENTER_WITH_THIS_ON_FURY_S_ADDONS_2	LAM checkbox tooltip | long, wraps | Stealth mode, hiding gold amounts
-SI_FURYSCOMMANDCENTER_A_BUTTON_RIGHT_AFTER_THE_COMMAND_2	LAM checkbox tooltip | long, wraps | Stealth button on the strip
-SI_FURYSCOMMANDCENTER_TYPE_THE_NAMES_TO_HIDE_IN	first-time guide (walkthrough) LAM description | long, wraps | Stealth mode, list of names to hide
-SI_FURYSCOMMANDCENTER_WITH_THIS_ON_EVERY_FURY_ADDON_2	LAM checkbox tooltip | long, wraps | 24-hour clock
 SI_FURYSCOMMANDCENTER_OFF	fragment: fills %s in The strip is %s (state word) | short | on/off state
-SI_FURYSCOMMANDCENTER_NEXT_PLAY_AS_USUAL_WHEN_A	first-time guide (walkthrough) LAM description | long, wraps | strip tiles
 SI_FURYSCOMMANDCENTER_OPENS_THE_COMMAND_CENTER_WINDOW_WHAT	LAM button tooltip | long, wraps | Command Center window, slash command
 SI_FURYSCOMMANDCENTER_OPENS_COMMAND_CENTER_SETTINGS_WHERE_THE	LAM button tooltip | long, wraps | Command Center settings, slash command
-SI_FURYSCOMMANDCENTER_WANT_THIS_GUIDE_AGAIN_LATER_CLICK	first-time guide (walkthrough) LAM description | long, wraps | Start here button, slash command
 SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER_START_HERE	first-time guide (walkthrough) window title | one line, ~45 chars | first setup
 SI_FURYSCOMMANDCENTER_HIDE_UNTIL_IT_CHANGES	right-click menu item on a tile | ~30 chars | hide a tile until its number changes
 SI_FURYSCOMMANDCENTER_SHOW_HIDDEN_TILES	right-click menu item; <<1>> count | ~35 chars | tiles hidden until they change
@@ -266,34 +239,44 @@ SI_FURYSCOMMANDCENTER_CAP_NAME	tile name | ~25 chars | currencies with a cap (tr
 SI_FURYSCOMMANDCENTER_CAP_LINE	status line part; <<1>> currency name, <<2>> amount, <<3>> cap | short | currency cap
 SI_FURYSCOMMANDCENTER_CAP_NONE	card line | one line | currency cap
 SI_FURYSCOMMANDCENTER_CAP_TIP	tile hover text | wraps | currency cap
-SI_FURYSCOMMANDCENTER_G_WELCOME_ON	Start here guide, step 1, last line | long, wraps | what is on at install
 SI_FURYSCOMMANDCENTER_G_TRY_TITLE	Start here guide, step 2 title | one line, ~40 chars | trying a tile
-SI_FURYSCOMMANDCENTER_G_TRY_1	Start here guide, step 2, numbered line above the button | long, wraps | test tiles
-SI_FURYSCOMMANDCENTER_G_TRY_2	Start here guide, step 2, numbered line | long, wraps | hover a tile
-SI_FURYSCOMMANDCENTER_G_TRY_3	Start here guide, step 2, numbered line | long, wraps | left-click a tile
-SI_FURYSCOMMANDCENTER_G_TRY_4	Start here guide, step 2, numbered line | long, wraps | Shift+click menu
-SI_FURYSCOMMANDCENTER_G_TRY_5	Start here guide, step 2 line | long, wraps | right-click a tile
 SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES	Start here guide button | ~28 chars | puts the /fury demo tiles on the strip
 SI_FURYSCOMMANDCENTER_G_SHOW_TEST_TILES_TIP	button tooltip, keep the line break and /fury demo | long, wraps | test tiles
-SI_FURYSCOMMANDCENTER_G_WHEN_TITLE	Start here guide, step 3 title | one line, ~40 chars | when the strip is visible
-SI_FURYSCOMMANDCENTER_G_WHEN_INTRO	Start here guide, step 3 intro | long, wraps | strip visibility defaults
-SI_FURYSCOMMANDCENTER_G_WHEN_TIP	Start here guide, step 3 last line | long, wraps | the first switch is Show the strip
-SI_FURYSCOMMANDCENTER_G_PLACE_TITLE	Start here guide, step 4 title | one line, ~40 chars | moving the strip
-SI_FURYSCOMMANDCENTER_G_PLACE_MENU	Start here guide, step 4 last line | long, wraps | right-click menu of the first strip icon
 SI_FURYSCOMMANDCENTER_G_PICK_TITLE	Start here guide, step 5 title | one line, ~40 chars | choosing tiles
-SI_FURYSCOMMANDCENTER_G_PICK_INTRO	Start here guide, step 5 intro | long, wraps | tiles, some on at install
 SI_FURYSCOMMANDCENTER_G_PICK_BUILTIN	Start here guide, step 5 small heading above the built-in tile boxes | ~40 chars | built-in tiles
-SI_FURYSCOMMANDCENTER_G_PICK_MORE	Start here guide, step 5 last line; use the Tiles heading word of the settings page | long, wraps | where the tile boxes are
-SI_FURYSCOMMANDCENTER_G_LESS_TITLE	Start here guide, step 6 title | one line, ~40 chars | a shorter strip
-SI_FURYSCOMMANDCENTER_G_LESS_INTRO	Start here guide, step 6 intro | long, wraps | a shorter strip
-SI_FURYSCOMMANDCENTER_G_LESS_HIDE	Start here guide, step 6 line; quotes the menu item HIDE_UNTIL_IT_CHANGES exactly | long, wraps | hide a tile until its number changes
-SI_FURYSCOMMANDCENTER_G_LESS_BACK	Start here guide, step 6 line; quotes the menu item SHOW_HIDDEN_TILES (without the number) exactly | long, wraps | show hidden tiles again
-SI_FURYSCOMMANDCENTER_G_BRIDGE_LINE	Start here guide, step 7 line; Bridge, Urgent, To do as on the window | long, wraps | Bridge tab
-SI_FURYSCOMMANDCENTER_G_COMING_LINE	Start here guide, step 7 line; Coming up as on the window | long, wraps | Coming up list
-SI_FURYSCOMMANDCENTER_G_ALL_TITLE	Start here guide, step 10 title | one line, ~40 chars | settings shared by all Fury addons
-SI_FURYSCOMMANDCENTER_G_ALL_INTRO	Start here guide, step 10 intro | long, wraps | clock, theme, chat messages
-SI_FURYSCOMMANDCENTER_G_ALL_THEME	dropdown name in the guide | ~45 chars | theme for all Fury addons
-SI_FURYSCOMMANDCENTER_G_ALL_THEME_NOTE	Start here guide line under the theme list | long, wraps | a theme change reloads the UI after asking
-SI_FURYSCOMMANDCENTER_G_ALL_CHAT	dropdown name in the guide | ~45 chars | chat message level for all Fury addons
 SI_FURYSCOMMANDCENTER_G_DONE_SUMMARY	Start here guide, last step; %s on/off, %d number of tiles, %s, %s; keep this order | long, wraps | setup summary
-SI_FURYSCOMMANDCENTER_G_DONE_KEYS	Start here guide, last step; Controls as the game menu names it | long, wraps | where the keybinds are
+SI_FURYSCOMMANDCENTER_SH1_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH1_2_1	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH1_2_2	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH1_2_3	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH1_2_4	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH2_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH2_2_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH2_2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH2_2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH3_7	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH4_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH4_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH4_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH5_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH5_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH5_1_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH5_1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH5_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH5_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH6_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH6_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH6_3_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH6_3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH6_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSCOMMANDCENTER_SH6_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
