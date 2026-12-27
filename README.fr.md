@@ -14,6 +14,8 @@ Des candidatures de guilde en attente, des alertes de banque, des commandes enco
 
 Il fonctionne avec tous les addons de Fury que vous avez. Les addons de Fury fonctionnent aussi très bien sans lui.
 
+**Vidéo tutoriel :** voyez comment tout fonctionne dans ma vidéo. [La regarder sur YouTube](https://youtube.com/live/1C1KLd0rbt4) (en anglais).
+
 ## Ce qu'il vous faut
 
 Il vous faut deux petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
@@ -41,6 +43,7 @@ Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que
 - **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Les interrupteurs marqués **(conseillé)** ne sont qu'une suggestion. Ils restent désactivés tant que vous ne cliquez pas dessus.
 - La dernière étape montre ce qui est activé et ce qui ne l'est pas.
+- La première et la dernière étape ont un bouton pour la vidéo d'introduction.
 - Envie de le revoir ? Cliquez sur **Commencer ici** dans la barre de titre de la fenêtre, ou tapez `/fury start`.
 
 Les 6 étapes :

@@ -364,6 +364,7 @@ function CC.ShowWalkthrough()
         G = T.Guide
         walk = T.SettingsWindow(nil, {
             title = GetString(SI_FURYSCOMMANDCENTER_FURY_S_COMMAND_CENTER_START_HERE), version = CC.version, dots = true,
+            video = "https://youtube.com/live/1C1KLd0rbt4",
             steps = { StepWelcome(), StepTry(), StepStrip(), StepPick(), StepWindow(), StepDone() },
         })
     end

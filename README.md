@@ -14,6 +14,8 @@ Guild applications waiting, bank alerts, writs still open, a bag that is almost 
 
 It works with any Fury addon you have. Fury's addons also work fine without it.
 
+**Video tutorial:** see how everything works in my video. [Watch it on YouTube](https://youtube.com/live/1C1KLd0rbt4).
+
 ## What you need
 
 You need two small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
@@ -41,6 +43,7 @@ Start here is a short guide with the addon's real switches in it. What you set i
 - **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
 - Switches marked **(suggested)** are only a hint. They stay off until you click them.
 - The last step shows what is on and what is off.
+- The first and the last step have a button for the intro video.
 - Want it again? Click **Start here** in the window's title bar, or type `/fury start`.
 
 The 6 steps:

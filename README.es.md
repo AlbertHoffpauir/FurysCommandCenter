@@ -14,6 +14,8 @@ Solicitudes de gremio esperando, alertas del banco, encargos aún abiertos, una 
 
 Funciona con cualquier addon de Fury que tengas. Los addons de Fury también funcionan bien sin él.
 
+**Tutorial en vídeo:** mira cómo funciona todo en mi vídeo. [Verlo en YouTube](https://youtube.com/live/1C1KLd0rbt4) (en inglés).
+
 ## Lo que necesitas
 
 Necesitas dos bibliotecas pequeñas. Son gratis, y el addon no carga sin ellas. Busca cada una en Minion e instálala.
@@ -41,6 +43,7 @@ Empieza aquí es una guía corta con los interruptores reales del addon. Lo que 
 - **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - Los interruptores marcados **(recomendado)** son solo una sugerencia. Siguen desactivados hasta que haces clic en ellos.
 - El último paso muestra qué está activado y qué no.
+- El primer paso y el último tienen un botón para el vídeo de introducción.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana, o escribe `/fury start`.
 
 Los 6 pasos:

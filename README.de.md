@@ -14,6 +14,8 @@ Wartende Gildenbewerbungen, Bankwarnungen, offene Schriebe, ein fast volles Inve
 
 Es funktioniert mit jedem Fury-Addon, das du hast. Furys Addons funktionieren auch ohne es.
 
+**Video-Anleitung:** Sieh in meinem Video, wie alles funktioniert. [Auf YouTube ansehen](https://youtube.com/live/1C1KLd0rbt4) (Englisch).
+
 ## Was du brauchst
 
 Du brauchst zwei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
@@ -41,6 +43,7 @@ Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was d
 - **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Schalter mit **(empfohlen)** sind nur ein Hinweis. Sie bleiben aus, bis du sie anklickst.
 - Der letzte Schritt zeigt, was an und was aus ist.
+- Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
 - Nochmal? Klicke auf **Hier starten** in der Titelleiste des Fensters, oder gib `/fury start` ein.
 
 Die 6 Schritte:
