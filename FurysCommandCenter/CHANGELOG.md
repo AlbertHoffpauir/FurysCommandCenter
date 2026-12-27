@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.27.01
+- A status line too long for its card ends in "..." and shows in full when you point at it. The same for the small line under an "Up next" entry.
+- The labels above the numbers at the top stay inside their cell in every language.
+
 ## 2026.12.26.01
 - **Watch the intro video** is on the first and the last step of Start here. It opens the video in your browser, and the game asks first.
 

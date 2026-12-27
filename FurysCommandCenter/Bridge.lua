@@ -313,6 +313,9 @@ local function Vital(i)
     cell:SetMouseEnabled(true)
     cell.furyLabel = Label("$(parent)Label", cell, T.FONT_SMALL, T.MUTED)
     cell.furyLabel:SetAnchor(TOPLEFT, cell, TOPLEFT, 0, 0)
+    -- stays in its cell: a long label ends in "..." and the cell's hover says it in full
+    cell.furyLabel:SetMaxLineCount(1)
+    cell.furyLabel:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)
     cell.furyValue = Label("$(parent)Value", cell, T.FONT_HEADER, T.TEXT)
     cell.furyValue:SetAnchor(TOPLEFT, cell, TOPLEFT, 0, 20)
     cell:SetHandler("OnMouseEnter", function(self) T.ShowTip(self, self.furyTip) end)
@@ -399,7 +402,9 @@ local function UpClicked(self)
 end
 
 local function UpEntered(self)
-    T.ShowTip(self, self.furyLine .. "\n" .. T.DateTime(self.furyAt)
+    -- the smaller line under it, when it is cut off, shows in full
+    local sub = self.furySub:WasTruncated() and ("\n" .. self.furySub:GetText()) or ""
+    T.ShowTip(self, self.furyLine .. sub .. "\n" .. T.DateTime(self.furyAt)
         .. (self.furyOpen and (GetString(SI_FURYSCOMMANDCENTER_CLICK_TO_OPEN)) or ""))
 end
 
@@ -453,6 +458,7 @@ local function Paint()
     for i, vital in ipairs(list) do
         local cell = Vital(i)
         cell:SetDimensions(cellW - 12, VITAL_H)
+        cell.furyLabel:SetWidth(cellW - 12)
         cell:ClearAnchors()
         cell:SetAnchor(TOPLEFT, body, TOPLEFT, (i - 1) * cellW + (i > 1 and 10 or 0), 0)
         Set(cell.furyLabel, vital[1])
