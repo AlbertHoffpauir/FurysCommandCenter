@@ -416,31 +416,7 @@ end
 
 -- A soft light that slowly fades in and out around an icon whose tile asks for it (tile.glow, e.g.
 -- Guild Toolset anniversaries while someone on the list is online).
-local GLOW_MS = 1300
-local function Glow(button, on)
-    local glow = button.furyGlow
-    if not glow then
-        if not on then return end
-        glow = WINDOW_MANAGER:CreateControl("$(parent)Glow", button, CT_BACKDROP)
-        glow:SetAnchor(TOPLEFT, button, TOPLEFT, -3, -3)
-        glow:SetAnchor(BOTTOMRIGHT, button, BOTTOMRIGHT, 3, 3)
-        glow:SetEdgeTexture("", 1, 1, 2, 0)
-        glow:SetCenterColor(0, 0, 0, 0)
-        glow:SetEdgeColor(T.VIOLET:UnpackRGBA())   -- the theme's accent
-        local timeline = ANIMATION_MANAGER:CreateTimeline()
-        local fade = timeline:InsertAnimation(ANIMATION_ALPHA, glow, 0)
-        fade:SetAlphaValues(0.1, 0.9)
-        fade:SetDuration(GLOW_MS)
-        fade:SetEasingFunction(ZO_EaseInOutQuadratic)
-        timeline:SetPlaybackType(ANIMATION_PLAYBACK_PING_PONG, LOOP_INDEFINITELY)
-        button.furyGlow, button.furyGlowAnim = glow, timeline
-    end
-    on = on == true
-    if button.furyGlowOn == on then return end
-    button.furyGlowOn = on
-    glow:SetHidden(not on)
-    if on then button.furyGlowAnim:PlayFromStart() else button.furyGlowAnim:Stop() end
-end
+local function Glow(button, on) T.Glow(button, on, T.VIOLET) end   -- the theme's accent
 
 -- Whether a tile wants its icon to glow now (only a tile with something on it).
 local function TileGlows(tile)

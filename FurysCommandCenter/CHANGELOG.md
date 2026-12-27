@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.27.02
+- Code shared with other Fury addons (the glow around an icon) comes from LibFury now. Nothing looks or works differently.
+- Needs LibFury 2026.12.27.07.
+
 ## 2026.12.27.01
 - A status line too long for its card ends in "..." and shows in full when you point at it. The same for the small line under an "Up next" entry.
 - The labels above the numbers at the top stay inside their cell in every language.
