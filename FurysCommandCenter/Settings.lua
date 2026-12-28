@@ -370,3 +370,8 @@ function CC.ShowWalkthrough()
     end
     walk:Show(1)
 end
+
+-- The Command Center hands itself to LibFury as the addon that lists the others (CC:Register,
+-- CC:TitleIcons, CC.Clock24). Keep this at the end of the last file: LibFury registers every Fury addon
+-- that loaded earlier right here, and that needs CC.Rebuild (Strip.lua) and CC.RefreshView (View.lua).
+LibFury:SetHost(CC)

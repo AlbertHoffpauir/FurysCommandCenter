@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.26.02
+- Fixed an error at login (FurysCommandCenter.lua:103, "function expected instead of nil") that came up when another Fury addon loaded before the Command Center. Addons that loaded early could also be missing from the Command Center.
+
 ## 2026.12.26.01
 - **Watch the intro video** is on the first and the last step of Start here. It opens the video in your browser, and the game asks first.
 
