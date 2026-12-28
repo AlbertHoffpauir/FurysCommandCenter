@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.28.02
+- The card of an addon that has no alerts says so in plain words. Before, it read as if the addon still needed an update.
+
 ## 2026.12.28.01
 - Fixed an error at login (FurysCommandCenter.lua:103, "function expected instead of nil") that came up when another Fury addon loaded before the Command Center. Addons that loaded early could also be missing from the Command Center.
 
