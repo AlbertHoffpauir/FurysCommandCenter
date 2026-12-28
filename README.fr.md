@@ -4,6 +4,8 @@
 
 [English](README.md) | [Deutsch](README.de.md) | **Français** | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
 
+**Site web :** guides, vidéos et nouveautés. [toolset.furyous.me](https://toolset.furyous.me/addons/commandcenter.html) (en anglais)
+
 *Traduction automatique du README anglais. En cas de différence, l'original anglais fait foi. L'addon affiche ses textes dans la langue de votre client de jeu.*
 
 **Mention IA :** le code de cet addon a été écrit avec l'aide d'un assistant de programmation IA (Claude d'Anthropic), à partir de mes conceptions et instructions. Je teste chaque version en jeu dans mes propres guildes avant sa sortie, et je la maintiens. Merci de signaler tout problème dans les commentaires.

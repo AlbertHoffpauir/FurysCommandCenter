@@ -173,26 +173,6 @@ counted the moment it comes back. A button's click and hover code is set once, w
 is made, and its number is only redrawn when it changes.
 ```
 
-Above `local function BuiltinEntry()`:
-
-```text
-With the inbox on, the Command Center's own icon shows how many messages are unread,
-and a left-click opens the Inbox tab while there are any.
-On the grouped strip the Command Center has this one icon only. It also counts the
-Command Center's own lines that need you (bag, repair, weapon charge, mail), with the ring and
-"!" when one is urgent, as the other addons' icons do.
-```
-
-Above `local BUILTIN_GLYPH = "EsoUI/Art/MainMenu/menuBar_character_up.dds"   -- the Command Center's own ti`:
-
-```text
-The grouped strip (Settings > Addons > Fury's Command Center > The strip > "One icon
-per addon"; off until turned on). One icon per Fury addon with the number of its lines that
-need you (the same lines as the Bridge's "Needs you", whether or not their tile is on the
-strip). An addon with something urgent gets a ring and a "!", so it never depends on color.
-Hovering an icon lists that addon's lines, each with its button.
-```
-
 Above `local GLOW_MS = 1300`:
 
 ```text
@@ -224,6 +204,30 @@ end of a fight, closing the map or a menu). It goes round in small steps now: a 
 every 3 seconds and counts PASS_STEP tiles each quarter second, so no frame carries them all
 and a number is still only a few seconds old. A count somebody asks for (CC.Recount, a click,
 a setting) is still done at once.
+```
+
+## StripButtons.lua
+
+Above `local function BuiltinEntry()`:
+
+```text
+With the inbox on, the Command Center's own icon shows how many messages are unread,
+and a left-click opens the Inbox tab while there are any.
+On the grouped strip the Command Center has this one icon only. It also counts the
+Command Center's own lines that need you (bag, repair, weapon charge, mail), with the ring and
+"!" when one is urgent, as the other addons' icons do.
+```
+
+## StripFlyout.lua
+
+Above `local BUILTIN_GLYPH = "EsoUI/Art/MainMenu/menuBar_character_up.dds"   -- the Command Center's own ti`:
+
+```text
+The grouped strip (Settings > Addons > Fury's Command Center > The strip > "One icon
+per addon"; off until turned on). One icon per Fury addon with the number of its lines that
+need you (the same lines as the Bridge's "Needs you", whether or not their tile is on the
+strip). An addon with something urgent gets a ring and a "!", so it never depends on color.
+Hovering an icon lists that addon's lines, each with its button.
 ```
 
 ## View.lua
