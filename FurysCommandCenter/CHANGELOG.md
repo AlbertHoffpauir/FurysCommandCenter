@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.29.01
+- **New settings window.** Settings > Addons > Fury's Command Center now starts with a big button, "Open the settings window". The window holds the same settings as short rows: the small buttons at the end of a row turn it on or off, a click on a row shows the rest of its settings on the right, and there is a search box and "Only what is on". The strip and each addon's tiles are pages of their own there, one row per switch. The gear on the addon's window opens it, and the gear on the settings window opens the page under Settings > Addons. No setting changed. Needs LibFury 2026.12.29.02. A reload of the UI is enough.
+
 ## 2026.12.28.02
 - The card of an addon that has no alerts says so in plain words. Before, it read as if the addon still needed an update.
 
