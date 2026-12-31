@@ -48,7 +48,7 @@ Guild applications waiting, bank alerts, writs still open, a bag that is almost 
 [SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 6 steps and takes about 2 minutes.
 [LIST]
 [*]It opens by itself the first time you open the window.
-[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] closes the guide for good, the X closes it for now. Click a dot to jump to any step.
 [*]Switches marked [B](suggested)[/B] are only a hint. They stay off until you click them.
 [*]The last step shows what is on and what is off.
 [*]The first and the last step have a button for the intro video.

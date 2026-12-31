@@ -42,7 +42,7 @@ Die Leiste ist von Anfang an an. Wer das Command Center installiert, will es hab
 Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 6 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du das Fenster zum ersten Mal öffnest.
-- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** schließt die Anleitung für immer, das X nur für jetzt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Schalter mit **(empfohlen)** sind nur ein Hinweis. Sie bleiben aus, bis du sie anklickst.
 - Der letzte Schritt zeigt, was an und was aus ist.
 - Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.

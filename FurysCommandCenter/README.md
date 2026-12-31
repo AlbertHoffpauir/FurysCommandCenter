@@ -36,7 +36,7 @@ The strip is on from the start. Installing the Command Center is your choice to 
 Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 6 steps and takes about 2 minutes.
 
 - It opens by itself the first time you open the window.
-- **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
+- **Back**, **Next** and **Skip** are at the bottom. **Skip** closes the guide for good, the X closes it for now. Click a dot to jump to any step.
 - Switches marked **(suggested)** are only a hint. They stay off until you click them.
 - The last step shows what is on and what is off.
 - The first and the last step have a button for the intro video.
