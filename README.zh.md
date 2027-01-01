@@ -8,9 +8,11 @@
 
 *本文是英文 README 的机器翻译。如有出入，以英文原文为准。插件会按你的游戏客户端语言显示文字。*
 
-**关于 AI：** 本插件的代码是在 AI 编程助手（Anthropic 的 Claude）的帮助下，按照我的设计和指示编写的。每个版本发布前，我都会在自己的公会里进行游戏内测试，并由我维护。如有任何问题，请在评论中报告。
+**关于 AI：** 这个插件的代码是在 AI 的协助下，按照我的设计和指示编写的。每个版本发布前，我都会在自己的公会里进游戏测试，并由我负责维护。
 
+<!-- md-only -->
 **Fury 的所有插件集中在一处，需要你处理的事一目了然。**
+<!-- /md-only -->
 
 等待中的公会申请、银行警报、还没完成的委托、快满的背包：怎样不打开五个窗口就看到这一切？Command Center 把它们放在一条小小的图标条和一个窗口里。点击一个图标，对应的插件就会直接在那件事的位置打开。
 
@@ -23,7 +25,7 @@
 你需要两个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.21.05 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.29.08 或更新）。里面是 Fury 所有插件共用的外观、弹窗和设置窗口。
 
 本插件为键盘和鼠标设计。没有为手柄模式制作或测试。
 
@@ -44,8 +46,8 @@
 - 第一次打开窗口时，它会自动打开。
 - **返回**、**下一步** 和 **跳过** 在底部。**跳过** 会永久关闭指南，X 只是暂时关闭。点击圆点可以跳到任意一步。
 - 标有 **(推荐)** 的开关只是提示。在你点击之前它们保持关闭。
-- 最后一步会显示哪些已开启、哪些已关闭。
-- 第一步和最后一步有介绍视频的按钮。
+- 最后一步显示什么打开了，什么没打开。
+- 第一步和最后一步各有一个介绍视频的按钮。
 - 想再看一次？点击窗口标题栏中的 **从这里开始**，或输入 `/fury start`。
 
 6 个步骤：
@@ -151,6 +153,7 @@
 
 **我以前用过 Fury's Addons Menu。** Command Center 能做它做过的所有事，而且更多。Addons Menu 已停止维护：你可以卸载它。
 
+<!-- md-only -->
 ## 下载
 
 [ESOUI](https://www.esoui.com/downloads/info5131.html) 或 Minion。手动安装时，把 `FurysCommandCenter` 文件夹复制到 `Documents/Elder Scrolls Online/live/AddOns/`。
@@ -161,21 +164,26 @@
 
 ## Fury 的更多插件
 
-- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html)：让这台电脑上的其他账号与你的主账号保持一致：设置、按键绑定、插件设置和配装。
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)：比军械库槽位更多的配装：技能、技能栏、属性、装备和勇士点数的变体不限数量，并按分步清单加载。
-- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html)：所有角色在一张面板上：技能线、制作、研究、每日委托、钱包和装备。
-- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html)：公会干部的工具箱：银行警报、成员和不活跃报告、商人周合计、抽奖、活动报名和招募。
-- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表中，涵盖所有角色、银行和你的住宅，并可导出到 Excel。
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html)：日常游戏的小便利：分解时“全选”、提示正确鱼饵的钓鱼咬钩提醒、排队提醒，以及锁定你穿戴的所有物品。
-- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)：为坦克准备：目标未被嘲讽时的警告、带计时器的嘲讽列表、计量表、一页显示你的减伤与上限的对比，以及可保存的每场战斗完整分析。
+- [Fury's Account Sync](https://www.esoui.com/downloads/info5106.html)：让这台电脑上的其他账号和主账号保持一致：设置、按键、插件设置和配置。
+- [Fury's Addon Test Bench](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html)（Alpha）：给插件作者和好奇的人：哪个插件在报错，哪个在耗时间。
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)：比军械库栏位更多的配置：技能、技能栏、属性、装备和勇士点数的方案数量不限，按一步一步的清单载入。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html)：所有角色在一个面板上：技能线、制造、研究、每日委托、钱包和装备。
+- [Fury's DPS Toolset](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html)（Beta）：给 DPS：显示下一个技能的循环条、每场战斗后的循环回放，以及告诉你先改什么的两张表。
+- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html)：公会官员的工具箱：银行警报、成员和不活跃报告、商人每周总数、抽奖、活动报名和招募。
+- [Fury's Healer Toolset](https://www.esoui.com/downloads/info5265.html)（Beta）：给治疗：一眼看清队伍增益、队伍需要什么的警报，以及每场战斗和每次死亡的分析。
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表里，涵盖所有角色、银行和房屋，并可导出到 Excel。
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html)：一个装满小帮手的插件：替你做的杂事、及时的警报、更少的确认窗口、自己的条和窗口，以及有记忆的聊天。
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)：给坦克：目标没被嘲讽时的警告、带计时的嘲讽列表、仪表、你的减伤与上限的对比，以及你保存的每场战斗的完整分析。
 
 全部在 ESOUI 和 Minion 上免费提供。
 
+<!-- md-only -->
 ## 许可证
 
 在 PolyForm Noncommercial License 1.0.0 下，可免费用于非商业目的并分享（见 [LICENSE](LICENSE)）。出售或任何其他商业用途需要作者另行授权。
 
 欢迎在这里的 Issues 中提交错误报告和想法。
+<!-- /md-only -->
 
 ## Disclaimer
 
