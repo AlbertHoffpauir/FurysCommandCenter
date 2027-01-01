@@ -6,8 +6,6 @@
 
 **Website:** guides, videos and what's new. [toolset.furyous.me](https://toolset.furyous.me/addons/commandcenter.html)
 
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game in my own guilds before it goes up, and I maintain it.
-
 <!-- md-only -->
 **All of Fury's addons in one place, and what needs you at a glance.**
 <!-- /md-only -->
