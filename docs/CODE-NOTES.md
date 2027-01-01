@@ -232,6 +232,8 @@ Hovering an icon lists that addon's lines, each with its button.
 
 ## View.lua
 
+Two files: View.lua is the window with the Bridge and Addons tabs, ViewInbox.lua is the Inbox tab.
+
 Above `local CC = FurysCommandCenter`:
 
 ```text
