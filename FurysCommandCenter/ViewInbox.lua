@@ -45,6 +45,7 @@ local function InboxRow(i, child)
     text:SetAnchor(LEFT, icon, RIGHT, 8, 0)
     text:SetAnchor(RIGHT, row, RIGHT, -110, 0)
     text:SetMaxLineCount(1)
+    text:SetWrapMode(TEXT_WRAP_MODE_ELLIPSIS)   -- a long line ends in dots, not mid-word
     row.furyStripe, row.furyIcon, row.furyWhen, row.furyText = stripe, icon, when, text
     inboxRows[i] = row
     return row
